@@ -110,25 +110,44 @@
                 <svg viewBox="0 0 24 24" width="32" height="32" stroke="#34C759" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
             </div>
             
-            <h2 style="font-size: 24px; margin-bottom: 16px; color: var(--text-primary);">Your License Key is your Order ID</h2>
+            <h2 style="font-size: 24px; margin-bottom: 16px; color: var(--text-primary);">Your Activation Key</h2>
             
-            <div style="background: rgba(255, 41, 117, 0.1); border: 2px dashed var(--accent); padding: 20px; border-radius: 12px; margin-bottom: 24px;">
-                <code id="license-key-display" style="font-size: 22px; font-weight: 700; color: var(--accent); font-family: monospace; user-select: all; word-break: break-all;">Check your email receipt for your Order ID (starts with pay_ or sub_)</code>
+            <div style="background: rgba(255, 41, 117, 0.1); border: 2px dashed var(--accent); padding: 20px; border-radius: 12px; margin-bottom: 16px;">
+                <code id="license-key-display" style="font-size: 22px; font-weight: 700; color: var(--accent); font-family: monospace; user-select: all; word-break: break-all;">Use your Order ID (pay_...) or your checkout email</code>
             </div>
+
+            <button id="copy-key-btn" type="button" class="cta-primary" style="display: none; margin: 0 auto 24px auto; padding: 10px 20px; font-size: 14px; cursor: pointer;">Copy Key</button>
             
             <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 24px;">
                 <strong>How to activate:</strong><br>
                 1. Open the Mac Slice app on your Mac.<br>
-                2. Click "Upgrade to Pro" in the bottom left corner.<br>
-                3. Paste your Order ID (e.g. <code>pay_XXXXXXXX</code>) into the box and click Unlock.
+                2. Click "Upgrade to Pro" in the toolbar.<br>
+                3. Paste your Order ID (<code>pay_...</code>), License Key, or the email you used at checkout, then click <strong>Activate</strong>.
             </p>
             
             <script>
-                // Try to extract the payment ID from Dodo's redirect URL query parameters
+                // Extract the license key, payment ID, subscription ID, or email from Dodo's redirect URL
                 const params = new URLSearchParams(window.location.search);
-                const paymentId = params.get('payment_id') || params.get('session_id');
-                if (paymentId) {
-                    document.getElementById('license-key-display').innerText = paymentId;
+                const activationValue =
+                    params.get('license_key') ||
+                    params.get('payment_id') ||
+                    params.get('subscription_id') ||
+                    params.get('session_id') ||
+                    params.get('email');
+                if (activationValue) {
+                    const displayEl = document.getElementById('license-key-display');
+                    const copyBtn = document.getElementById('copy-key-btn');
+                    displayEl.innerText = activationValue;
+                    copyBtn.style.display = 'inline-block';
+                    copyBtn.addEventListener('click', async () => {
+                        try {
+                            await navigator.clipboard.writeText(activationValue);
+                            copyBtn.innerText = 'Copied!';
+                            setTimeout(() => { copyBtn.innerText = 'Copy Key'; }, 2000);
+                        } catch {
+                            copyBtn.innerText = 'Select & Copy Above';
+                        }
+                    });
                 }
             </script>
             
