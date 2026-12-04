@@ -292,8 +292,11 @@ async function verifyLicenseKey(baseUrl, apiKey, licenseKey, machineId) {
 // the signature, so every check that matters happens here.
 // ---------------------------------------------------------------------------
 
-const PRODUCT_ID = process.env.DODO_PRODUCT_ID || 'pdt_0NoShJieL7BRFC3ClybQG';
-const SUBSCRIPTION_LICENSE_DAYS = 30;
+// Current Mac Slice Lifetime product, then the archived $24.99 one (matched by prefix).
+const PRODUCT_IDS = ['pdt_0NoShJieL7BRFC3ClybQG', 'pdt_0NoSiE9fo60nRBi'];
+// A few early buyers were billed as a yearly subscription by mistake. They bought
+// "Lifetime", so it stays valid after the renewal is cancelled.
+const HONOURED_SUBSCRIPTION_STATUSES = new Set(['active', 'cancelled', 'expired']);
 
 const fail = (statusCode, error) => ({ statusCode, body: { success: false, error } });
 
@@ -306,14 +309,13 @@ function loadSigningKey() {
 function signLicense(signingKey, hardwareId, ref) {
   const now = Math.floor(Date.now() / 1000);
   const claims = { v: 1, hw: hardwareId, ref, iat: now };
-  if (ref.startsWith('sub_')) claims.exp = now + SUBSCRIPTION_LICENSE_DAYS * 86400;
   const payload = Buffer.from(JSON.stringify(claims)).toString('base64url');
   return `${payload}.${sign(null, Buffer.from(payload), signingKey).toString('base64url')}`;
 }
 
 function isForThisProduct(record) {
   const ids = [record.product_id, ...(record.product_cart || []).map((item) => item?.product_id)].filter(Boolean);
-  return ids.length === 0 || ids.includes(PRODUCT_ID);
+  return ids.length === 0 || ids.some((id) => PRODUCT_IDS.some((known) => id.startsWith(known)));
 }
 
 // Binds a purchase to one Mac. `legacyId` is the random ID that 1.0 stored, so
@@ -337,7 +339,7 @@ async function checkPurchase(baseUrl, apiKey, input) {
     if (res.status === 404) return fail(404, 'Order not found.');
     if (!res.ok || !res.data) return fail(502, 'Unable to verify payment with Dodo Payments.');
     if (res.data.refund_status === 'full') return fail(400, 'This order has been refunded.');
-    const paid = isSub ? res.data.status === 'active' : PAID_PAYMENT_STATUSES.has(res.data.status);
+    const paid = isSub ? HONOURED_SUBSCRIPTION_STATUSES.has(res.data.status) : PAID_PAYMENT_STATUSES.has(res.data.status);
     if (!paid) return fail(400, 'This order is not paid.');
     if (!isForThisProduct(res.data)) return fail(400, 'This order is not for Mac Slice Pro.');
     return { claimKey: input };
