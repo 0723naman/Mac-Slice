@@ -1,7 +1,7 @@
 import { createClient } from '@vercel/kv';
 
-const kvUrl = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const kvToken = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+const kvUrl = process.env.DB2_KV_REST_API_URL || process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+const kvToken = process.env.DB2_KV_REST_API_TOKEN || process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
 const kv = kvUrl && kvToken ? createClient({ url: kvUrl, token: kvToken }) : null;
 
 export default async function handler(req, res) {
