@@ -1,4 +1,5 @@
 import { createClient } from '@vercel/kv';
+import { createPrivateKey, sign } from 'node:crypto';
 
 const kvUrl = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const kvToken = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
@@ -286,12 +287,106 @@ async function verifyLicenseKey(baseUrl, apiKey, licenseKey, machineId) {
   };
 }
 
+// ---------------------------------------------------------------------------
+// v2: Mac Slice 1.0.1+ gets a license signed for one Mac. The app only trusts
+// the signature, so every check that matters happens here.
+// ---------------------------------------------------------------------------
+
+const PRODUCT_ID = process.env.DODO_PRODUCT_ID || 'pdt_0NoShJieL7BRFC3ClybQG';
+const SUBSCRIPTION_LICENSE_DAYS = 30;
+
+const fail = (statusCode, error) => ({ statusCode, body: { success: false, error } });
+
+function loadSigningKey() {
+  const encoded = process.env.LICENSE_SIGNING_KEY; // base64 PKCS8 Ed25519
+  if (!encoded) return null;
+  return createPrivateKey({ key: Buffer.from(encoded, 'base64'), format: 'der', type: 'pkcs8' });
+}
+
+function signLicense(signingKey, hardwareId, ref) {
+  const now = Math.floor(Date.now() / 1000);
+  const claims = { v: 1, hw: hardwareId, ref, iat: now };
+  if (ref.startsWith('sub_')) claims.exp = now + SUBSCRIPTION_LICENSE_DAYS * 86400;
+  const payload = Buffer.from(JSON.stringify(claims)).toString('base64url');
+  return `${payload}.${sign(null, Buffer.from(payload), signingKey).toString('base64url')}`;
+}
+
+function isForThisProduct(record) {
+  const ids = [record.product_id, ...(record.product_cart || []).map((item) => item?.product_id)].filter(Boolean);
+  return ids.length === 0 || ids.includes(PRODUCT_ID);
+}
+
+// Binds a purchase to one Mac. `legacyId` is the random ID that 1.0 stored, so
+// an existing activation can move to the hardware ID.
+async function bindToMac(claimKey, hardwareId, legacyId) {
+  const owner = `hw:${hardwareId}`;
+  if (await kv.set(claimKey, owner, { nx: true })) return true;
+  const current = await kv.get(claimKey);
+  if (current === owner) return true;
+  if (legacyId && current === legacyId) {
+    await kv.set(claimKey, owner);
+    return true;
+  }
+  return false;
+}
+
+async function checkPurchase(baseUrl, apiKey, input) {
+  if (input.startsWith('pay_') || input.startsWith('sub_')) {
+    const isSub = input.startsWith('sub_');
+    const res = await dodoFetch(baseUrl, `${isSub ? '/subscriptions' : '/payments'}/${encodeURIComponent(input)}`, apiKey);
+    if (res.status === 404) return fail(404, 'Order not found.');
+    if (!res.ok || !res.data) return fail(502, 'Unable to verify payment with Dodo Payments.');
+    if (res.data.refund_status === 'full') return fail(400, 'This order has been refunded.');
+    const paid = isSub ? res.data.status === 'active' : PAID_PAYMENT_STATUSES.has(res.data.status);
+    if (!paid) return fail(400, 'This order is not paid.');
+    if (!isForThisProduct(res.data)) return fail(400, 'This order is not for Mac Slice Pro.');
+    return { claimKey: input };
+  }
+
+  const res = await dodoFetch(baseUrl, '/licenses/validate', apiKey, {
+    method: 'POST',
+    body: JSON.stringify({ license_key: input })
+  });
+  if (res.ok && res.data?.valid === true) return { claimKey: `lic:${input}` };
+  return fail(400, 'Invalid Order ID or License Key.');
+}
+
+// An email is not a secret, so it only re-activates a Mac that already owns the purchase.
+async function findOwnedPurchase(baseUrl, apiKey, email, hardwareId, legacyId) {
+  for (const customer of await findCustomersByEmail(baseUrl, apiKey, email)) {
+    for (const id of await findValidLicenseIdsForCustomer(baseUrl, apiKey, customer.customer_id)) {
+      const owner = await kv.get(id);
+      if (owner && (owner === `hw:${hardwareId}` || owner === legacyId)) return { claimKey: id };
+    }
+  }
+  return fail(403, 'To activate this Mac, enter the Order ID (pay_...) or License Key from your receipt.');
+}
+
+async function verifyV2(baseUrl, apiKey, input, hardwareId, legacyId) {
+  if (!/^[0-9a-f]{64}$/.test(hardwareId)) return fail(400, 'Invalid device ID.');
+  const signingKey = loadSigningKey();
+  // Fail closed: without these there is no way to enforce one Mac per purchase.
+  if (!signingKey || !kv) return fail(500, 'Activation is temporarily unavailable.');
+
+  const purchase = input.includes('@')
+    ? await findOwnedPurchase(baseUrl, apiKey, input, hardwareId, legacyId)
+    : await checkPurchase(baseUrl, apiKey, input);
+  if (!purchase.claimKey) return purchase;
+
+  if (!(await bindToMac(purchase.claimKey, hardwareId, legacyId))) {
+    return fail(403, 'This purchase is already active on another Mac. Contact support to move it.');
+  }
+  const license = signLicense(signingKey, hardwareId, purchase.claimKey.replace(/^lic:/, ''));
+  return { statusCode: 200, body: { success: true, license } };
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'GET') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
   const rawTxn = Array.isArray(req.query.txn) ? req.query.txn[0] : req.query.txn;
+  const first = (value) => String((Array.isArray(value) ? value[0] : value) || '').trim();
   const rawMachineId = Array.isArray(req.query.machineId) ? req.query.machineId[0] : req.query.machineId;
   const input = String(rawTxn || '').trim();
   const machineId = rawMachineId ? String(rawMachineId).trim() : '';
@@ -309,7 +404,9 @@ export default async function handler(req, res) {
 
   try {
     let result;
-    if (input.startsWith('pay_')) {
+    if (first(req.query.v) === '2') {
+      result = await verifyV2(dodoBaseUrl, DODO_KEY, input, first(req.query.hw), first(req.query.legacyId));
+    } else if (input.startsWith('pay_')) { // Everything below serves Mac Slice 1.0.
       result = await verifySingleRecord(dodoBaseUrl, DODO_KEY, input, '/payments', machineId);
     } else if (input.startsWith('sub_')) {
       result = await verifySingleRecord(dodoBaseUrl, DODO_KEY, input, '/subscriptions', machineId);
