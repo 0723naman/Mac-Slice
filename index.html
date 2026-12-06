@@ -4,20 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mac Slice - Visualize & Reclaim Your Storage</title>
-    <meta name="description" content="Mac Slice maps your entire Mac file system in seconds. Visualize your storage, strip out hidden bloated architecture (Intel slices), and instantly reclaim gigabytes of space with absolute precision. Built natively for macOS.">
-    <meta property="og:title" content="Mac Slice - Visualize & Reclaim Your Storage" />
-    <meta property="og:description" content="Mac Slice maps your entire Mac file system in seconds. Visualize your storage, strip out hidden bloated architecture (Intel slices), and instantly reclaim gigabytes of space with absolute precision. Built natively for macOS." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.macslice.online" />
-    <meta property="og:image" content="https://www.macslice.online/assets/screenshots/real_hero_image.webp" />
-    <!-- Premium Fonts -->
+    <meta name="description" content="Mac Slice maps your entire Mac file system in seconds, strips hidden bloated architecture, and reclaims gigabytes with precision. Built natively for macOS.">
+    <meta property="og:title" content="Mac Slice - Visualize & Reclaim Your Storage">
+    <meta property="og:description" content="Mac Slice maps your entire Mac file system in seconds, strips hidden bloated architecture, and reclaims gigabytes with precision. Built natively for macOS.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.macslice.online/">
+    <meta property="og:image" content="https://www.macslice.online/assets/screenshots/real_hero_image.webp">
+    <meta name="color-scheme" content="light dark">
+    <link rel="canonical" href="https://www.macslice.online/">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- CSS -->
-    <link rel="stylesheet" href="styles.css?v=26">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="site.css?v=86">
+
     <!-- Vercel Web Analytics -->
     <script>
         window.va = window.va || function () { 
@@ -41,11 +40,6 @@
       src="https://datafa.st/js/script.js">
     </script>
 
-    <!-- SEO & Open Graph -->
-    <link rel="canonical" href="https://www.macslice.online/" />
-    <meta property="og:url" content="https://www.macslice.online/" />
-    <meta property="og:type" content="website" />
-
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-F9N2S4S064"></script>
     <script>
@@ -61,303 +55,172 @@
 
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2263235682558835" crossorigin="anonymous"></script>
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/mac_slice_logo.png">
+    <link rel="apple-touch-icon" href="/assets/mac_slice_logo.png">
+<script>(function(){var t="dark";try{t=localStorage.getItem("theme")||"dark"}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
 </head>
 <body>
-    <!-- Navigation -->
-              <header class="macslice-navbar-wrapper">
-    <nav class="macslice-navbar">
-      
-      
-      
-      <!-- Brand Section with Wave -->
-      <div class="macslice-brand">
-        <a href="index.html" class="macslice-brand-link">
-          <img src="assets/mac_slice_logo.webp" alt="Mac Slice Logo" class="macslice-brand-logo" />
-          <span class="macslice-brand-name">Mac slice</span>
-        </a>
-        <svg class="macslice-wave" viewBox="0 0 190 100" preserveAspectRatio="none">
-          <path d="M 0 100 C 35 100, 42 92, 55 65 C 68 36, 82 15, 101 15 C 121 15, 136 37, 149 65 C 161 91, 167 100, 190 100 L 190 100 L 0 100 Z" />
-        </svg>
-      </div>
-
-      <!-- Navigation Links -->
-      <div class="macslice-nav">
-        <div class="macslice-nav-links">
-          <a href="index.html#how-it-works" class="macslice-nav-link active">Features</a>
-          <a href="blog.html" class="macslice-nav-link">Blog</a>
-          <a href="pricing.html" class="macslice-nav-link">Pricing</a>
-          <a href="support.html" class="macslice-nav-link">Support</a>
-          
-        </div>
-      </div>
-
-      <!-- Right Actions -->
-      <div class="macslice-actions">
-        
-        <a href="pricing.html" class="macslice-buy">
-          Get Pro <span style="font-family: system-ui; font-size: 20px; line-height: 1;">→</span>
-        </a>
-        <button class="macslice-mobile-toggle" aria-label="Open menu">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#111318" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-        </button>
-      </div>
-
-    </nav>
-  </header>
-
-    <!-- Hero Section -->
-    <header class="hero">
-        <div class="hero-content">
-            <h1 class="hero-title">
-                Your Mac<br>
-                <div class="rotating-text-wrapper">
-                    <span style="visibility: hidden; display: inline-block; padding-bottom: 10px;">Deeply optimized</span>
-                    <span class="rotating-text">Lighter than air</span>
-                    <span class="rotating-text">Faster than ever</span>
-                    <span class="rotating-text">Deeply optimized</span>
-                </div>
-            </h1>
-            <p class="hero-subtitle">Visualize your entire file system in seconds, strip out hidden bloated architecture, and instantly reclaim gigabytes of space with absolute precision.</p>
-            <div class="hero-cta-group">
-                <a href="javascript:void(0)" onclick="openEmailModal('https://github.com/0723naman/Mac-Slice/releases/latest/download/MacSlice.dmg')" class="cta-primary">Download for free</a>
-                <a class="cta-primary cta-premium"  href="pricing.html">Get Pro</a>
-            </div>
-            <p class="hero-meta"><span style="color: var(--accent); font-weight: 600;">✨ Engineering Marvel: Only 4.2 MB (100% Native Swift)</span><br>Requires macOS 13.0 or later. Built exclusively for Apple Silicon and Intel.</p>
-        </div>
-        <div class="hero-image-container">
-            <video autoplay loop muted playsinline preload="auto" controls poster="assets/screenshots/real_hero_image.webp" class="hero-image" style="display: block; background: #000; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.22);">
-                <source src="assets/brag.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
-        </div>
-    </header>
-
-    <!-- Statement Section -->
-    <section class="statement-section">
-        <div class="statement-content">
-            <h2>Storage management shouldn't feel like a chore. It should feel like magic.</h2>
-            <p>Mac Slice was engineered from the ground up in pure Swift to be the fastest, safest, and most beautiful storage analyzer ever built for macOS. No bloated web frameworks. No spinning beachballs. Just pure, native performance.</p>
-        </div>
-    </section>
-
-    <!-- Feature 1: Architecture Stripper -->
-    <section class="feature-section left-align" id="features">
-        <div class="feature-text">
-            <h4 class="feature-eyebrow">Architecture Stripper</h4>
-            <h2 class="feature-title">Universal Binaries<br>Universally bloated</h2>
-            <p class="feature-desc">Over 60% of the apps on your Mac carry dead weight. Developers ship "Universal" apps containing both Intel (x86_64) and Apple Silicon (arm64) code so they run on any Mac. The problem? Your Mac only needs one of them.</p>
-            
-            <ul class="feature-list">
-                <li>
-                    <strong>Surgical Extraction</strong>
-                    <p>Mac Slice detects apps with redundant architectures and safely strips the unused code without breaking the app signature.</p>
-                </li>
-                <li>
-                    <strong>Massive Savings</strong>
-                    <p>Reclaim an average of 1.5GB to 3GB of space just by stripping heavy apps like Chrome, Xcode, and Adobe CC.</p>
-                </li>
-            </ul>
-        </div>
-        <div class="feature-image-wrapper parallax-img">
-            <img src="assets/screenshots/feature3.webp" srcset="assets/screenshots/feature3_mobile.webp 600w, assets/screenshots/feature3.webp 1200w" sizes="(max-width: 600px) 100vw, 800px" alt="Architecture Stripper">
-        </div>
-    </section>
-
-    <!-- Feature 2: Storage Analyzer -->
-    <section class="feature-section right-align">
-        <div class="feature-text">
-            <h4 class="feature-eyebrow">Cache & Log Analyzer</h4>
-            <h2 class="feature-title">Reclaim hidden developer storage</h2>
-            <p class="feature-desc">Go beyond the basics. Mac Slice scans the deepest layers of your library to find and eradicate hidden Xcode caches, orphaned developer logs, and massive temporary files.</p>
-            
-            <ul class="feature-list">
-                <li>
-                    <strong>Developer Caches</strong>
-                    <p>Safely clear out massive NPM, Pip, CocoaPods, and Homebrew caches with a single click.</p>
-                </li>
-                </li>
-            </ul>
-        </div>
-        <div class="feature-image-wrapper parallax-img">
-            <img src="assets/screenshots/media_1790450718337.webp" srcset="assets/screenshots/media_1790450718337_mobile.webp 600w, assets/screenshots/media_1790450718337.webp 1200w" sizes="(max-width: 600px) 100vw, 800px" alt="Storage Analyzer">
-        </div>
-    </section>
-
-    <!-- Feature 3: Orphaned File Detection -->
-    <section class="feature-section left-align">
-        <div class="feature-text">
-            <h4 class="feature-eyebrow">App Residue Analyzer</h4>
-            <h2 class="feature-title">Orphaned File Detection</h2>
-            <p class="feature-desc">Dragging an app to the trash leaves behind gigabytes of preference files, application support folders, and hidden caches. Mac Slice hunts them down and safely obliterates them.</p>
-        </div>
-        <div class="feature-image-wrapper parallax-img">
-            <img src="assets/screenshots/media_1790450535782.webp" srcset="assets/screenshots/media_1790450535782_mobile.webp 600w, assets/screenshots/media_1790450535782.webp 1200w" sizes="(max-width: 600px) 100vw, 800px" alt="Orphaned File Detection">
-        </div>
-    </section>
-
-    <!-- Feature 4: System Monitor -->
-    <section class="feature-section right-align">
-        <div class="feature-text">
-            <h4 class="feature-eyebrow">Real-Time Telemetry</h4>
-            <h2 class="feature-title">Your Mac’s vitals,<br>at a glance</h2>
-            <p class="feature-desc">Monitor your CPU load, memory pressure, and live network speeds in a beautifully designed dashboard. Keep an eye on core temperatures across your P-Cores, E-Cores, and GPU.</p>
-        </div>
-        <div class="feature-image-wrapper parallax-img">
-            <img src="assets/screenshots/feature2.webp" srcset="assets/screenshots/feature2_mobile.webp 600w, assets/screenshots/feature2.webp 1200w" sizes="(max-width: 600px) 100vw, 800px" alt="System Monitor">
-        </div>
-    </section>
-
-    <!-- Bento Box Grid -->
-    <section class="bento-section">
-        <div class="bento-header">
-            <h2>Small details. Massive impact.</h2>
-            <p>Every inch of Mac Slice is designed to make you faster and give you total control over your machine.</p>
-        </div>
-        
-        <div class="bento-grid">
-            <div class="bento-card span-2 dark-card">
-                <h3>Global Spotlight Search</h3>
-                <p>Press <strong>⌘⇧Space</strong> from anywhere in macOS to instantly summon the Mac Slice search bar. Find massive hidden files or ancient developer caches without even opening the main app.</p>
-            </div>
-            
-            <div class="bento-card">
-                <h3>Only 4.2 MB (100% Native)</h3>
-                <p>No Electron. No Chromium bloat. Built purely with Apple's native Swift frameworks, resulting in a microscopic 4.2 MB app that launches instantly and uses zero background battery.</p>
-            </div>
-            
-            <div class="bento-card">
-                <h3>Smart Highlights</h3>
-                <p>Don't want to dig? Mac Slice automatically surfaces your largest downloads, oldest files, and heaviest developer folders the second you launch.</p>
-            </div>
-            
-            <div class="bento-card span-2 image-card">
-                <h3>Menu Bar Ready</h3>
-                <p>Always one click away. Monitor your disk usage and trigger quick cleans right from your Mac's menu bar.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- How Mac Slice Works -->
-    <section class="how-it-works-section" id="how-it-works">
-        <div class="how-it-works-header">
-            <h2>How Mac Slice Works</h2>
-            <p>A look under the hood at our lightning-fast cleaning engine.</p>
-        </div>
-        
-
-        <div class="how-it-works-video-wrapper mobile-only-video" style="position: relative; max-width: 1000px; margin: 40px auto 60px auto; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.5); border: 1px solid var(--border-color);">
-            <video autoplay loop muted playsinline preload="auto" controls style="width: 100%; display: block; background: #000;">
-                <source src="assets/hero_video_web.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
-        </div>
-
-        <div class="steps-container">
-            <div class="step-box">
-                <div class="step-number">01</div>
-                <h3>Deep System Traversal</h3>
-                <p>Mac Slice uses high-performance native Swift file enumerators to scan millions of files in seconds, bypassing slow generic methods to rapidly map your entire drive.</p>
-            </div>
-            <div class="step-box">
-                <div class="step-number">02</div>
-                <h3>Intelligent Pattern Matching</h3>
-                <p>Our engine actively hunts for heavy developer directories (like node_modules and .venv), dormant AI models (Hugging Face, Ollama), and bloated Universal Binaries.</p>
-            </div>
-            <div class="step-box">
-                <div class="step-number">03</div>
-                <h3>Safe & Surgical Removal</h3>
-                <p>We don't just blindly delete. Mac Slice carefully extracts unused architecture code (lipo commands) and clears orphaned cache folders while strictly protecting system integrity.</p>
-            </div>
-        </div>
-    </section>
-
-    
-
-    <!-- FAQ Section -->
-    <section class="faq-section" id="faq">
-        <h2>Questions about Mac Slice</h2>
-        <div class="faq-container">
-            <div class="faq-item">
-                <button class="faq-question">What does the free version do?<span class="icon">+</span></button>
-                <div class="faq-answer"><p>The free version allows you to map your entire drive, view live system telemetry, and see how much space is consumed by junk. However, exact file paths and bulk-cleaning features are locked behind Pro.</p></div>
-            </div>
-            <div class="faq-item">
-                <button class="faq-question">Why shouldn't I just use macOS's built-in tool?<span class="icon">+</span></button>
-                <div class="faq-answer"><p>The built-in Apple tool is great for basic file deletion, but it doesn't find orphaned developer caches (like pip, node_modules), hidden AI models, or let you surgically strip Universal Binaries to save gigabytes.</p></div>
-            </div>
-            <div class="faq-item">
-                <button class="faq-question">Is the Architecture Stripper safe?<span class="icon">+</span></button>
-                <div class="faq-answer"><p>Yes. We use standard command-line tools to safely extract the architecture you don't need (e.g., removing Intel code from an Apple Silicon Mac). We ensure critical app signatures remain completely intact.</p></div>
-            </div>
-            <div class="faq-item">
-                <button class="faq-question">Are there any recurring fees?<span class="icon">+</span></button>
-                <div class="faq-answer"><p>No. We detest subscription software for utilities. You pay once for the Lifetime License and own all current and future features forever.</p></div>
-            </div>
-            <div class="faq-item">
-                <button class="faq-question">Which version should I download, Silicon or Intel?<span class="icon">+</span></button>
-                <div class="faq-answer"><p>Mac Slice is a Universal Binary, meaning the single download works natively and beautifully on both Apple Silicon (M1/M2/M3/M4) and Intel Macs.</p></div>
-            </div>
-            <div class="faq-item">
-                <button class="faq-question">Do you offer refunds?<span class="icon">+</span></button>
-                <div class="faq-answer"><p>Yes. If you aren't completely thrilled with the amount of storage Mac Slice reclaims, just email us within 7 days for a hassle-free full refund.</p></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Final Glow CTA -->
-    <section class="final-glow-cta">
-        <div class="glow-box">
-            <h2>Get your gigabytes back starting at $11.99</h2>
-            <p>One payment, yours for good. If it doesn't earn its place in<br>7 days, email us for a full refund.</p>
-            <a class="cta-premium-pink large"  href="pricing.html">Get Mac Slice Pro &rarr;</a>
-            <div class="guarantee-small justify-center mt-3">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg>
-                One-time payment &middot; 7-day money-back guarantee
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="footer-content" style="max-width: 1100px; padding: 40px 24px; margin: 0 auto;">
-            <div class="footer-grid">
-                
-                <!-- Left: Copyright & Links -->
-                <div class="left">
-                    <p class="footer-copyright" style="margin: 0; color: var(--text-secondary); font-size: 14px;">&copy; 2026 Mac Slice. Built natively for macOS.</p>
-                    <div class="footer-links-stacked">
-                        <a href="pricing.html">Pricing</a>
-                        <a href="privacy.html">Privacy Policy</a>
-                        <a href="terms.html">Terms of Service</a>
-                        <a href="refunds.html">Refund Policy</a>
-                        <a href="support.html">Contact Support</a>
-                    </div>
-                </div>
-                
-                <!-- Center: Logo/Name -->
-                <div class="center" style="display: flex; justify-content: center; align-items: flex-start; padding-top: 4px;">
-                    <span class="editorial-font" style="font-size: 36px; font-weight: 700; letter-spacing: -1px; color: var(--text-primary);">mac slice</span>
-                </div>
-                
-                <!-- Right: Follow me + Circular X Icon -->
-                <div class="right">
-                    <span style="font-size: 14px; font-weight: 500; color: var(--text-secondary); margin-top: 14px;">Follow me</span>
-                    <a href="https://x.com/thenamanraj" target="_blank" aria-label="X" class="circle-x-btn">
-                        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                    </a>
-                </div>
-
-            </div>
-        </div>
-    </footer>
-
-    
-        </div>
+<a class="skip" href="#main" style="position:absolute;left:-999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><img src="assets/mac_slice_logo.webp" alt="" width="30" height="30">Mac Slice</a>
+    <ul class="nav-links">
+      <li><a href="index.html#features" aria-current="page">Features</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="support.html">Support</a></li>
+    </ul>
+    <div class="nav-cta">
+      <button class="theme-btn" type="button" aria-label="Toggle light or dark theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <a class="btn btn-ghost btn-sm" href="javascript:void(0)" onclick="openEmailModal('https://github.com/0723naman/Mac-Slice/releases/latest/download/MacSlice.dmg')">Download</a>
+      <a class="btn btn-solid btn-sm" href="pricing.html">Get Pro</a>
     </div>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+</header>
 
-    <!-- GSAP for Apple-like Animations -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <script src="main.js?v=26"></script>
+<main id="main">
+<section class="axhero" id="features"><div class="axhero-in">
+  <div class="ax-left">
+    <div class="ax-mid">
+      <div class="ax-dots" aria-hidden="true">&middot;&middot;&middot;</div>
+      <h1>Slice away<i>the</i>bloat</h1>
+      <p>Mac Slice maps your drive in seconds, finds caches, leftovers and duplicate code, and clears them safely.</p>
+      <div class="ax-btns"><a class="btn btn-solid" href="javascript:void(0)" onclick="openEmailModal('https://github.com/0723naman/Mac-Slice/releases/latest/download/MacSlice.dmg')">Download free</a><a class="btn btn-ghost" href="pricing.html">Get Mac Slice Pro</a></div>
+    </div>
+    <div class="ax-trust"><small>FINDS JUNK IN EVERY CORNER, INCLUDING</small><div><span>npm</span><span>Homebrew</span><span>Xcode</span><span>CocoaPods</span><span>Ollama</span><span>+ hundreds more</span></div></div>
+  </div>
+  <div class="ax-right">
+    <canvas id="ax-cloud" aria-hidden="true"></canvas>
+    <div class="ax-slides" aria-live="polite"><figure class="ax-slide icon active" data-i="0"><div class="pc" aria-hidden="true">
+  <span class="fly f1">node_modules</span><span class="fly f2">DerivedData</span><span class="fly f3">.cache</span>
+  <div class="pc-body"><div class="pc-screen">
+    <div class="ui-top"><i></i><i></i><i></i><span>Macintosh HD</span></div>
+    <div class="ui-num"><b class="num"></b><small>GB used</small></div>
+    <div class="ui-track"><i class="fill"></i></div>
+    <div class="ui-rows"><div class="row r1"><s></s>Xcode DerivedData<em>41 GB</em></div><div class="row r2"><s></s>node_modules<em>63 GB</em></div><div class="row r3"><s></s>App leftovers<em>43 GB</em></div></div>
+    <div class="ui-btn">Clean</div>
+  </div><div class="pc-chin"><span></span></div></div>
+  <div class="pc-neck"></div><div class="pc-foot"></div>
+  <div class="pc-badge"><b>147 GB</b> freed</div>
+</div></figure><figure class="ax-slide" data-i="1"><div class="shot"><img src="assets/screenshots/feature3.webp" alt="Architecture Stripper" draggable="false"></div></figure><figure class="ax-slide" data-i="2"><div class="shot"><img src="assets/screenshots/media_1790450718337.webp" alt="Junk Cleaner" loading="lazy" draggable="false"></div></figure><figure class="ax-slide" data-i="3"><div class="shot"><img src="assets/screenshots/media_1790450535782.webp" alt="Leftover Cleanup" loading="lazy" draggable="false"></div></figure><figure class="ax-slide" data-i="4"><div class="shot"><img src="assets/screenshots/feature2.webp" alt="System Monitor" loading="lazy" draggable="false"></div></figure></div>
+    <div class="ax-glass"><div class="ax-text active" data-i="0"><span class="gnum">01 &middot; MAC SLICE</span><h3>The native Mac storage cleaner.</h3><p>Maps your drive in seconds, then clears caches, leftovers and duplicate code safely. A 5 MB download, one payment, no subscription.</p></div><div class="ax-text" data-i="1"><span class="gnum">02 &middot; ARCHITECTURE STRIPPER</span><h3>Universal binaries, universally bloated.</h3><p>Over 60% of apps carry Intel and Apple Silicon code side by side. Mac Slice strips the half your Mac never runs, without breaking the signature.</p></div><div class="ax-text" data-i="2"><span class="gnum">03 &middot; JUNK CLEANER</span><h3>Hidden developer storage, found.</h3><p>Scans the deep corners of your Library for Xcode caches, stale logs and huge temporary files. Clear npm, pip, CocoaPods and Homebrew in one click.</p></div><div class="ax-text" data-i="3"><span class="gnum">04 &middot; LEFTOVER CLEANUP</span><h3>What apps leave behind.</h3><p>Dragging an app to the Trash leaves preferences, support folders and caches behind. Mac Slice finds them and removes them safely.</p></div><div class="ax-text" data-i="4"><span class="gnum">05 &middot; SYSTEM MONITOR</span><h3>Your Mac&rsquo;s vitals, at a glance.</h3><p>CPU load, memory pressure and live network speed in one dashboard, with core temperatures across P-cores, E-cores and GPU.</p></div></div>
+    <div class="ax-arrows"><span class="ax-count" aria-hidden="true">01 / 05</span><button class="ax-prev" type="button" aria-label="Previous feature">&larr;</button><button class="ax-next" type="button" aria-label="Next feature">&rarr;</button></div>
+  </div></section>
+
+<div class="sheet">
+  <section class="about">
+    <div class="wrap">
+      <div class="ab-head" data-reveal>
+        <span class="ab-eyebrow">About Mac Slice</span>
+        <h2 class="ab-title">Finds what macOS <i>hides.</i></h2>
+        <p class="ab-sub">Gigabytes of caches, leftovers and duplicate code, cleared in minutes, not afternoons.</p>
+      </div>
+      <div class="stats" data-reveal>
+        <div class="stat"><b><span data-count="5" data-dec="0">5</span> MB</b><span>The whole download. No Electron, no Chromium.</span></div>
+        <div class="stat"><b><span data-count="100">100</span>%</b><span>Native Swift, for Apple Silicon and Intel.</span></div>
+        <div class="stat"><b>1.5&ndash;3 GB</b><span>Typical savings from stripping heavy apps.</span></div>
+        <div class="stat"><b>$<span data-count="11.99" data-dec="2">11.99</span></b><span>Once. No subscription, ever.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how-it-works">
+    <div class="wrap">
+      <div class="how-grid">
+        <div class="ab-head" data-reveal>
+          <span class="ab-eyebrow">How it works</span>
+          <h2 class="ab-title">Scan. Match. <i>Remove.</i></h2>
+          <p class="ab-sub">Cleaning a Mac shouldn&rsquo;t mean digging through Library folders all day.</p>
+        </div>
+        <div class="how-cards" data-reveal>
+          <div class="hcard"><div class="top"><span class="n">[01]</span><span class="circle">&nearr;</span></div><div><h3>Scan</h3><p>Native Swift enumerators map millions of files in seconds. Pick your whole Mac, your home folder or any folder.</p></div></div>
+          <div class="hcard"><div class="top"><span class="n">[02]</span><span class="circle">&nearr;</span></div><div><h3>Match</h3><p>Finds <code class="code">node_modules</code>, <code class="code">.venv</code>, dormant AI models, leftovers and bloated universal binaries.</p></div></div>
+          <div class="hcard"><div class="top"><span class="n">[03]</span><span class="circle">&nearr;</span></div><div><h3>Remove</h3><p>Strips unused architectures with <code class="code">lipo</code> and clears orphaned caches, protecting system files.</p></div></div>
+        </div>
+        <div class="how-media" data-reveal><video autoplay loop muted playsinline preload="metadata" poster="assets/brag-hero-poster.jpg" aria-label="Mac Slice demo"><source src="assets/brag-hero.mp4" type="video/mp4"></video><button class="vid-sound" type="button" aria-pressed="false" aria-label="Turn sound on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="m16 9 6 6m0-6-6 6"/></svg><span>Sound off</span></button><div class="vid-ctrl"><button class="vid-pp" type="button" aria-label="Pause video">Pause</button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cats">
+    <div class="wrap">
+      <div class="ab-head" data-reveal><span class="ab-eyebrow">What it cleans</span><h2 class="ab-title">Every corner <i>of your Mac.</i></h2><p class="ab-sub">Mac Slice looks in the places Finder doesn&rsquo;t, and tells you exactly what it found.</p></div>
+      <div class="cat-grid" data-reveal><div class="cat"><span class="n">01</span><div><h3>Developer caches</h3><p class="sub">npm, pip, CocoaPods, Homebrew and Xcode DerivedData, cleared in one click.</p></div><div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="cat"><span class="n">02</span><div><h3>App leftovers</h3><p class="sub">Preferences, support folders and caches that apps leave behind after you delete them.</p></div><div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="cat"><span class="n">03</span><div><h3>Universal binaries</h3><p class="sub">Intel code your Apple Silicon Mac never runs, stripped without breaking signatures.</p></div><div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="cat"><span class="n">04</span><div><h3>Large and old files</h3><p class="sub">Your biggest downloads, disk images and forgotten files, surfaced after every scan.</p></div><div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="cat"><span class="n">05</span><div><h3>AI models</h3><p class="sub">Dormant Hugging Face and Ollama models quietly taking up gigabytes.</p></div><div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="ab-head" data-reveal><span class="ab-eyebrow">The details</span><h2 class="ab-title">Small things, <i>done properly.</i></h2><p class="ab-sub">The little touches that make Mac Slice quick to reach and safe to run.</p></div>
+    <div class="cards" data-reveal>
+      <div class="spot wide dark"><div class="big">&#8984;&#8679;Space</div><h3>Search from anywhere</h3><p>Summon Mac Slice search from any app and find huge files without opening the main window.</p></div>
+      <div class="spot wide"><div class="big"><span data-count="5" data-dec="0">5</span> MB</div><h3>Five megabytes</h3><p>No Electron, no bundled browser. Native Swift frameworks mean it launches instantly and sips battery.</p></div>
+      <div class="spot"><h3>Smart highlights</h3><p>Largest downloads, oldest files and heaviest developer folders surface the moment a scan finishes.</p></div>
+      <div class="spot"><h3>Lives in the menu bar</h3><p>Check disk usage and start a quick clean without opening a window.</p></div>
+      <div class="spot"><h3>Safe by default</h3><p>Removals are previewed first, and system files are protected.</p></div>
+    </div>
+  </div>
+</section>
+
+
+
+  <section class="section" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="ab-head" data-reveal><span class="ab-eyebrow">FAQ</span><h2 class="ab-title">Questions, <i>answered.</i></h2><p class="ab-sub">Everything people ask before they download. Still stuck? <a href="support.html">Contact support</a>.</p></div>
+    <div class="faq" data-reveal>
+      <details><summary>What does the free version do?</summary><p>It maps your whole drive, shows live system telemetry and totals how much space is junk. Exact file paths and bulk cleaning are part of Pro.</p></details>
+      <details><summary>Why not just use macOS&rsquo;s built-in storage tool?</summary><p>It&rsquo;s fine for basic deletion, but it doesn&rsquo;t find orphaned developer caches like pip or node_modules, hidden AI models, or let you strip universal binaries to save gigabytes.</p></details>
+      <details><summary>Is the Architecture Stripper safe?</summary><p>Yes. It uses standard command-line tools to remove the architecture your Mac doesn&rsquo;t need, such as Intel code on an Apple Silicon Mac, and keeps app signatures intact.</p></details>
+      <details><summary>Are there recurring fees?</summary><p>No. Pro is a single payment. You keep it, and all current and future features, for good.</p></details>
+      <details><summary>Silicon or Intel download?</summary><p>One download. Mac Slice is a universal app and runs natively on Apple Silicon (M1 to M5) and Intel Macs.</p></details>
+      <details><summary>Do you offer refunds?</summary><p>Yes. If Mac Slice doesn&rsquo;t earn its place, email us within 7 days of purchase for a full refund. See the <a href="refunds.html">refund policy</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+
+</div>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-fan" data-reveal>
+      <h2>Let your Mac<br>breathe again.</h2>
+      <p>One payment of $11.99, yours for good. If it doesn&rsquo;t earn its place in 7 days, email us for a full refund.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid btn-lg" href="pricing.html">Get Mac Slice Pro</a>
+        <a class="btn btn-ghost btn-lg" href="javascript:void(0)" onclick="openEmailModal(+DMG+)">Download free</a>
+      </div>
+      <div class="fan" aria-hidden="true">
+        <img src="assets/screenshots/feature2.webp" alt="" loading="lazy">
+        <img src="assets/screenshots/media_1790450535782.webp" alt="" loading="lazy">
+        <img src="assets/screenshots/feature3.webp" alt="" loading="lazy">
+        <img src="assets/screenshots/media_1790450718337.webp" alt="" loading="lazy">
+        <img src="assets/screenshots/real_hero_image.webp" alt="" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-intro"><b>Mac Slice</b><p>The native macOS storage cleaner. One payment, no subscription.</p></div>
+      <div class="foot-col"><h4>Product</h4>
+        <a href="index.html#features">Features</a><a href="pricing.html">Pricing</a><a href="blog.html">Blog</a></div>
+      <div class="foot-col"><h4>Help</h4>
+        <a href="support.html">Contact support</a><a href="refunds.html">Refund policy</a><a href="https://x.com/thenamanraj" target="_blank" rel="noopener">Follow on X</a></div>
+      <div class="foot-col"><h4>Legal</h4>
+        <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a></div>
+    </div>
+    <div class="foot-base"><span>&copy; 2026 Mac Slice. Built natively for macOS.</span><span>macOS 13 or later &middot; Apple Silicon and Intel</span></div>
+  </div>
+<div class="foot-giant" aria-hidden="true">mac slice</div>
+</footer>
+<script src="hero-cloud.js?v=78" defer></script>
+<script src="site.js?v=86"></script>
 </body>
 </html>

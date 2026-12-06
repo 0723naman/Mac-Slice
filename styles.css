@@ -114,7 +114,7 @@ body {
     border-radius: 980px;
     font-size: 16px;
     font-weight: 500;
-    transition: all 0.2s ease;
+    transition: background-color .2s ease, border-color .2s ease, transform .12s ease-out;
     cursor: pointer;
     font-family: 'Inter';
 }
@@ -1597,4 +1597,39 @@ So I will make the brand area solid white and use the wave. */
   .macslice-wave { display: none; }
   .macslice-brand-logo { width: 48px; height: 48px; border-radius: 14px; }
   .macslice-brand-name { font-size: 24px; }
+}
+
+
+/* ---- Apple-style polish: instant press feedback, focus, accessibility ---- */
+.cta-primary, .panel-btn, .cta-premium-pink, .macslice-buy {
+  transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .12s ease-out;
+}
+.cta-primary:active, .panel-btn:active, .cta-premium-pink:active, .macslice-buy:active {
+  transform: scale(0.97);
+  transition-duration: .08s;
+}
+:focus-visible {
+  outline: 2px solid var(--accent, #ff2975);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+:focus:not(:focus-visible) { outline: none; }
+
+/* Large display type: tighter tracking and leading as size grows */
+.hero-title, .pricing-title { letter-spacing: -0.03em; line-height: 1.04; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+  .macslice-buy:hover { transform: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .macslice-navbar { background: #fff !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+}
+@media (prefers-contrast: more) {
+  .cta-primary, .panel-btn.outline { border-color: currentColor; }
 }

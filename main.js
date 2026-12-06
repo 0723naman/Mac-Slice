@@ -665,8 +665,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (matchedLink) {
         matchedLink.classList.add('active');
-        setTimeout(() => moveActivePill(matchedLink), 150);
-        window.addEventListener('resize', () => moveActivePill(document.querySelector('.macslice-nav-link.active')));
     }
 });
 
