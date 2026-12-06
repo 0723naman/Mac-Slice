@@ -299,6 +299,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         header.querySelectorAll('.nav-links a').forEach(a =>
             a.addEventListener('click', () => header.classList.remove('menu-open')));
+        document.addEventListener('click', e => {
+            if (header.classList.contains('menu-open') && !header.contains(e.target)) { header.classList.remove('menu-open'); toggle.setAttribute('aria-expanded', 'false'); }
+        });
         document.addEventListener('keydown', e => {
             if (e.key === 'Escape') header.classList.remove('menu-open');
         });
