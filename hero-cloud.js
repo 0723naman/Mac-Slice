@@ -47,13 +47,20 @@
   right.addEventListener('mouseenter', function () { hov = true; }); right.addEventListener('mouseleave', function () { hov = false; restart(); });
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }, { threshold: .25 }).observe(right);
   restart();
-  /* nav "Features": jump to the hero and show slide 1; highlight only while the hero is on screen */
-  var navF = document.querySelectorAll('a[href$="#features"]'), hero = document.getElementById('features');
-  navF.forEach(function (a) { a.addEventListener('click', function (ev) { var p = location.pathname; if (hero && /(^|\/)(index\.html)?$/.test(p)) { ev.preventDefault(); hero.scrollIntoView({ behavior: 'smooth' }); history.replaceState(null, '', p + '#features'); } if (k !== 0) show(0, -1); else restart(); }); });
-  var featLink = document.querySelector('.nav-links a[href$="#features"]');
-  if (featLink && hero && 'IntersectionObserver' in window) new IntersectionObserver(function (e) {
-    if (e[0].isIntersecting) featLink.setAttribute('aria-current', 'page'); else featLink.removeAttribute('aria-current');
-  }, { threshold: .35 }).observe(hero);
+  /* nav: Features opens slide 02 and is highlighted only while the hero is in view after clicking it;
+     the logo / a fresh visit shows slide 01 with nothing highlighted */
+  var hero = document.getElementById('features'), featLink = document.querySelector('.nav-links a[href$="#features"]'), onHome = /(^|\/)(index\.html)?$/.test(location.pathname), armed = false;
+  function mark(on) { if (!featLink) return; if (on) featLink.setAttribute('aria-current', 'page'); else featLink.removeAttribute('aria-current'); }
+  mark(false);
+  document.querySelectorAll('a[href$="#features"]').forEach(function (a) { a.addEventListener('click', function (ev) {
+    if (hero && onHome) { ev.preventDefault(); hero.scrollIntoView({ behavior: 'smooth' }); history.replaceState(null, '', location.pathname + '#features'); }
+    armed = true; mark(true); if (k !== 1) show(1, 1); else restart();
+  }); });
+  document.querySelectorAll('a.logo, .nav a[href="index.html"], header a[href="index.html"]').forEach(function (a) { a.addEventListener('click', function (ev) {
+    if (!onHome) return; ev.preventDefault(); armed = false; mark(false); window.scrollTo({ top: 0, behavior: 'smooth' }); history.replaceState(null, '', location.pathname); if (k !== 0) show(0, -1); else restart();
+  }); });
+  if (location.hash === '#features' && hero) { armed = true; mark(true); show(1, 1); }
+  if (hero && 'IntersectionObserver' in window) new IntersectionObserver(function (e) { if (!e[0].isIntersecting) { armed = false; mark(false); } else if (armed) mark(true); }, { threshold: .35 }).observe(hero);
 })();
 (function () {
   var box = document.querySelector('.how-media'); if (!box) return;
