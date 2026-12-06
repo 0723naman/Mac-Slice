@@ -42,13 +42,28 @@
 })();
 (function () {
   var box = document.querySelector('.how-media'); if (!box) return;
-  var v = box.querySelector('video'), sb = box.querySelector('.vid-sound'), pp = box.querySelector('.vid-pp');
+  var v = box.querySelector('video'), sb = box.querySelector('.vid-sound'), pp = box.querySelector('.vid-pp'),
+      seek = box.querySelector('.vid-seek'), tm = box.querySelector('.vid-time'), dragging = false;
+  function fmt(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function paint() {
+    var d = v.duration || 0, p = d ? v.currentTime / d : 0;
+    if (!dragging) seek.value = Math.round(p * 1000);
+    seek.style.setProperty('--p', (seek.value / 10) + '%');
+    seek.setAttribute('aria-valuetext', fmt(v.currentTime) + ' of ' + fmt(d));
+    tm.textContent = fmt(v.currentTime);
+  }
+  function syncPP() { var paused = v.paused; pp.classList.toggle('paused', paused); pp.setAttribute('aria-label', paused ? 'Play video' : 'Pause video'); }
   sb.onclick = function () {
     v.muted = !v.muted; if (!v.muted) { v.volume = 1; v.play().catch(function () {}); }
     sb.setAttribute('aria-pressed', String(!v.muted)); sb.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off');
-    sb.querySelector('span').textContent = v.muted ? 'Sound off' : 'Sound on'; sb.classList.toggle('on', !v.muted);
+    sb.classList.toggle('on', !v.muted);
   };
-  pp.onclick = function () { if (v.paused) { v.play(); pp.textContent = 'Pause'; } else { v.pause(); pp.textContent = 'Play'; } };
+  pp.onclick = function () { if (v.paused) v.play().catch(function () {}); else v.pause(); };
+  seek.addEventListener('input', function () { dragging = true; if (v.duration) v.currentTime = (seek.value / 1000) * v.duration; paint(); });
+  seek.addEventListener('change', function () { dragging = false; });
+  v.addEventListener('timeupdate', paint); v.addEventListener('loadedmetadata', paint);
+  v.addEventListener('play', syncPP); v.addEventListener('pause', syncPP);
+  paint(); syncPP();
 })();
 
 /* GB counter on the computer: 238 -> 91 -> 238, driven by JS so it never shows 0 in any browser */

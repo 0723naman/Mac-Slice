@@ -1172,3 +1172,19 @@ a.inline, .doc a { color: #124792; }
 @media (max-width: 700px) { .faq details p { padding-left: 24px !important; } .faq summary { padding: 18px !important; } }
 .cats + .section { padding-top: 64px !important; }
 .ax-trust div span:last-child { font-family: var(--mono); font-style: normal; font-weight: 500; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; align-self: center; }
+
+/* video controls: pause, timeline, sound (icons only) */
+.vid-bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 14px; padding: 34px 18px 14px; background: linear-gradient(to top, rgba(3,10,26,.78), rgba(3,10,26,0)); z-index: 3; }
+.how .how-media > .vid-bar { width: auto !important; height: auto !important; }
+.vid-bar .vid-pp, .vid-bar .vid-sound { position: static; flex: none; width: 40px; height: 40px; padding: 0; justify-content: center; gap: 0; border-radius: 50%; }
+.vid-bar svg { width: 18px; height: 18px; display: block; }
+.vid-pp .pl { display: none; } .vid-pp.paused .pl { display: inline; } .vid-pp.paused .pa { display: none; }
+.vid-sound .w { display: none; } .vid-sound.on .w { display: inline; } .vid-sound.on .x { display: none; }
+.vid-time { flex: none; min-width: 34px; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: rgba(255,255,255,.85); font-variant-numeric: tabular-nums; }
+.vid-seek { -webkit-appearance: none; appearance: none; flex: 1; height: 22px; margin: 0; background: transparent; cursor: pointer; --p: 0%; }
+.vid-seek::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(to right, #fff var(--p), rgba(255,255,255,.28) var(--p)); }
+.vid-seek::-moz-range-track { height: 4px; border-radius: 4px; background: rgba(255,255,255,.28); }
+.vid-seek::-moz-range-progress { height: 4px; border-radius: 4px; background: #fff; }
+.vid-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 0 0 3px rgba(18,71,146,.55); }
+.vid-seek::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 0 0 3px rgba(18,71,146,.55); }
+.vid-seek:focus-visible, .vid-bar button:focus-visible { outline: 2px solid #8fb8dc; outline-offset: 3px; }
