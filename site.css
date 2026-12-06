@@ -1188,3 +1188,8 @@ a.inline, .doc a { color: #124792; }
 .vid-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 0 0 3px rgba(18,71,146,.55); }
 .vid-seek::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 0 0 3px rgba(18,71,146,.55); }
 .vid-seek:focus-visible, .vid-bar button:focus-visible { outline: 2px solid #8fb8dc; outline-offset: 3px; }
+
+/* hero screenshot slides: centre vertically in the space above the text card */
+.ax-slide:not(.icon) { top: 0; height: 80%; display: flex; align-items: center; }
+.ax-slide:not(.icon) .shot { width: 100%; }
+@media (max-width: 900px) { .ax-slide:not(.icon) { top: 0; height: 66%; } }
