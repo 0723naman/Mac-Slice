@@ -1014,7 +1014,6 @@ a.inline, .doc a { color: #124792; }
 .ax-slide.icon.out-l, .ax-slide.icon.out-r { transform: scale(.94); }
 
 /* hero computer sticker */
-@property --n { syntax: '<integer>'; inherits: false; initial-value: 238; }
 .ax-slide.icon { height: 72%; }
 .pc { position: relative; font-size: clamp(9px, 1.02vw, 14px); width: 30em; filter: drop-shadow(.22em 0 0 #fff) drop-shadow(-.22em 0 0 #fff) drop-shadow(0 .22em 0 #fff) drop-shadow(0 -.22em 0 #fff) drop-shadow(0 2.2em 2.2em rgba(3,20,51,.45)); transform: perspective(1400px) rotateY(-13deg) rotateX(3deg); animation: pcbob 6s ease-in-out infinite; }
 @keyframes pcbob { 50% { transform: perspective(1400px) rotateY(-9deg) rotateX(2deg) translateY(-.8em); } }
@@ -1024,8 +1023,7 @@ a.inline, .doc a { color: #124792; }
 .ui-top { display: flex; align-items: center; gap: .45em; font-size: .85em; color: #8fa3c8; margin-bottom: 1.2em; }
 .ui-top i { width: .8em; height: .8em; border-radius: 50%; background: #ff5f57; } .ui-top i:nth-child(2) { background: #febc2e; } .ui-top i:nth-child(3) { background: #28c840; } .ui-top span { margin-left: .6em; }
 .ui-num { display: flex; align-items: baseline; gap: .5em; }
-.ui-num b { font-size: 3.6em; line-height: 1; font-weight: 600; letter-spacing: -.04em; counter-reset: n var(--n); animation: pcnum 8s infinite; }
-.ui-num b::before { content: counter(n); }
+.ui-num b { font-size: 3.6em; line-height: 1; font-weight: 600; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .ui-num small { font-size: 1em; color: #8fa3c8; }
 .ui-track { height: .95em; border-radius: 1em; background: rgba(255,255,255,.1); margin: .9em 0 1.1em; overflow: hidden; }
 .ui-track .fill { display: block; height: 100%; border-radius: 1em; background: #ff5a4d; width: 95%; animation: pcfill 8s infinite; }
@@ -1042,7 +1040,6 @@ a.inline, .doc a { color: #124792; }
 .pc-badge b { font-size: 1.15em; }
 .fly { position: absolute; z-index: 3; left: 30%; top: 30%; padding: .45em .9em; border-radius: .5em; background: #fff; color: #052b6b; font-family: var(--mono); font-size: .95em; opacity: 0; box-shadow: 0 .6em 1.2em rgba(3,20,51,.3); white-space: nowrap; }
 .f1 { animation: pcfly1 8s infinite; } .f2 { animation: pcfly2 8s infinite; } .f3 { animation: pcfly3 8s infinite; }
-@keyframes pcnum { 0%, 24% { --n: 238; } 62%, 90% { --n: 91; } 100% { --n: 238; } }
 @keyframes pcfill { 0%, 24% { width: 95%; background: #ff5a4d; } 40% { background: #ffb02e; } 62%, 90% { width: 38%; background: #28c840; } 100% { width: 95%; background: #ff5a4d; } }
 @keyframes pcrow { 0%, 26% { opacity: 1; transform: none; } 34%, 90% { opacity: 0; transform: translateX(3em) scale(.9); } 98%, 100% { opacity: 1; transform: none; } }
 @keyframes pcrow2 { 0%, 34% { opacity: 1; transform: none; } 42%, 90% { opacity: 0; transform: translateX(3em) scale(.9); } 98%, 100% { opacity: 1; transform: none; } }
@@ -1052,7 +1049,7 @@ a.inline, .doc a { color: #124792; }
 @keyframes pcfly1 { 0%, 26% { opacity: 0; transform: translate(0,0) scale(.8); } 30% { opacity: 1; } 44%, 100% { opacity: 0; transform: translate(14em,-9em) rotate(14deg) scale(.7); } }
 @keyframes pcfly2 { 0%, 34% { opacity: 0; transform: translate(0,0) scale(.8); } 38% { opacity: 1; } 52%, 100% { opacity: 0; transform: translate(-13em,-10em) rotate(-12deg) scale(.7); } }
 @keyframes pcfly3 { 0%, 42% { opacity: 0; transform: translate(0,0) scale(.8); } 46% { opacity: 1; } 60%, 100% { opacity: 0; transform: translate(9em,-12em) rotate(10deg) scale(.7); } }
-@media (prefers-reduced-motion: reduce) { .pc, .pc *, .pc::before { animation: none !important; } .ui-num b { --n: 91; } .ui-track .fill { width: 38%; background: #28c840; } .row { display: none; } .pc-badge { transform: rotate(8deg) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .pc, .pc *, .pc::before { animation: none !important; } .ui-track .fill { width: 38%; background: #28c840; } .row { display: none; } .pc-badge { transform: rotate(8deg) scale(1); } }
 .ax-slide.icon .ax-chip { display: none; }
 .pc-screen { padding: 1em 1.3em; }
 .ui-top { margin-bottom: .6em; font-size: .8em; }

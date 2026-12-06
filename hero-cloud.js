@@ -50,3 +50,24 @@
   };
   pp.onclick = function () { if (v.paused) { v.play(); pp.textContent = 'Pause'; } else { v.pause(); pp.textContent = 'Play'; } };
 })();
+
+/* GB counter on the computer: 238 -> 91 -> 238, driven by JS so it never shows 0 in any browser */
+(function () {
+  var el = document.querySelector('.ui-num b'); if (!el) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { el.textContent = '91'; return; }
+  function val(p) { // p: 0..1 through the 8s loop, same timing as the bar and rows
+    if (p < .24) return 238;
+    if (p < .62) { var t = (p - .24) / .38; t = t * t * (3 - 2 * t); return 238 - 147 * t; }
+    if (p < .90) return 91;
+    var u = (p - .90) / .10; return 91 + 147 * u;
+  }
+  var start = null, last = '';
+  function tick(ts) {
+    if (start === null) start = ts;
+    var v = Math.max(91, Math.min(238, Math.round(val(((ts - start) % 8000) / 8000))));
+    var txt = String(v); if (txt !== last) { el.textContent = txt; last = txt; }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
