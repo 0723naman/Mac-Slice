@@ -10,20 +10,20 @@
     segs = []; if (spA <= .04) return;
     for (var s2 = -1; s2 <= 1; s2 += 2) for (var q = 0; q < 4; q++) {
       var a = head + s2 * (.62 + q * .52), ph = walk + q * 1.7 + (s2 > 0 ? Math.PI : 0), w = Math.sin(ph) * .3, l = Math.cos(ph) * 6;
-      var hx = spx + Math.cos(a) * 15, hy = spy + Math.sin(a) * 15;
-      var kx = spx + Math.cos(a + w * s2) * 60, ky = spy + Math.sin(a + w * s2) * 60;
-      var fx = spx + Math.cos(a + w * s2 + s2 * .32) * (112 + l), fy = spy + Math.sin(a + w * s2 + s2 * .32) * (112 + l);
+      var hx = spx + Math.cos(a) * 8, hy = spy + Math.sin(a) * 8;
+      var kx = spx + Math.cos(a + w * s2) * 30, ky = spy + Math.sin(a + w * s2) * 30;
+      var fx = spx + Math.cos(a + w * s2 + s2 * .32) * (54 + l * .6), fy = spy + Math.sin(a + w * s2 + s2 * .32) * (54 + l * .6);
       segs.push([hx, hy, kx, ky], [kx, ky, fx, fy]);
     }
   }
   function inSpider(x, y) {
-    var dx = x - spx, dy = y - spy; if (dx * dx + dy * dy > 15500) return false;
+    var dx = x - spx, dy = y - spy; if (dx * dx + dy * dy > 4900) return false;
     var cs = Math.cos(head), sn = Math.sin(head), f = dx * cs + dy * sn, r = -dx * sn + dy * cs;
-    if ((f + 18) * (f + 18) / 900 + r * r / 576 < 1) return true;       /* abdomen */
-    if ((f - 24) * (f - 24) + r * r < 200) return true;                  /* head */
+    if ((f + 9) * (f + 9) / 196 + r * r / 121 < 1) return true;       /* abdomen */
+    if ((f - 12) * (f - 12) + r * r < 40) return true;                  /* head */
     for (var i = 0; i < segs.length; i++) {
       var g = segs[i], vx = g[2] - g[0], vy = g[3] - g[1], wx = x - g[0], wy = y - g[1], u = (vx * wx + vy * wy) / (vx * vx + vy * vy); u = u < 0 ? 0 : u > 1 ? 1 : u;
-      var ex = wx - vx * u, ey = wy - vy * u; if (ex * ex + ey * ey < 28) return true;
+      var ex = wx - vx * u, ey = wy - vy * u; if (ex * ex + ey * ey < 12) return true;
     }
     return false;
   }
@@ -36,7 +36,7 @@
       var mask = 1 - (dx * dx + dy * dy);
       var n = fbm(i * .045 + t * .06 + drift + sx * 1.2, j * .06 - t * .02);
       var v = (n + mask * .9 - .72) * 2.1; if (v > 1) v = 1;
-      if (spA > .04 && inSpider(x, y)) { ctx.globalAlpha = spA; ctx.fillStyle = '#071a42'; ctx.beginPath(); ctx.arc(x, y, CELL * .55, 0, 6.283); ctx.fill(); ctx.fillStyle = '#fff'; continue; }
+      if (spA > .04 && inSpider(x, y)) { ctx.globalAlpha = spA; ctx.fillStyle = '#071a42'; ctx.beginPath(); ctx.arc(x, y, CELL * .5, 0, 6.283); ctx.fill(); ctx.fillStyle = '#fff'; continue; }
       if (v <= .04) continue;
       ctx.globalAlpha = v * .32; ctx.fillStyle = '#fff'; ctx.fillRect(x - CELL / 2, y - CELL / 2, CELL, CELL);
       ctx.globalAlpha = .55 + v * .45; ctx.beginPath(); ctx.arc(x, y, Math.max(.6, v * CELL * .46), 0, 6.283); ctx.fill();
@@ -45,10 +45,10 @@
   }
   function loop(ts) { if (ts - last > 33) { t += .05; drift += (target - drift) * .09; sx += (tx - sx) * .08; sy += (ty - sy) * .08;
       var on = px > -900; if (on && spA < .05) { spx = px; spy = py; }
-      if (on) { var ox = spx, oy = spy; spx += (px - spx) * .12; spy += (py - spy) * .12; var vx = spx - ox, vy = spy - oy, sp = Math.sqrt(vx * vx + vy * vy);
+      if (on) { var ox = spx, oy = spy; spx += (px - spx) * .22; spy += (py - spy) * .22; var vx = spx - ox, vy = spy - oy, sp = Math.sqrt(vx * vx + vy * vy);
         if (sp > .6) { var d2 = Math.atan2(vy, vx) - head; d2 = Math.atan2(Math.sin(d2), Math.cos(d2)); head += d2 * .18; }
         walk += sp * .09 + .03; }
-      spA += ((on ? 1 : 0) - spA) * .12; last = ts; draw(); } requestAnimationFrame(loop); }
+      if (!on) spA = 0; else spA += (1 - spA) * .3; last = ts; draw(); } requestAnimationFrame(loop); }
   var host = c.parentNode;
   host.addEventListener('pointermove', function (e) { var r = c.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; tx = (px / r.width - .5) * 2; ty = (py / r.height - .5) * 2; });
   host.addEventListener('pointerleave', function () { px = py = -999; tx = ty = 0; });
