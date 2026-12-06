@@ -1193,3 +1193,9 @@ a.inline, .doc a { color: #124792; }
 .ax-slide:not(.icon) { top: 0; height: 80%; display: flex; align-items: center; }
 .ax-slide:not(.icon) .shot { width: 100%; }
 @media (max-width: 900px) { .ax-slide:not(.icon) { top: 0; height: 66%; } }
+
+/* hero: slide counter sits above the arrows so it never overlaps the info card */
+.ax-arrows { flex-wrap: nowrap; }
+.ax-arrows .ax-count { position: absolute; right: 0; bottom: 48px; margin: 0; white-space: nowrap; }
+.ax-glass { width: min(440px, calc(100% - 150px)); }
+@media (max-width: 900px) { .ax-glass { width: calc(100% - 44px); } .ax-arrows .ax-count { position: static; margin-right: 10px; } }
