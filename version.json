@@ -1,5 +1,5 @@
 {
-  "latestVersion": "1.0.3",
+  "latestVersion": "1.0.4",
   "downloadURL": "https://www.macslice.online",
-  "releaseNotes": "New look, safer cleanup, one-time Pro license and automatic updates."
+  "releaseNotes": "New global search panel and a safer default shortcut (Control-Option-F)."
 }
