@@ -47,6 +47,13 @@
   right.addEventListener('mouseenter', function () { hov = true; }); right.addEventListener('mouseleave', function () { hov = false; restart(); });
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }, { threshold: .25 }).observe(right);
   restart();
+  /* nav "Features": jump to the hero and show slide 1; highlight only while the hero is on screen */
+  var navF = document.querySelectorAll('a[href$="#features"]'), hero = document.getElementById('features');
+  navF.forEach(function (a) { a.addEventListener('click', function (ev) { var p = location.pathname; if (hero && /(^|\/)(index\.html)?$/.test(p)) { ev.preventDefault(); hero.scrollIntoView({ behavior: 'smooth' }); history.replaceState(null, '', p + '#features'); } if (k !== 0) show(0, -1); else restart(); }); });
+  var featLink = document.querySelector('.nav-links a[href$="#features"]');
+  if (featLink && hero && 'IntersectionObserver' in window) new IntersectionObserver(function (e) {
+    if (e[0].isIntersecting) featLink.setAttribute('aria-current', 'page'); else featLink.removeAttribute('aria-current');
+  }, { threshold: .35 }).observe(hero);
 })();
 (function () {
   var box = document.querySelector('.how-media'); if (!box) return;
