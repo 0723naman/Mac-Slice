@@ -1226,16 +1226,16 @@ a.inline, .doc a { color: #124792; }
   .ax-arrows button { width: 48px; height: 48px; }
 }
 
-/* hero info card: keep text readable over the dot cloud (dark frosted scrim + soft shadow) */
+/* hero info card: original transparent white block; text kept readable with shadow + full opacity */
 .ax-glass {
-  background: linear-gradient(180deg, rgba(3,12,32,.72), rgba(3,12,32,.82));
-  -webkit-backdrop-filter: blur(22px) saturate(140%);
-  backdrop-filter: blur(22px) saturate(140%);
-  border-color: rgba(255,255,255,.22);
-  box-shadow: 0 0 0 14px rgba(3,12,32,.28), 0 18px 50px rgba(0,8,28,.55);
-  text-shadow: 0 1px 2px rgba(0,0,0,.45);
+  background: rgba(255,255,255,.2);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  border: 1px solid rgba(255,255,255,.35);
+  box-shadow: none;
+  text-shadow: 0 1px 3px rgba(0,16,48,.55), 0 0 12px rgba(0,16,48,.35);
 }
 .ax-glass h3 { color: #fff; }
-.ax-glass .gnum { color: #d7e6f6; }
-.ax-glass p { opacity: 1; color: #eaf2fb; font-size: 12px; }
+.ax-glass .gnum { color: #fff; }
+.ax-glass p { opacity: 1; color: #fff; font-size: 12px; font-weight: 500; }
 @media (max-width: 900px) { .ax-glass p { font-size: 12.5px; } }
