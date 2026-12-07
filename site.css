@@ -1285,3 +1285,17 @@ html { background-color: #000104; }
 .plans-3 .plan.pro .btn-solid { background: #639bc4 !important; color: #04122c !important; }
 .launch-bar { position: relative; z-index: 2; background: #07142e; backdrop-filter: blur(12px); }
 .plans.plans-3 { margin-top: 26px; }
+
+/* ---------- contrast fixes (Dec 2026 sweep) ---------- */
+/* ghost buttons read light in dark theme (e.g. Copy key on the success page) */
+:root[data-theme="dark"] .btn-ghost { color: #f2f6fc !important; border: 1px solid rgba(242,246,252,.45) !important; background: rgba(242,246,252,.06) !important; }
+:root[data-theme="dark"] .btn-ghost:hover { background: rgba(242,246,252,.16) !important; border-color: #f2f6fc !important; }
+#copy-key-btn { min-width: 120px; }
+/* pricing extras carry their own surface so they read in both themes */
+.launch-bar, .launch-bar .lb-text, .launch-bar .lb-clock, .launch-bar b { color: #f2f6fc; }
+.free-strip, .pull-up .guarantee { background: var(--card); color: var(--muted); }
+.free-strip b, .pull-up .guarantee b, .pull-up .guarantee a { color: var(--ink); }
+.plans-3 .plan:not(.pro) .price s { color: var(--muted); opacity: 1; }
+/* light theme: inline code and the "finds junk in" names a touch darker */
+:root[data-theme="light"] .ax-trust span { color: #4a5568; }
+.plans-3 .plan.pro .price s { color: #a9b6c8; }
