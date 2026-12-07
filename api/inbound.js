@@ -49,9 +49,9 @@ export default async function handler(req, res) {
   const { data: email, error } = await resend.emails.receiving.get(emailId);
   if (error) return res.status(502).json({ error: error.message });
 
-  // Never forward our own forwards back to ourselves.
+  // Never forward our own forwards back to ourselves (mail sent from this domain).
   const sender = String(email.from || '');
-  if (/@macslice\.online>?$/i.test(sender.trim()) || sender.toLowerCase().includes(SUPPORT_FORWARD_TO.toLowerCase())) {
+  if (/@macslice\.online>?$/i.test(sender.trim())) {
     return res.status(200).json({ ignored: 'loop' });
   }
 
