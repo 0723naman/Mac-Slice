@@ -84,36 +84,84 @@
 
 <main id="main">
 <section class="scene page-scene"><div class="stars"></div><div class="sun"></div><div class="hill h3"></div><div class="hill h2"></div><div class="hill h1"></div><div class="wrap"><h1>Welcome to Mac Slice Pro.</h1><p class="lede">Your purchase went through. Here is your activation key.</p></div></section>
-<div class="sheet"><div class="wrap"><div class="doc">
-<div class="key-box"><span id="license-key-display">Use the Order ID (pay_...) from your receipt</span></div>
-<button id="copy-key-btn" type="button" class="btn btn-ghost btn-sm" style="display:none;margin-top:12px">Copy key</button>
+<div class="sheet"><div class="wrap"><div class="doc success">
+<style>
+.success { max-width: 720px; }
+.success .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+.success .key-card { display: flex; align-items: center; gap: 16px; padding: 20px 20px 20px 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+.success .key-card .key { flex: 1; min-width: 0; font-family: var(--mono); font-size: 19px; font-weight: 600; color: var(--ink); letter-spacing: .01em; overflow-wrap: anywhere; user-select: all; }
+.success .key-card .key.placeholder { font-family: var(--font); font-size: 16px; font-weight: 500; color: var(--muted); user-select: text; }
+.success .key-card .btn { flex: none; margin: 0; }
+.success .key-note { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+.success h2 { margin-top: 56px; }
+.success .act-steps { list-style: none; padding: 0; margin: 22px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; counter-reset: step; }
+.success .act-steps li { counter-increment: step; margin: 0; padding: 20px 20px 20px 64px; position: relative; border: 1px solid var(--line); border-radius: 16px; background: var(--card); font-size: 15px; line-height: 1.55; color: var(--muted); }
+.success .act-steps li::before { content: counter(step); position: absolute; left: 20px; top: 18px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; background: var(--ink); color: var(--sheet); }
+.success .act-steps b { display: block; color: var(--ink); font-size: 16px; font-weight: 650; margin-bottom: 4px; }
+.success .act-steps strong { color: var(--ink); }
+.success .note { display: flex; gap: 14px; align-items: flex-start; margin-top: 28px; padding: 18px 20px; border-radius: 16px; background: var(--card-bg); }
+.success .note svg { flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--ink); }
+.success .note p { margin: 0; font-size: 15px; }
+.success .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+.success .actions .btn { text-decoration: none; }
+:root[data-theme="dark"] .success a:not(.btn) { color: #8fc1ea; }
+@media (max-width: 640px) {
+  .success .act-steps { grid-template-columns: 1fr; }
+  .success .key-card { flex-direction: column; align-items: stretch; padding: 20px; }
+  .success .key-card .btn { width: 100%; justify-content: center; }
+}
+</style>
+
+<p class="eyebrow">Your activation key</p>
+<div class="key-card">
+  <span id="license-key-display" class="key placeholder">Use the Order ID (pay_&hellip;) from your receipt email</span>
+  <button id="copy-key-btn" type="button" class="btn btn-solid btn-sm" hidden>Copy key</button>
+</div>
+<p class="key-note">Keep this key. You&rsquo;ll need it to activate Pro on each of your Macs, and it&rsquo;s also in your receipt email.</p>
+
 <h2>How to activate</h2>
-<ol><li>Open Mac Slice on your Mac.</li><li>Click <strong>Upgrade to Pro</strong> in the toolbar.</li><li>Paste your Order ID (<code>pay_...</code>) or license key, then click <strong>Activate</strong>.</li><li>Bought <strong>Duo</strong> or <strong>Family</strong>? Open Mac Slice on each of your other Macs and paste the <strong>same key</strong>. Duo works on 2 Macs, Family on 5.</li></ol>
-<p>Not happy? You&rsquo;re covered by our <a href="refunds.html">7-day money-back guarantee</a>. Email <a href="mailto:namanrao400@gmail.com">namanrao400@gmail.com</a> within 7 days of purchase for a full refund.</p>
+<ol class="act-steps">
+  <li><b>Open Mac Slice</b>Don&rsquo;t have it yet? Download it with the button below.</li>
+  <li><b>Click Upgrade to Pro</b>It&rsquo;s in the toolbar at the top of the window.</li>
+  <li><b>Paste your key</b>Paste the key above, then click <strong>Activate</strong>.</li>
+  <li><b>Using more than one Mac?</b>On <strong>Duo</strong> or <strong>Family</strong>, paste the <strong>same key</strong> on each Mac. Duo covers 2 Macs, Family covers 5.</li>
+</ol>
+
+<div class="note">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+  <p>Covered by our <a href="refunds.html">7-day money-back guarantee</a>. Not happy? Email <a href="mailto:namanrao400@gmail.com">namanrao400@gmail.com</a> within 7 days of purchase for a full refund.</p>
+</div>
+
+<div class="actions">
+  <a class="btn btn-solid" href="javascript:void(0)" onclick="openEmailModal('https://github.com/0723naman/Mac-Slice/releases/latest/download/MacSlice.dmg')">Download Mac Slice</a>
+  <a class="btn btn-ghost" href="index.html">Back to home</a>
+</div>
+
 <script>
-                // Extract the license key, payment ID, subscription ID, or email from Dodo's redirect URL
-                const params = new URLSearchParams(window.location.search);
-                const activationValue =
-                    params.get('license_key') ||
-                    params.get('payment_id') ||
-                    params.get('subscription_id');
-                if (activationValue) {
-                    const displayEl = document.getElementById('license-key-display');
-                    const copyBtn = document.getElementById('copy-key-btn');
-                    displayEl.innerText = activationValue;
-                    copyBtn.style.display = 'inline-block';
-                    copyBtn.addEventListener('click', async () => {
-                        try {
-                            await navigator.clipboard.writeText(activationValue);
-                            copyBtn.innerText = 'Copied!';
-                            setTimeout(() => { copyBtn.innerText = 'Copy Key'; }, 2000);
-                        } catch {
-                            copyBtn.innerText = 'Select & Copy Above';
-                        }
-                    });
-                }
-            </script>
-<p style="margin-top:36px"><a class="btn btn-solid" href="index.html" style="color:var(--paper);text-decoration:none">Back to home</a></p>
+  // Dodo's redirect carries the license key, payment ID or subscription ID.
+  (function () {
+    const params = new URLSearchParams(window.location.search);
+    const key = params.get('license_key') || params.get('payment_id') || params.get('subscription_id');
+    if (!key) return;
+    const display = document.getElementById('license-key-display');
+    const copy = document.getElementById('copy-key-btn');
+    display.textContent = key;
+    display.classList.remove('placeholder');
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(key);
+        copy.textContent = 'Copied';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(display);
+        const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+        copy.textContent = 'Press \u2318C';
+      }
+      setTimeout(() => { copy.textContent = 'Copy key'; }, 2000);
+    });
+  })();
+</script>
 </div></div></div></main>
 
 <footer class="site-footer">
