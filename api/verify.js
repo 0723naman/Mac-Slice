@@ -297,11 +297,14 @@ async function verifyLicenseKey(baseUrl, apiKey, licenseKey, machineId) {
 const PRODUCT_SEATS = {
   pdt_0NtZawFQTuYMrqO5rwkJT: 1, // Personal
   pdt_0NtZbCSvC1MzhLcWP8XqS: 2, // Duo
-  pdt_0NtZbTDGdfCAFAi36efcv: 5, // Family
+  pdt_0NtZbTDGdfCAFAi36efcv: 3, // Family (5 Macs if bought before FAMILY_THREE_FROM)
   pdt_0NoShJieL7BRFC3ClybQG: 1, // Lifetime ($11.99)
   pdt_0NoSiE9fo60nRBi: 1 // archived $24.99 lifetime
 };
 const PRODUCT_IDS = Object.keys(PRODUCT_SEATS);
+// Family covered 5 Macs until it became a 3-Mac plan; earlier buyers keep their 5.
+const FAMILY_PRODUCT = 'pdt_0NtZbTDGdfCAFAi36efcv';
+const FAMILY_THREE_FROM = Date.parse('2026-12-07T21:30:00Z');
 const MAX_SEATS = 25;
 // A few early buyers were billed as a yearly subscription by mistake. They bought
 // "Lifetime", so it stays valid after the renewal is cancelled.
@@ -322,9 +325,11 @@ function signLicense(signingKey, hardwareId, ref, seats) {
   return `${payload}.${sign(null, Buffer.from(payload), signingKey).toString('base64url')}`;
 }
 
-function seatsFor(productId) {
+function seatsFor(productId, boughtAt) {
   const known = PRODUCT_IDS.find((id) => productId && productId.startsWith(id));
-  return known ? PRODUCT_SEATS[known] : 0;
+  if (!known) return 0;
+  if (known === FAMILY_PRODUCT && Date.parse(boughtAt) < FAMILY_THREE_FROM) return 5;
+  return PRODUCT_SEATS[known];
 }
 
 // How many Macs a payment may activate: 0 when it is not a Mac Slice purchase.
@@ -332,9 +337,9 @@ function seatsFor(productId) {
 function seatsForRecord(record) {
   const cart = Array.isArray(record.product_cart) ? record.product_cart : [];
   if (!record.product_id && cart.length === 0) return 1;
-  let seats = seatsFor(record.product_id);
+  let seats = seatsFor(record.product_id, record.created_at);
   for (const item of cart) {
-    seats = Math.max(seats, seatsFor(item?.product_id) * Math.max(1, Number(item?.quantity) || 1));
+    seats = Math.max(seats, seatsFor(item?.product_id, record.created_at) * Math.max(1, Number(item?.quantity) || 1));
   }
   return Math.min(seats, MAX_SEATS);
 }
@@ -398,10 +403,10 @@ function isGenuineAppSumoCode(secret, code) {
 }
 
 // Stacked codes match the site's plans: 1 code is Personal (1 Mac), 2 is Duo (2 Macs),
-// 3 is Family (5 Macs). Codes join one group, keyed by the first code in it, so a buyer
+// 3 is Family (3 Macs). Codes join one group, keyed by the first code in it, so a buyer
 // can paste them together or add more later; every Mac in the group shares its seats.
 const APPSUMO_MAX_CODES = 3;
-const APPSUMO_SEATS = { 1: 1, 2: 2, 3: 5 };
+const APPSUMO_SEATS = { 1: 1, 2: 2, 3: 3 };
 
 async function checkAppSumoCodes(input) {
   const tokens = input.toUpperCase().split(/[\s,;]+/).filter(Boolean);
