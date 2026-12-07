@@ -328,135 +328,116 @@ kbd { font-family: var(--mono); font-size: .82em; padding: 2px 7px; border-radiu
 }
 
 /* ---------- Download modal ---------- */
-.email-modal-overlay {
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(0, 0, 0, 0.4);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    z-index: 10000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.3s ease;
+.dl-overlay {
+  position: fixed; inset: 0; z-index: 10000;
+  display: grid; place-items: center; padding: 20px;
+  background: rgba(2, 6, 16, .48);
+  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+  opacity: 0; visibility: hidden;
+  transition: opacity .28s ease, visibility 0s linear .28s;
 }
+.dl-overlay.active { opacity: 1; visibility: visible; transition: opacity .22s ease, visibility 0s; }
+html.dl-open { overflow: hidden; }
 
-.email-modal-overlay.active {
-    opacity: 1;
-    visibility: visible;
+.dl-modal {
+  --dl-bg: #ffffff; --dl-ink: #0b1220; --dl-muted: #5a6476; --dl-line: rgba(11,18,32,.12);
+  --dl-field: #f4f6fa; --dl-btn: #124792; --dl-btn-ink: #ffffff; --dl-ring: rgba(18,71,146,.28);
+  position: relative; width: 100%; max-width: 400px;
+  padding: 36px 32px 26px; border-radius: 26px; text-align: center;
+  background: var(--dl-bg); color: var(--dl-ink);
+  border: 1px solid var(--dl-line);
+  box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 40px 80px -24px rgba(2,6,16,.45), 0 16px 32px -16px rgba(2,6,16,.3);
+  transform: translateY(14px) scale(.965); opacity: 0;
+  transition: transform .45s cubic-bezier(.2,.9,.25,1), opacity .25s ease;
 }
-
-.email-modal {
-    background: var(--modal-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 24px;
-    padding: 40px;
-    width: 90%;
-    max-width: 420px;
-    box-shadow: 0 30px 60px var(--shadow-color);
-    position: relative;
-    transform: scale(0.95) translateY(20px);
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    text-align: center;
+:root[data-theme="dark"] .dl-modal {
+  --dl-bg: #0d1a33; --dl-ink: #f2f6fc; --dl-muted: #9fb3d1; --dl-line: rgba(242,246,252,.12);
+  --dl-field: rgba(242,246,252,.06); --dl-btn: #2f6fd1; --dl-btn-ink: #ffffff; --dl-ring: rgba(99,155,196,.4);
+  box-shadow: 0 1px 0 rgba(255,255,255,.07) inset, 0 40px 80px -20px rgba(0,0,0,.7);
 }
+.dl-overlay.active .dl-modal { transform: none; opacity: 1; }
 
-.email-modal-overlay.active .email-modal {
-    transform: scale(1) translateY(0);
+.dl-close {
+  position: absolute; top: 14px; right: 14px; width: 30px; height: 30px;
+  display: grid; place-items: center; border: 0; border-radius: 50%; cursor: pointer;
+  background: var(--dl-field); color: var(--dl-muted);
+  transition: background .15s, color .15s, transform .1s;
 }
+.dl-close svg { width: 14px; height: 14px; }
+.dl-close:hover { color: var(--dl-ink); background: var(--dl-line); }
+.dl-close:active { transform: scale(.92); }
 
-.email-modal-close {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    background: transparent;
-    border: none;
-    font-size: 24px;
-    color: var(--text-secondary);
-    cursor: pointer;
-    line-height: 1;
-    transition: color 0.2s;
+.dl-logo { display: block; width: 72px; height: 72px; margin: 0 auto 18px; border-radius: 18px; box-shadow: 0 10px 24px -10px rgba(2,6,16,.45); }
+.dl-modal h2 { margin: 0; font-size: 24px; line-height: 1.15; font-weight: 700; letter-spacing: -.025em; color: var(--dl-ink); }
+.dl-sub { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--dl-muted); }
+.dl-sub b { color: var(--dl-ink); font-weight: 600; }
+
+#emailDownloadForm { margin-top: 26px; display: grid; gap: 14px; text-align: left; }
+.dl-field { display: grid; gap: 6px; }
+.dl-field > span:first-child { font-size: 12.5px; font-weight: 600; color: var(--dl-ink); letter-spacing: .005em; }
+.dl-field input, .dl-field select {
+  width: 100%; height: 46px; padding: 0 14px; border-radius: 12px;
+  border: 1px solid var(--dl-line); background: var(--dl-field); color: var(--dl-ink);
+  font: 500 15px/1 var(--font); outline: none; -webkit-appearance: none; appearance: none;
+  transition: border-color .15s, box-shadow .15s, background .15s;
 }
-
-.email-modal-close:hover {
-    color: var(--text-primary);
+.dl-field input::placeholder { color: var(--dl-muted); opacity: .8; }
+.dl-field input:focus, .dl-field select:focus { border-color: var(--dl-btn); box-shadow: 0 0 0 4px var(--dl-ring); background: var(--dl-bg); }
+.dl-field [aria-invalid="true"] { border-color: #d93a3a; box-shadow: 0 0 0 4px rgba(217,58,58,.18); }
+.dl-select { position: relative; display: block; }
+.dl-select select { padding-right: 40px; cursor: pointer; }
+.dl-select select:invalid { color: var(--dl-muted); }
+.dl-select select option { color: #0b1220; }
+.dl-select::after {
+  content: ""; position: absolute; right: 16px; top: 50%; width: 8px; height: 8px; pointer-events: none;
+  border-right: 2px solid var(--dl-muted); border-bottom: 2px solid var(--dl-muted);
+  transform: translateY(-70%) rotate(45deg);
 }
+.dl-error { margin: -2px 0 0; font-size: 13px; color: #d93a3a; }
+:root[data-theme="dark"] .dl-error { color: #ff8080; }
 
-.email-modal-icon {
-    width: 64px;
-    height: 64px;
-    background: var(--card-bg);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 24px;
-    color: var(--accent);
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
+.dl-btn {
+  margin-top: 6px; width: 100%; height: 50px; border: 0; border-radius: 14px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  background: var(--dl-btn); color: var(--dl-btn-ink); text-decoration: none;
+  font: 650 15.5px/1 var(--font); letter-spacing: -.005em;
+  box-shadow: 0 1px 0 rgba(255,255,255,.18) inset, 0 10px 22px -10px var(--dl-btn);
+  transition: transform .12s ease, filter .15s, box-shadow .15s;
 }
+.dl-btn svg { width: 18px; height: 18px; flex: none; }
+.dl-btn:hover { filter: brightness(1.08); }
+.dl-btn:active { transform: scale(.975); }
+.dl-btn:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--dl-ring); }
+.dl-btn.loading { pointer-events: none; opacity: .85; }
+.dl-btn.loading svg { animation: dl-bob .8s ease-in-out infinite; }
+@keyframes dl-bob { 50% { transform: translateY(3px); } }
+.dl-btn-quiet { margin-top: 24px; background: var(--dl-field); color: var(--dl-ink); box-shadow: inset 0 0 0 1px var(--dl-line); }
 
-.email-modal-icon svg {
-    width: 28px;
-    height: 28px;
+.dl-fine { margin: 16px 0 0; font-size: 12px; line-height: 1.5; color: var(--dl-muted); }
+.dl-link { display: inline-block; margin-top: 16px; font-size: 13.5px; font-weight: 600; color: var(--dl-btn); text-decoration: none; }
+:root[data-theme="dark"] .dl-link { color: #8fc1ea; }
+.dl-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.dl-check {
+  width: 64px; height: 64px; margin: 6px auto 18px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(34,180,85,.14); color: #1f9d4c;
 }
+.dl-check svg { width: 30px; height: 30px; stroke-dasharray: 24; stroke-dashoffset: 24; animation: dl-draw .45s .1s cubic-bezier(.3,.7,.3,1) forwards; }
+@keyframes dl-draw { to { stroke-dashoffset: 0; } }
+:root[data-theme="dark"] .dl-check { color: #4ad07a; }
 
-.email-modal h2 {
-    font-size: 24px;
-    color: var(--text-primary);
-    margin-bottom: 12px;
+@media (max-width: 480px) {
+  .dl-overlay { place-items: end center; padding: 0; }
+  .dl-modal { max-width: none; border-radius: 26px 26px 0 0; padding: 32px 22px calc(22px + env(safe-area-inset-bottom)); transform: translateY(100%); }
 }
-
-.email-modal p {
-    font-size: 14px;
-    color: var(--text-secondary);
-    margin-bottom: 24px;
-    line-height: 1.5;
+@media (prefers-reduced-motion: reduce) {
+  .dl-modal, .dl-overlay { transition: opacity .2s ease; transform: none !important; }
+  .dl-check svg { animation: none; stroke-dashoffset: 0; }
+  .dl-btn.loading svg { animation: none; }
 }
-
-.email-modal input {
-    width: 100%;
-    padding: 14px 16px;
-    border-radius: 12px;
-    border: 1px solid var(--border-color);
-    background: var(--card-bg);
-    color: var(--text-primary);
-    font-family: inherit;
-    font-size: 15px;
-    outline: none;
-    transition: all 0.2s;
+@media (prefers-reduced-transparency: reduce) {
+  .dl-overlay { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(2,6,16,.7); }
 }
-
-.email-modal input:focus {
-    border-color: var(--accent);
-}
-
-.email-modal-select {
-    width: 100%;
-    padding: 14px 16px;
-    padding-right: 40px;
-    border-radius: 12px;
-    border: 1px solid var(--border-color);
-    background-color: var(--card-bg);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2386868b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 12px center;
-    background-size: 16px;
-    color: var(--text-primary);
-    font-family: inherit;
-    font-size: 15px;
-    outline: none;
-    margin-top: 12px;
-    transition: all 0.2s;
-    appearance: none;
-    -webkit-appearance: none;
-    cursor: pointer;
-}
-
-.email-modal-select:focus {
-    border-color: var(--accent);
-}
-
 
 /* =========================================
    NEW MACSLICE NAVBAR WITH MOUNTAIN

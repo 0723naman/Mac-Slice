@@ -1,28 +1,34 @@
-// --- Email Capture Download Modal ---
+// --- Download modal: email + country, then the download starts ---
 let emailModalInitialized = false;
 let currentDownloadUrl = '';
+let modalReturnFocus = null;
+
+const DOWNLOAD_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>';
 
 function injectEmailModal() {
     if (document.getElementById('emailDownloadModal')) return;
 
     const modalHTML = `
-        <div id="emailDownloadModal" class="email-modal-overlay">
-            <div class="email-modal">
-                <button class="email-modal-close" id="closeEmailModal">&times;</button>
-                <div class="email-modal-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                        <polyline points="7 10 12 15 17 10"></polyline>
-                        <line x1="12" y1="15" x2="12" y2="3"></line>
-                    </svg>
-                </div>
-                <h2>Download Mac Slice</h2>
-                <p>Enter your email to get the free version. We'll send you occasional tips on keeping your Mac fast.</p>
-                <form id="emailDownloadForm">
-                    <input type="email" id="downloadEmail" placeholder="your@email.com" required>
-                    <select id="downloadCountry" class="email-modal-select" required>
-<option value="" disabled selected>Select your country</option>
-                        <option value="Afghanistan">Afghanistan</option>
+<div id="emailDownloadModal" class="dl-overlay" aria-hidden="true">
+  <div class="dl-modal" role="dialog" aria-modal="true" aria-labelledby="dlTitle" aria-describedby="dlDesc">
+    <button type="button" class="dl-close" id="closeEmailModal" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+
+    <div class="dl-view" data-view="form">
+      <img class="dl-logo" src="/assets/mac_slice_logo.webp" alt="" width="72" height="72">
+      <h2 id="dlTitle">Download Mac Slice</h2>
+      <p id="dlDesc" class="dl-sub">Free for macOS 13 or later &middot; Apple Silicon and Intel</p>
+
+      <form id="emailDownloadForm" novalidate>
+        <label class="dl-field">
+          <span>Email</span>
+          <input type="email" id="downloadEmail" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
+        </label>
+        <label class="dl-field">
+          <span>Country</span>
+          <span class="dl-select">
+            <select id="downloadCountry" name="country" autocomplete="country-name" required>
+              <option value="" disabled selected>Choose your country</option>
+              <option value="Afghanistan">Afghanistan</option>
                         <option value="Albania">Albania</option>
                         <option value="Algeria">Algeria</option>
                         <option value="Andorra">Andorra</option>
@@ -216,58 +222,105 @@ function injectEmailModal() {
                         <option value="Yemen">Yemen</option>
                         <option value="Zambia">Zambia</option>
                         <option value="Zimbabwe">Zimbabwe</option>
-                    </select>
-                    <button type="submit" class="panel-btn solid" style="width: 100%; margin-top: 16px;">Download Free</button>
-                </form>
-            </div>
-        </div>
-    `;
+            </select>
+          </span>
+        </label>
+        <p class="dl-error" id="dlError" role="alert" hidden></p>
+        <button type="submit" class="dl-btn">${DOWNLOAD_ICON}<span>Download free</span></button>
+      </form>
+      <p class="dl-fine">We&rsquo;ll send the occasional tip for keeping your Mac fast. No spam, unsubscribe any time.</p>
+    </div>
+
+    <div class="dl-view" data-view="done" hidden>
+      <div class="dl-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2>Your download is starting</h2>
+      <p class="dl-sub">Open <b>MacSlice.dmg</b> and drag Mac Slice into Applications.</p>
+      <a class="dl-btn dl-btn-quiet" id="dlRetry" href="#">${DOWNLOAD_ICON}<span>Download again</span></a>
+      <a class="dl-link" href="/pricing">Unlock Pro features &rarr;</a>
+    </div>
+  </div>
+</div>`;
 
     document.body.insertAdjacentHTML('beforeend', modalHTML);
 
     const modal = document.getElementById('emailDownloadModal');
-    const closeBtn = document.getElementById('closeEmailModal');
     const form = document.getElementById('emailDownloadForm');
+    const email = document.getElementById('downloadEmail');
+    const country = document.getElementById('downloadCountry');
+    const error = document.getElementById('dlError');
+    const btn = form.querySelector('.dl-btn');
 
-    closeBtn.addEventListener('click', () => {
-        modal.classList.remove('active');
+    // Preselect the visitor's country from their browser locale when we can.
+    try {
+        const region = (navigator.language || '').split('-')[1];
+        const name = region && new Intl.DisplayNames(['en'], { type: 'region' }).of(region.toUpperCase());
+        const match = name && [...country.options].find(o => o.value === name || o.text === name);
+        if (match) { country.value = match.value; country.dataset.default = match.value; }
+    } catch (e) {}
+
+    document.getElementById('closeEmailModal').addEventListener('click', closeEmailModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeEmailModal(); });
+    document.addEventListener('keydown', (e) => {
+        if (!modal.classList.contains('active')) return;
+        if (e.key === 'Escape') closeEmailModal();
+        if (e.key === 'Tab') {
+            const focusables = [...modal.querySelectorAll('button, a[href], input, select')].filter(el => el.offsetParent);
+            const first = focusables[0], last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
     });
+    [email, country].forEach(el => el.addEventListener('input', () => { el.removeAttribute('aria-invalid'); error.hidden = true; }));
 
-    modal.addEventListener('click', (e) => {
-        if (e.target === modal) modal.classList.remove('active');
+    document.getElementById('dlRetry').addEventListener('click', (e) => {
+        e.preventDefault();
+        window.location.href = currentDownloadUrl;
     });
 
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const email = document.getElementById('downloadEmail').value;
-        const country = document.getElementById('downloadCountry').value;
-        const btn = form.querySelector('button');
-        
-        if (email && email.includes('@')) {
-            const originalText = btn.innerText;
-            btn.innerText = "Starting...";
-            btn.style.opacity = "0.8";
+        const value = email.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return showError(email, 'Enter a valid email address.');
+        if (!country.value) return showError(country, 'Choose your country.');
 
-            try {
-                await fetch('/api/capture', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email, country })
-                });
-            } catch (err) {
-                console.error("Failed to save email", err);
-            }
-
-            window.location.href = currentDownloadUrl;
-            
-            setTimeout(() => {
-                modal.classList.remove('active');
-                btn.innerText = originalText;
-                btn.style.opacity = "1";
-                form.reset();
-            }, 1000);
+        btn.disabled = true;
+        btn.classList.add('loading');
+        try {
+            await fetch('/api/capture', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: value, country: country.value })
+            });
+        } catch (err) {
+            console.error('Failed to save email', err);
         }
+        window.location.href = currentDownloadUrl;
+        btn.disabled = false;
+        btn.classList.remove('loading');
+        showView('done');
     });
+
+    function showError(field, message) {
+        field.setAttribute('aria-invalid', 'true');
+        error.textContent = message;
+        error.hidden = false;
+        field.focus();
+    }
+}
+
+function showView(name) {
+    document.querySelectorAll('#emailDownloadModal .dl-view').forEach(v => { v.hidden = v.dataset.view !== name; });
+    const focusTarget = name === 'done' ? document.getElementById('dlRetry') : document.getElementById('downloadEmail');
+    if (focusTarget) focusTarget.focus({ preventScroll: true });
+}
+
+function closeEmailModal() {
+    const modal = document.getElementById('emailDownloadModal');
+    if (!modal) return;
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+    document.documentElement.classList.remove('dl-open');
+    if (modalReturnFocus) modalReturnFocus.focus({ preventScroll: true });
 }
 
 window.openEmailModal = function(url) {
@@ -275,16 +328,19 @@ window.openEmailModal = function(url) {
         injectEmailModal();
         emailModalInitialized = true;
     }
-    
     currentDownloadUrl = url;
+    modalReturnFocus = document.activeElement;
     const modal = document.getElementById('emailDownloadModal');
-    if (modal) {
-        modal.classList.add('active');
-        setTimeout(() => {
-            const emailInput = document.getElementById('downloadEmail');
-            if(emailInput) emailInput.focus();
-        }, 100);
-    }
+    if (!modal) return;
+    document.getElementById('emailDownloadForm').reset();
+    const countrySelect = document.getElementById('downloadCountry');
+    if (countrySelect.dataset.default) countrySelect.value = countrySelect.dataset.default;
+    document.getElementById('dlError').hidden = true;
+    modal.setAttribute('aria-hidden', 'false');
+    document.documentElement.classList.add('dl-open');
+    // Two frames so the entrance transition runs from the starting state.
+    requestAnimationFrame(() => requestAnimationFrame(() => modal.classList.add('active')));
+    setTimeout(() => showView('form'), 50);
 };
 
 
@@ -324,12 +380,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
         els.forEach(el => io.observe(el));
     }
-
-    // Escape closes the download modal
-    document.addEventListener('keydown', e => {
-        const m = document.getElementById('emailDownloadModal');
-        if (e.key === 'Escape' && m) m.classList.remove('active');
-    });
 });
 
 document.addEventListener('DOMContentLoaded', () => {
