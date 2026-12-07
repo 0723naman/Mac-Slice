@@ -71,7 +71,7 @@
   document.querySelector('.ax-prev').onclick = function () { show(k - 1, -1); };
   document.querySelector('.ax-next').onclick = function () { show(k + 1, 1); };
   right.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(k - 1, -1); if (e.key === 'ArrowRight') show(k + 1, 1); });
-  var sx = null; right.addEventListener('pointerdown', function (e) { sx = (e.target.closest && e.target.closest('button')) ? null : e.clientX; }); right.addEventListener('pointercancel', function () { sx = null; }); right.addEventListener('pointerup', function (e) { if (sx === null) return; var dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 50) show(k + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); });
+  var swX = null; right.addEventListener('pointerdown', function (e) { swX = (e.target.closest && e.target.closest('button')) ? null : e.clientX; }); right.addEventListener('pointercancel', function () { swX = null; }); right.addEventListener('pointerup', function (e) { if (swX === null) return; var dx = e.clientX - swX; swX = null; if (Math.abs(dx) > 50) show(k + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); });
   /* auto-advance every 5s; restarts after any manual change, pauses while hovered or offscreen */
   var AUTO = 5000, timer = null, hov = false, vis = true;
   function tick() { if (!hov && vis && !document.hidden) show(k + 1, 1); }
