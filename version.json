@@ -1,5 +1,5 @@
 {
-  "latestVersion": "1.0.4",
+  "latestVersion": "1.0.5",
   "downloadURL": "https://www.macslice.online",
-  "releaseNotes": "New global search panel and a safer default shortcut (Control-Option-F)."
+  "releaseNotes": "Redesigned Apps screen with accurate sizes and safer removal, a rebuilt System Monitor with Activity Monitor-accurate numbers, and a new menu bar panel."
 }
