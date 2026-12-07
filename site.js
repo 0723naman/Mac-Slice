@@ -340,7 +340,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const cur = root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         const next = cur === 'dark' ? 'light' : 'dark';
         root.setAttribute('data-theme', next);
-        try { localStorage.setItem('theme', next); } catch (e) {}
+        try { localStorage.setItem('theme-v2', next); } catch (e) {}
     });
 });
 

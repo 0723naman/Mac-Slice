@@ -57,14 +57,14 @@
 
   var slides = document.querySelectorAll('.ax-slide'), texts = document.querySelectorAll('.ax-text'), count = document.querySelector('.ax-count'), glass = document.querySelector('.ax-glass'), right = document.querySelector('.ax-right');
   if (!slides.length) return;
-  var k = 0, n = slides.length, busy = false;
+  var k = 0, n = slides.length, busy = false, swT = null;
   function show(to, dir) {
     to = (to + n) % n; if (to === k) return;
     var d = dir || (to > k ? 1 : -1);
     slides.forEach(function (s, i) { s.classList.remove('active', 'out-l', 'out-r', 'in-l', 'in-r'); if (i === k) s.classList.add(d > 0 ? 'out-l' : 'out-r'); });
     var nx = slides[to]; nx.classList.add(d > 0 ? 'in-r' : 'in-l'); void nx.offsetWidth; nx.classList.remove('in-r', 'in-l'); nx.classList.add('active');
     glass.classList.add('sw');
-    setTimeout(function () { texts.forEach(function (t, i) { t.classList.toggle('active', i === to); }); glass.classList.remove('sw'); }, 220);
+    clearTimeout(swT); swT = setTimeout(function () { texts.forEach(function (t, i) { t.classList.toggle('active', i === k); }); glass.classList.remove('sw'); }, 220);
     target += d * 3; /* dots sweep with the arrows */
     k = to; count.textContent = ('0' + (k + 1)).slice(-2) + ' / 0' + n;
   }
