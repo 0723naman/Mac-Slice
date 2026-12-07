@@ -1,5 +1,5 @@
 import { createClient } from '@vercel/kv';
-import { createPrivateKey, sign } from 'node:crypto';
+import { createHmac, createPrivateKey, sign, timingSafeEqual } from 'node:crypto';
 
 const kvUrl = process.env.DB2_KV_REST_API_URL || process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const kvToken = process.env.DB2_KV_REST_API_TOKEN || process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
@@ -292,8 +292,17 @@ async function verifyLicenseKey(baseUrl, apiKey, licenseKey, machineId) {
 // the signature, so every check that matters happens here.
 // ---------------------------------------------------------------------------
 
-// Current Mac Slice Lifetime product, then the archived $24.99 one (matched by prefix).
-const PRODUCT_IDS = ['pdt_0NoShJieL7BRFC3ClybQG', 'pdt_0NoSiE9fo60nRBi'];
+// Mac Slice products and how many Macs one purchase may activate (matched by prefix).
+// Personal / Duo / Family are the plans sold from Dec 2026; the older two are 1-Mac lifetime.
+const PRODUCT_SEATS = {
+  pdt_0NtZawFQTuYMrqO5rwkJT: 1, // Personal
+  pdt_0NtZbCSvC1MzhLcWP8XqS: 2, // Duo
+  pdt_0NtZbTDGdfCAFAi36efcv: 5, // Family
+  pdt_0NoShJieL7BRFC3ClybQG: 1, // Lifetime ($11.99)
+  pdt_0NoSiE9fo60nRBi: 1 // archived $24.99 lifetime
+};
+const PRODUCT_IDS = Object.keys(PRODUCT_SEATS);
+const MAX_SEATS = 25;
 // A few early buyers were billed as a yearly subscription by mistake. They bought
 // "Lifetime", so it stays valid after the renewal is cancelled.
 const HONOURED_SUBSCRIPTION_STATUSES = new Set(['active', 'cancelled', 'expired']);
@@ -306,33 +315,97 @@ function loadSigningKey() {
   return createPrivateKey({ key: Buffer.from(encoded, 'base64'), format: 'der', type: 'pkcs8' });
 }
 
-function signLicense(signingKey, hardwareId, ref) {
+function signLicense(signingKey, hardwareId, ref, seats) {
   const now = Math.floor(Date.now() / 1000);
-  const claims = { v: 1, hw: hardwareId, ref, iat: now };
+  const claims = { v: 1, hw: hardwareId, ref, iat: now, seats };
   const payload = Buffer.from(JSON.stringify(claims)).toString('base64url');
   return `${payload}.${sign(null, Buffer.from(payload), signingKey).toString('base64url')}`;
 }
 
-function isForThisProduct(record) {
-  const ids = [record.product_id, ...(record.product_cart || []).map((item) => item?.product_id)].filter(Boolean);
-  return ids.length === 0 || ids.some((id) => PRODUCT_IDS.some((known) => id.startsWith(known)));
+function seatsFor(productId) {
+  const known = PRODUCT_IDS.find((id) => productId && productId.startsWith(id));
+  return known ? PRODUCT_SEATS[known] : 0;
 }
 
-// Binds a purchase to one Mac. `legacyId` is the random ID that 1.0 stored, so
-// an existing activation can move to the hardware ID.
-async function bindToMac(claimKey, hardwareId, legacyId) {
+// How many Macs a payment may activate: 0 when it is not a Mac Slice purchase.
+// Records with no product information predate product checks and count as one Mac.
+function seatsForRecord(record) {
+  const cart = Array.isArray(record.product_cart) ? record.product_cart : [];
+  if (!record.product_id && cart.length === 0) return 1;
+  let seats = seatsFor(record.product_id);
+  for (const item of cart) {
+    seats = Math.max(seats, seatsFor(item?.product_id) * Math.max(1, Number(item?.quantity) || 1));
+  }
+  return Math.min(seats, MAX_SEATS);
+}
+
+// A purchase is bound to the Macs that activated it. The first Mac is stored as a plain
+// string at `claimKey` (the format every earlier version used); further Macs go in the
+// set `claimKey:macs`. `legacyId` is the random ID that 1.0 stored, so an existing
+// activation can move to the hardware ID. Returns how many Macs are using it, or 0 when full.
+async function bindToMac(claimKey, hardwareId, legacyId, seats = 1) {
   const owner = `hw:${hardwareId}`;
-  if (await kv.set(claimKey, owner, { nx: true })) return true;
+  const extra = `${claimKey}:macs`;
+  if (await kv.set(claimKey, owner, { nx: true })) return 1 + (seats > 1 ? await kv.scard(extra) : 0);
   const current = await kv.get(claimKey);
-  if (current === owner) return true;
+  if (current === owner) return 1 + (seats > 1 ? await kv.scard(extra) : 0);
   if (legacyId && current === legacyId) {
     await kv.set(claimKey, owner);
-    return true;
+    return 1 + (seats > 1 ? await kv.scard(extra) : 0);
   }
-  return false;
+  if (seats <= 1) return 0;
+  if (await kv.sismember(extra, owner)) return 1 + (await kv.scard(extra));
+  if (legacyId && (await kv.sismember(extra, legacyId))) {
+    await kv.srem(extra, legacyId);
+    await kv.sadd(extra, owner);
+    return 1 + (await kv.scard(extra));
+  }
+  await kv.sadd(extra, owner);
+  const used = 1 + (await kv.scard(extra));
+  if (used > seats) { // full, or another Mac took the last seat at the same moment
+    await kv.srem(extra, owner);
+    return 0;
+  }
+  return used;
+}
+
+async function isBoundTo(claimKey, hardwareId, legacyId) {
+  const owner = `hw:${hardwareId}`;
+  const current = await kv.get(claimKey);
+  if (current && (current === owner || current === legacyId)) return true;
+  const extra = `${claimKey}:macs`;
+  return Boolean((await kv.sismember(extra, owner)) || (legacyId && (await kv.sismember(extra, legacyId))));
+}
+
+// AppSumo redemption codes: AS-BBBB-BBBB-TTTT-TTTT. The first 8 characters are random,
+// the last 8 are an HMAC of them made with APPSUMO_CODE_SECRET, so a code can be checked
+// without a list of codes. Each code is claimed by one Mac through the same KV store.
+const APPSUMO_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const APPSUMO_CODE_PATTERN = /^AS-([A-Z2-9]{4})-([A-Z2-9]{4})-([A-Z2-9]{4})-([A-Z2-9]{4})$/;
+
+function appSumoTag(secret, body) {
+  const digest = createHmac('sha256', secret).update(`appsumo:${body}`).digest();
+  let tag = '';
+  for (let i = 0; i < 8; i += 1) tag += APPSUMO_ALPHABET[digest[i] & 31];
+  return tag;
+}
+
+function checkAppSumoCode(input) {
+  const code = input.trim().toUpperCase();
+  const match = APPSUMO_CODE_PATTERN.exec(code);
+  if (!match) return null;
+  const secret = process.env.APPSUMO_CODE_SECRET;
+  if (!secret) return fail(500, 'Activation is temporarily unavailable.');
+  const expected = Buffer.from(appSumoTag(secret, match[1] + match[2]));
+  const given = Buffer.from(match[3] + match[4]);
+  if (!timingSafeEqual(expected, given)) return fail(400, 'Invalid Order ID, License Key or code.');
+  return { claimKey: `as:${code}`, seats: 1 };
 }
 
 async function checkPurchase(baseUrl, apiKey, input) {
+  const appSumo = checkAppSumoCode(input);
+  if (appSumo) return appSumo;
+
   if (input.startsWith('pay_') || input.startsWith('sub_')) {
     const isSub = input.startsWith('sub_');
     const res = await dodoFetch(baseUrl, `${isSub ? '/subscriptions' : '/payments'}/${encodeURIComponent(input)}`, apiKey);
@@ -341,15 +414,16 @@ async function checkPurchase(baseUrl, apiKey, input) {
     if (res.data.refund_status === 'full') return fail(400, 'This order has been refunded.');
     const paid = isSub ? HONOURED_SUBSCRIPTION_STATUSES.has(res.data.status) : PAID_PAYMENT_STATUSES.has(res.data.status);
     if (!paid) return fail(400, 'This order is not paid.');
-    if (!isForThisProduct(res.data)) return fail(400, 'This order is not for Mac Slice Pro.');
-    return { claimKey: input };
+    const seats = seatsForRecord(res.data);
+    if (!seats) return fail(400, 'This order is not for Mac Slice.');
+    return { claimKey: input, seats };
   }
 
   const res = await dodoFetch(baseUrl, '/licenses/validate', apiKey, {
     method: 'POST',
     body: JSON.stringify({ license_key: input })
   });
-  if (res.ok && res.data?.valid === true) return { claimKey: `lic:${input}` };
+  if (res.ok && res.data?.valid === true) return { claimKey: `lic:${input}`, seats: 1 };
   return fail(400, 'Invalid Order ID or License Key.');
 }
 
@@ -357,11 +431,18 @@ async function checkPurchase(baseUrl, apiKey, input) {
 async function findOwnedPurchase(baseUrl, apiKey, email, hardwareId, legacyId) {
   for (const customer of await findCustomersByEmail(baseUrl, apiKey, email)) {
     for (const id of await findValidLicenseIdsForCustomer(baseUrl, apiKey, customer.customer_id)) {
-      const owner = await kv.get(id);
-      if (owner && (owner === `hw:${hardwareId}` || owner === legacyId)) return { claimKey: id };
+      if (await isBoundTo(id, hardwareId, legacyId)) {
+        const seats = id.startsWith('pay_') ? await paymentSeats(baseUrl, apiKey, id) : 1;
+        return { claimKey: id, seats };
+      }
     }
   }
   return fail(403, 'To activate this Mac, enter the Order ID (pay_...) or License Key from your receipt.');
+}
+
+async function paymentSeats(baseUrl, apiKey, paymentId) {
+  const res = await dodoFetch(baseUrl, `/payments/${encodeURIComponent(paymentId)}`, apiKey);
+  return res.ok && res.data ? Math.max(1, seatsForRecord(res.data)) : 1;
 }
 
 async function verifyV2(baseUrl, apiKey, input, hardwareId, legacyId) {
@@ -375,11 +456,15 @@ async function verifyV2(baseUrl, apiKey, input, hardwareId, legacyId) {
     : await checkPurchase(baseUrl, apiKey, input);
   if (!purchase.claimKey) return purchase;
 
-  if (!(await bindToMac(purchase.claimKey, hardwareId, legacyId))) {
-    return fail(403, 'This purchase is already active on another Mac. Contact support to move it.');
+  const seats = purchase.seats || 1;
+  const used = await bindToMac(purchase.claimKey, hardwareId, legacyId, seats);
+  if (!used) {
+    return fail(403, seats > 1
+      ? `This purchase is already active on all ${seats} of its Macs. Contact support to move it.`
+      : 'This purchase is already active on another Mac. Contact support to move it.');
   }
-  const license = signLicense(signingKey, hardwareId, purchase.claimKey.replace(/^lic:/, ''));
-  return { statusCode: 200, body: { success: true, license } };
+  const license = signLicense(signingKey, hardwareId, purchase.claimKey.replace(/^lic:/, ''), seats);
+  return { statusCode: 200, body: { success: true, license, seats, used: Math.min(used, seats) } };
 }
 
 export default async function handler(req, res) {

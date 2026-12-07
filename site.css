@@ -1256,3 +1256,32 @@ html { background-color: #000104; }
   .ax-arrows { right: 22px; bottom: 18px; }
   .ax-arrows .ax-count { margin-right: auto; }
 }
+
+/* ---------- 3-tier launch pricing ---------- */
+.plans.plans-3 { grid-template-columns: repeat(3, 1fr); max-width: 1120px; align-items: stretch; }
+.plans-3 .plan { padding: 30px 28px; }
+.plans-3 .price { font-size: 54px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 10px; }
+.plans-3 .price s { font-size: 20px; font-weight: 500; letter-spacing: 0; color: var(--muted); text-decoration-thickness: 1.5px; order: -1; width: 100%; }
+.plans-3 .price small { margin-left: 0; }
+.plans-3 .plan.pro { transform: translateY(-10px); box-shadow: 0 0 0 1px rgba(99,155,196,.55), 0 30px 70px -30px rgba(18,71,146,.7); }
+.plan-badge { position: absolute; top: -12px; left: 28px; padding: 5px 12px; border-radius: 999px; background: #639bc4; color: #04122c; font: 600 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.launch-bar { max-width: 1120px; margin: 0 auto 34px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 14px 20px; border: 1px solid rgba(99,155,196,.45); border-radius: 16px; background: linear-gradient(90deg, rgba(18,71,146,.35), rgba(99,155,196,.12)); font-size: 15px; }
+.lb-tag { padding: 5px 10px; border-radius: 999px; background: #639bc4; color: #04122c; font: 600 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.lb-text { color: var(--ink); flex: 1 1 260px; }
+.lb-clock { font-family: var(--mono); font-size: 15px; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lb-clock i { font-style: normal; font-weight: 700; font-size: 18px; }
+.free-strip { max-width: 1120px; margin: 28px auto 0; display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; padding: 20px 24px; border: 1px dashed var(--line); border-radius: 16px; color: var(--muted); font-size: 15px; }
+.free-strip b { color: var(--ink); }
+.pull-up .guarantee { max-width: 1120px; }
+@media (max-width: 960px) {
+  .plans.plans-3 { grid-template-columns: 1fr; max-width: 460px; gap: 26px; }
+  .plans-3 .plan.pro { transform: none; order: -1; }
+  .launch-bar { justify-content: center; text-align: center; }
+  .lb-text { flex-basis: 100%; }
+}
+.plans-3 .plan .btn-ghost, .free-strip .btn-ghost { color: var(--ink) !important; border: 1px solid rgba(242,246,252,.45) !important; background: rgba(242,246,252,.06) !important; }
+.plans-3 .plan .btn-ghost:hover, .free-strip .btn-ghost:hover { background: rgba(242,246,252,.16) !important; }
+:root[data-theme="light"] .plans-3 .plan .btn-ghost, :root[data-theme="light"] .free-strip .btn-ghost { color: #000104 !important; border-color: rgba(5,43,107,.4) !important; background: transparent !important; }
+.plans-3 .plan.pro .btn-solid { background: #639bc4 !important; color: #04122c !important; }
+.launch-bar { position: relative; z-index: 2; background: #07142e; backdrop-filter: blur(12px); }
+.plans.plans-3 { margin-top: 26px; }

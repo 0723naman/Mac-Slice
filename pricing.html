@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pricing - Mac Slice</title>
-    <meta name="description" content="Mac Slice is free to try. Pro is a one-time $11.99 payment with no subscription and a 7-day money-back guarantee.">
+    <meta name="description" content="Scan your Mac free. Mac Slice plans start at $14.99 one time (Christmas price) for 1 Mac, $24.99 for 2 Macs, $39.99 for 5. No subscription, 7-day money-back guarantee.">
     <meta property="og:title" content="Pricing - Mac Slice">
-    <meta property="og:description" content="Mac Slice is free to try. Pro is a one-time $11.99 payment with no subscription and a 7-day money-back guarantee.">
+    <meta property="og:description" content="Scan your Mac free. Mac Slice plans start at $14.99 one time (Christmas price) for 1 Mac, $24.99 for 2 Macs, $39.99 for 5. No subscription, 7-day money-back guarantee.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.macslice.online/pricing.html">
     <meta property="og:image" content="https://www.macslice.online/assets/screenshots/real_hero_image.webp">
@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="site.css?v=110">
+    <link rel="stylesheet" href="site.css?v=113">
 
     <!-- Vercel Web Analytics -->
     <script>
@@ -83,40 +83,75 @@
 </header>
 
 <main id="main">
-<section class="scene page-scene"><div class="stars"></div><div class="sun"></div><div class="hill h3"></div><div class="hill h2"></div><div class="hill h1"></div><div class="wrap"><h1>Pay once.<br>Keep it forever.</h1><p class="lede">Try everything free. Upgrade to Pro when you&rsquo;re ready to clean, with no subscription and no renewals.</p></div></section>
+<section class="scene page-scene"><div class="stars"></div><div class="sun"></div><div class="hill h3"></div><div class="hill h2"></div><div class="hill h1"></div><div class="wrap"><h1>Pay once.<br>Keep it forever.</h1><p class="lede">Scan free and see what you&rsquo;d get back. Pick a plan when you&rsquo;re ready to clean, with no subscription and no renewals.</p></div></section>
 <div class="wrap pull-up">
-  <div class="plans">
-    <section class="plan" id="free">
-      <h2>Free</h2>
-      <div class="price">$0</div>
-      <p class="sub">A quick look around your drive.</p>
-      <a class="btn btn-ghost" href="javascript:void(0)" onclick="openEmailModal('https://github.com/0723naman/Mac-Slice/releases/latest/download/MacSlice.dmg')">Download free</a>
+  <div class="launch-bar" id="launch-bar">
+    <span class="lb-tag">Christmas offer</span>
+    <span class="lb-text">Up to $10 off every plan through <b>Christmas Day</b>. Prices go up on Dec 26.</span>
+    <span class="lb-clock" aria-label="Time left on the Christmas offer"><i data-u="d">--</i>d <i data-u="h">--</i>h <i data-u="m">--</i>m <i data-u="s">--</i>s</span>
+  </div>
+  <div class="plans plans-3">
+    <section class="plan" id="personal">
+      <h2>Personal</h2>
+      <div class="price"><s>$19.99</s>$14.99<small>one time</small></div>
+      <p class="sub">For one Mac.</p>
+      <a class="btn btn-ghost" href="https://checkout.dodopayments.com/buy/pdt_0NtZawFQTuYMrqO5rwkJT?quantity=1&amp;redirect_url=https://www.macslice.online/success" data-plan="personal">Get Personal</a>
       <ul class="ticks">
-        <li>Live system telemetry</li>
-        <li>Basic storage mapping</li>
-        <li class="off">Exact junk file paths</li>
-        <li class="off">Deep-clean developer caches</li>
-        <li class="off">Strip universal binaries</li>
+        <li>1 Mac activation</li>
+        <li>Every cleaning tool unlocked</li>
+        <li>All major updates, forever</li>
+        <li>7-day money-back guarantee</li>
       </ul>
     </section>
-    <section class="plan pro" id="pro">
-      <h2>Pro &middot; Forever</h2>
-      <div class="price">$11.99<small>one time</small></div>
-      <p class="sub">Pay once. Keep it forever. 7-day money-back guarantee.</p>
-      <a class="btn btn-solid" href="https://checkout.dodopayments.com/buy/pdt_0NoShJieL7BRFC3ClybQG?quantity=1&amp;redirect_url=https://www.macslice.online/success">Get Pro Forever</a>
+    <section class="plan pro" id="duo">
+      <span class="plan-badge">Most popular</span>
+      <h2>Duo</h2>
+      <div class="price"><s>$29.99</s>$24.99<small>one time</small></div>
+      <p class="sub">For your work and personal Mac. $12.50 per Mac.</p>
+      <a class="btn btn-solid" href="https://checkout.dodopayments.com/buy/pdt_0NtZbCSvC1MzhLcWP8XqS?quantity=1&amp;redirect_url=https://www.macslice.online/success" data-plan="duo">Get Duo</a>
       <ul class="ticks">
-        <li>Everything in Free</li>
+        <li>2 Mac activations, one key</li>
+        <li>Every cleaning tool unlocked</li>
         <li>All major updates, forever</li>
-        <li>No recurring subscription</li>
+        <li>Priority email support</li>
+        <li>7-day money-back guarantee</li>
+      </ul>
+    </section>
+    <section class="plan" id="family">
+      <h2>Family</h2>
+      <div class="price"><s>$49.99</s>$39.99<small>one time</small></div>
+      <p class="sub">For the whole household. $8 per Mac.</p>
+      <a class="btn btn-ghost" href="https://checkout.dodopayments.com/buy/pdt_0NtZbTDGdfCAFAi36efcv?quantity=1&amp;redirect_url=https://www.macslice.online/success" data-plan="family">Get Family</a>
+      <ul class="ticks">
+        <li>5 Mac activations, one key</li>
+        <li>Every cleaning tool unlocked</li>
+        <li>All major updates, forever</li>
         <li>Priority email support</li>
         <li>7-day money-back guarantee</li>
       </ul>
     </section>
   </div>
+  <div class="free-strip">
+    <div><b>Not sure yet? Scan free.</b> Download Mac Slice and see exactly how many GB it can free on your Mac. Cleaning unlocks with any plan.</div>
+    <a class="btn btn-ghost btn-sm" href="javascript:void(0)" onclick="openEmailModal('https://github.com/0723naman/Mac-Slice/releases/latest/download/MacSlice.dmg')">Scan my Mac free</a>
+  </div>
   <div class="guarantee"><span><b>Not for you? Get a full refund.</b> Email us within 7 days of purchase and we&rsquo;ll refund you in full. <a href="refunds.html">Read the policy</a>.</span></div>
   <div style="height:128px"></div>
 </div>
 </main>
+<script>
+(function () {
+  var end = new Date('2026-12-26T00:00:00').getTime(), bar = document.getElementById('launch-bar');
+  if (!bar) return;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function tick() {
+    var t = Math.max(0, end - Date.now()), s = Math.floor(t / 1000);
+    var v = { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
+    bar.querySelectorAll('[data-u]').forEach(function (el) { var u = el.getAttribute('data-u'); el.textContent = u === 'd' ? v.d : pad(v[u]); });
+  }
+  tick(); setInterval(tick, 1000);
+})();
+</script>
 
 <footer class="site-footer">
   <div class="wrap">
@@ -133,6 +168,6 @@
   </div>
 <div class="foot-giant" aria-hidden="true">mac slice</div>
 </footer>
-<script src="site.js?v=110"></script>
+<script src="site.js?v=113"></script>
 </body>
 </html>
