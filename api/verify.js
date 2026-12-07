@@ -390,20 +390,69 @@ function appSumoTag(secret, body) {
   return tag;
 }
 
-function checkAppSumoCode(input) {
-  const code = input.trim().toUpperCase();
+function isGenuineAppSumoCode(secret, code) {
   const match = APPSUMO_CODE_PATTERN.exec(code);
-  if (!match) return null;
-  const secret = process.env.APPSUMO_CODE_SECRET;
-  if (!secret) return fail(500, 'Activation is temporarily unavailable.');
+  if (!match) return false;
   const expected = Buffer.from(appSumoTag(secret, match[1] + match[2]));
-  const given = Buffer.from(match[3] + match[4]);
-  if (!timingSafeEqual(expected, given)) return fail(400, 'Invalid Order ID, License Key or code.');
-  return { claimKey: `as:${code}`, seats: 1 };
+  return timingSafeEqual(expected, Buffer.from(match[3] + match[4]));
+}
+
+// Stacked codes match the site's plans: 1 code is Personal (1 Mac), 2 is Duo (2 Macs),
+// 3 is Family (5 Macs). Codes join one group, keyed by the first code in it, so a buyer
+// can paste them together or add more later; every Mac in the group shares its seats.
+const APPSUMO_MAX_CODES = 3;
+const APPSUMO_SEATS = { 1: 1, 2: 2, 3: 5 };
+
+async function checkAppSumoCodes(input) {
+  const tokens = input.toUpperCase().split(/[\s,;]+/).filter(Boolean);
+  if (!tokens.length || !tokens.every((t) => t.startsWith('AS-'))) return null;
+  const codes = [...new Set(tokens)];
+  const secret = process.env.APPSUMO_CODE_SECRET;
+  if (!secret || !kv) return fail(500, 'Activation is temporarily unavailable.');
+  if (codes.length > APPSUMO_MAX_CODES) return fail(400, `Up to ${APPSUMO_MAX_CODES} AppSumo codes can be combined.`);
+  if (!codes.every((code) => isGenuineAppSumoCode(secret, code))) return fail(400, 'Invalid Order ID, License Key or code.');
+
+  const roots = await Promise.all(codes.map((code) => kv.get(`asroot:${code}`)));
+  const existing = [...new Set(roots.filter(Boolean))];
+  const fresh = codes.filter((_, i) => !roots[i]);
+  const sizes = await Promise.all(existing.map((r) => kv.scard(`ascodes:${r}`)));
+  if (sizes.reduce((sum, n) => sum + n, 0) + fresh.length > APPSUMO_MAX_CODES) {
+    return fail(400, `Up to ${APPSUMO_MAX_CODES} AppSumo codes can be combined.`);
+  }
+  // Pasting codes from groups activated separately (say 1 code now, 2 more later) merges
+  // them into the largest group, and its Macs keep their seats there.
+  const root = existing.length
+    ? existing[sizes.indexOf(Math.max(...sizes))]
+    : codes[0];
+  for (const other of existing.filter((r) => r !== root)) {
+    for (const code of await kv.smembers(`ascodes:${other}`)) {
+      await kv.set(`asroot:${code}`, root);
+      await kv.sadd(`ascodes:${root}`, code);
+    }
+    const macs = [await kv.get(`as:${other}`), ...(await kv.smembers(`as:${other}:macs`))].filter(Boolean);
+    for (const mac of macs) {
+      let owner = await kv.get(`as:${root}`);
+      if (!owner) {
+        await kv.set(`as:${root}`, mac, { nx: true });
+        owner = await kv.get(`as:${root}`);
+      }
+      if (mac !== owner) await kv.sadd(`as:${root}:macs`, mac);
+    }
+  }
+  for (const code of fresh) {
+    // nx: a code joins exactly one group, even if two Macs redeem it at the same moment.
+    const claimed = await kv.set(`asroot:${code}`, root, { nx: true });
+    if (!claimed && (await kv.get(`asroot:${code}`)) !== root) {
+      return fail(409, 'This code was just activated elsewhere. Contact support if that was not you.');
+    }
+    await kv.sadd(`ascodes:${root}`, code);
+  }
+  const count = Math.min(await kv.scard(`ascodes:${root}`), APPSUMO_MAX_CODES);
+  return { claimKey: `as:${root}`, seats: APPSUMO_SEATS[count] || 1 };
 }
 
 async function checkPurchase(baseUrl, apiKey, input) {
-  const appSumo = checkAppSumoCode(input);
+  const appSumo = await checkAppSumoCodes(input);
   if (appSumo) return appSumo;
 
   if (input.startsWith('pay_') || input.startsWith('sub_')) {
