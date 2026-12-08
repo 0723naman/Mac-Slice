@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mac Slice - Visualize & Reclaim Your Storage</title>
-    <meta name="description" content="Mac Slice maps your entire Mac file system in seconds, strips hidden bloated architecture, and reclaims gigabytes with precision. Built natively for macOS.">
-    <meta property="og:title" content="Mac Slice - Visualize & Reclaim Your Storage">
-    <meta property="og:description" content="Mac Slice maps your entire Mac file system in seconds, strips hidden bloated architecture, and reclaims gigabytes with precision. Built natively for macOS.">
+    <title>Mac Slice: Mac Storage Cleaner &amp; Disk Space Analyzer</title>
+    <meta name="description" content="Free up space on your Mac. Mac Slice maps your disk, clears Xcode, npm and Homebrew caches, removes app leftovers and strips unused Intel code. Free to scan.">
+    <meta property="og:title" content="Mac Slice: Mac Storage Cleaner &amp; Disk Space Analyzer">
+    <meta property="og:description" content="Free up space on your Mac. Mac Slice maps your disk, clears Xcode, npm and Homebrew caches, removes app leftovers and strips unused Intel code. Free to scan.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.macslice.online/">
     <meta property="og:image" content="https://www.macslice.online/assets/og-card.jpg">
@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="site.css?v=116">
+    <link rel="stylesheet" href="site.css?v=118">
 
     <!-- Vercel Web Analytics -->
     <script>
@@ -65,22 +65,180 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/assets/mac_slice_logo.png">
     <link rel="apple-touch-icon" href="/assets/mac_slice_logo.png">
 <script>(function(){var t="dark";try{t=localStorage.getItem("theme-v2")||"dark"}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.macslice.online/#org",
+   "name": "Mac Slice",
+   "url": "https://www.macslice.online/",
+   "logo": "https://www.macslice.online/assets/mac_slice_logo.png",
+   "email": "support@macslice.online",
+   "founder": {
+    "@type": "Person",
+    "@id": "https://www.macslice.online/#founder",
+    "name": "Naman Raj",
+    "url": "https://x.com/thenamanraj"
+   },
+   "sameAs": [
+    "https://x.com/thenamanraj",
+    "https://github.com/0723naman/Mac-Slice"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://www.macslice.online/#website",
+   "name": "Mac Slice",
+   "url": "https://www.macslice.online/",
+   "publisher": {
+    "@id": "https://www.macslice.online/#org"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://www.macslice.online/#app",
+   "name": "Mac Slice",
+   "url": "https://www.macslice.online/",
+   "applicationCategory": "UtilitiesApplication",
+   "applicationSubCategory": "Disk space analyzer and Mac cleaner",
+   "operatingSystem": "macOS 13 Ventura or later (Apple Silicon and Intel)",
+   "softwareVersion": "1.0.6",
+   "fileSize": "5.5MB",
+   "downloadUrl": "https://github.com/0723naman/Mac-Slice/releases/latest/download/MacSlice.dmg",
+   "image": "https://www.macslice.online/assets/og-card.jpg",
+   "screenshot": "https://www.macslice.online/assets/screenshots/ui-junk.jpg",
+   "description": "Mac Slice is a native macOS app that maps your disk by folder size, clears developer caches (Xcode DerivedData, npm, Homebrew, CocoaPods, pip), removes app leftovers, and strips unused Intel or Apple Silicon code from universal apps. Files move to the Trash first, so cleanups can be undone.",
+   "featureList": [
+    "Visual disk map of any folder or the whole Mac",
+    "Junk Cleaner for caches and logs, including Xcode, npm, Homebrew, CocoaPods and pip",
+    "App leftover cleanup after uninstalling apps",
+    "Arch Stripper removes unused CPU architectures from universal apps",
+    "System Monitor for CPU, memory, network, battery and temperature",
+    "Global search with a keyboard shortcut"
+   ],
+   "author": {
+    "@id": "https://www.macslice.online/#founder"
+   },
+   "publisher": {
+    "@id": "https://www.macslice.online/#org"
+   },
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Free",
+     "price": "0",
+     "priceCurrency": "USD",
+     "description": "Scan and map your Mac, see how much is junk.",
+     "url": "https://www.macslice.online/pricing",
+     "availability": "https://schema.org/InStock"
+    },
+    {
+     "@type": "Offer",
+     "name": "Pro Personal",
+     "price": "14.99",
+     "priceCurrency": "USD",
+     "description": "One-time license for 1 Mac.",
+     "url": "https://www.macslice.online/pricing",
+     "availability": "https://schema.org/InStock",
+     "priceValidUntil": "2026-12-25"
+    },
+    {
+     "@type": "Offer",
+     "name": "Pro Duo",
+     "price": "24.99",
+     "priceCurrency": "USD",
+     "description": "One-time license for 2 Macs.",
+     "url": "https://www.macslice.online/pricing",
+     "availability": "https://schema.org/InStock",
+     "priceValidUntil": "2026-12-25"
+    },
+    {
+     "@type": "Offer",
+     "name": "Pro Trio",
+     "price": "39.99",
+     "priceCurrency": "USD",
+     "description": "One-time license for 3 Macs.",
+     "url": "https://www.macslice.online/pricing",
+     "availability": "https://schema.org/InStock",
+     "priceValidUntil": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://www.macslice.online/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What does the free version do?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It maps your whole drive, shows live system telemetry and totals how much space is junk. Exact file paths and bulk cleaning are part of Pro."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why not just use macOS’s built-in storage tool?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It’s fine for basic deletion, but it doesn’t find orphaned developer caches like pip or node_modules, hidden AI models, or let you strip universal binaries to save gigabytes."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is the Architecture Stripper safe?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. It uses standard command-line tools to remove the architecture your Mac doesn’t need, such as Intel code on an Apple Silicon Mac, and keeps app signatures intact."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are there recurring fees?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Pro is a single payment. You keep it, and all current and future features, for good."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Silicon or Intel download?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "One download. Mac Slice is a universal app and runs natively on Apple Silicon (M1 to M5) and Intel Macs."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do you offer refunds?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. If Mac Slice doesn’t earn its place, email us within 7 days of purchase for a full refund. See the refund policy."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main" style="position:absolute;left:-999px">Skip to content</a>
 <header class="site-header">
   <div class="wrap nav">
-    <a class="brand" href="index.html"><img src="assets/mac_slice_logo.webp" alt="" width="30" height="30">Mac Slice</a>
+    <a class="brand" href="/"><img src="assets/mac_slice_logo.webp" alt="" width="30" height="30">Mac Slice</a>
     <ul class="nav-links">
-      <li><a href="index.html#features">Features</a></li>
-      <li><a href="blog.html">Blog</a></li>
-      <li><a href="pricing.html">Pricing</a></li>
-      <li><a href="support.html">Support</a></li>
+      <li><a href="/#features">Features</a></li>
+      <li><a href="/blog">Blog</a></li>
+      <li><a href="/pricing">Pricing</a></li>
+      <li><a href="/support">Support</a></li>
     </ul>
     <div class="nav-cta">
       <button class="theme-btn" type="button" aria-label="Toggle light or dark theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       <a class="btn btn-ghost btn-sm" href="javascript:void(0)" onclick="openEmailModal('https://github.com/0723naman/Mac-Slice/releases/latest/download/MacSlice.dmg')">Download</a>
-      <a class="btn btn-solid btn-sm" href="pricing.html">Get Pro</a>
+      <a class="btn btn-solid btn-sm" href="/pricing">Get Pro</a>
     </div>
     <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
   </div>
@@ -93,7 +251,7 @@
       <div class="ax-dots" aria-hidden="true">&middot;&middot;&middot;</div>
       <h1>Slice away<i>the</i>bloat</h1>
       <p>Mac Slice maps your drive in seconds, finds caches, leftovers and duplicate code, and clears them safely.</p>
-      <div class="ax-btns"><a class="btn btn-solid" href="javascript:void(0)" onclick="openEmailModal('https://github.com/0723naman/Mac-Slice/releases/latest/download/MacSlice.dmg')">Download free</a><a class="btn btn-ghost" href="pricing.html">Get Mac Slice Pro</a></div>
+      <div class="ax-btns"><a class="btn btn-solid" href="javascript:void(0)" onclick="openEmailModal('https://github.com/0723naman/Mac-Slice/releases/latest/download/MacSlice.dmg')">Download free</a><a class="btn btn-ghost" href="/pricing">Get Mac Slice Pro</a></div>
     </div>
     <div class="ax-trust"><small>FINDS JUNK IN EVERY CORNER, INCLUDING</small><div><span>npm</span><span>Homebrew</span><span>Xcode</span><span>CocoaPods</span><span>Ollama</span><span>+ hundreds more</span></div></div>
   </div>
@@ -174,14 +332,14 @@
 
   <section class="section" id="faq" style="padding-top:0">
   <div class="wrap">
-    <div class="ab-head" data-reveal><span class="ab-eyebrow">FAQ</span><h2 class="ab-title">Questions, <i>answered.</i></h2><p class="ab-sub">Everything people ask before they download. Still stuck? <a href="support.html">Contact support</a>.</p></div>
+    <div class="ab-head" data-reveal><span class="ab-eyebrow">FAQ</span><h2 class="ab-title">Questions, <i>answered.</i></h2><p class="ab-sub">Everything people ask before they download. Still stuck? <a href="/support">Contact support</a>.</p></div>
     <div class="faq" data-reveal>
       <details><summary>What does the free version do?</summary><p>It maps your whole drive, shows live system telemetry and totals how much space is junk. Exact file paths and bulk cleaning are part of Pro.</p></details>
       <details><summary>Why not just use macOS&rsquo;s built-in storage tool?</summary><p>It&rsquo;s fine for basic deletion, but it doesn&rsquo;t find orphaned developer caches like pip or node_modules, hidden AI models, or let you strip universal binaries to save gigabytes.</p></details>
       <details><summary>Is the Architecture Stripper safe?</summary><p>Yes. It uses standard command-line tools to remove the architecture your Mac doesn&rsquo;t need, such as Intel code on an Apple Silicon Mac, and keeps app signatures intact.</p></details>
       <details><summary>Are there recurring fees?</summary><p>No. Pro is a single payment. You keep it, and all current and future features, for good.</p></details>
       <details><summary>Silicon or Intel download?</summary><p>One download. Mac Slice is a universal app and runs natively on Apple Silicon (M1 to M5) and Intel Macs.</p></details>
-      <details><summary>Do you offer refunds?</summary><p>Yes. If Mac Slice doesn&rsquo;t earn its place, email us within 7 days of purchase for a full refund. See the <a href="refunds.html">refund policy</a>.</p></details>
+      <details><summary>Do you offer refunds?</summary><p>Yes. If Mac Slice doesn&rsquo;t earn its place, email us within 7 days of purchase for a full refund. See the <a href="/refunds">refund policy</a>.</p></details>
     </div>
   </div>
 </section>
@@ -195,7 +353,7 @@
       <h2>Let your Mac<br>breathe again.</h2>
       <p>One payment from $14.99 (Christmas price, ends Dec 25), yours for good. Scanning is free. If it doesn&rsquo;t earn its place in 7 days, email us for a full refund.</p>
       <div class="hero-actions">
-        <a class="btn btn-solid btn-lg" href="pricing.html">Get Mac Slice Pro</a>
+        <a class="btn btn-solid btn-lg" href="/pricing">Get Mac Slice Pro</a>
         <a class="btn btn-ghost btn-lg" href="javascript:void(0)" onclick="openEmailModal(+DMG+)">Download free</a>
       </div>
       <div class="fan" aria-hidden="true">
@@ -215,11 +373,11 @@
     <div class="foot-grid">
       <div class="foot-intro"><b>Mac Slice</b><p>The native macOS storage cleaner. One payment, no subscription.</p></div>
       <div class="foot-col"><h4>Product</h4>
-        <a href="index.html#features">Features</a><a href="pricing.html">Pricing</a><a href="blog.html">Blog</a></div>
+        <a href="/#features">Features</a><a href="/pricing">Pricing</a><a href="/blog">Blog</a></div>
       <div class="foot-col"><h4>Help</h4>
-        <a href="support.html">Contact support</a><a href="refunds.html">Refund policy</a><a href="https://x.com/thenamanraj" target="_blank" rel="noopener">Follow on X</a></div>
+        <a href="/support">Contact support</a><a href="/refunds">Refund policy</a><a href="https://x.com/thenamanraj" target="_blank" rel="noopener">Follow on X</a></div>
       <div class="foot-col"><h4>Legal</h4>
-        <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a></div>
+        <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a></div>
     </div>
     <div class="foot-base"><span>&copy; 2026 Mac Slice. Built natively for macOS.</span><span>macOS 13 or later &middot; Apple Silicon and Intel</span></div>
   </div>

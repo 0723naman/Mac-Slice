@@ -1,0 +1,33 @@
+# Mac Slice
+
+> Mac Slice is a native macOS app that shows what is taking up space on a Mac and clears it safely. It maps the disk by folder size, cleans developer caches (Xcode DerivedData, npm, Homebrew, CocoaPods, pip), removes app leftovers, and strips unused CPU architectures from universal apps. It is a one-time purchase, not a subscription.
+
+Key facts:
+
+- Platform: macOS 13 Ventura or later, one universal download for Apple Silicon (M1 to M5) and Intel Macs. About 5.5 MB.
+- Free version: maps the whole drive, shows live system stats and totals how much space is junk.
+- Pro: one-time payment. Personal $14.99 (1 Mac), Duo $24.99 (2 Macs), Trio $39.99 (3 Macs). Christmas prices until December 25, 2026; from December 26 the prices are $19.99, $29.99 and $49.99. 7-day money-back guarantee.
+- Safety: removals go to the Trash first, so they can be undone. Apps that come with macOS are protected.
+- Made by Naman Raj, a solo developer (https://x.com/thenamanraj). Support: support@macslice.online.
+
+## Features
+
+- Visual disk map: see sizes of any folder or the whole Mac at a glance.
+- Junk Cleaner: caches and logs, including Xcode DerivedData, npm, Yarn, Homebrew, CocoaPods and pip caches.
+- App leftovers: finds files that uninstalled apps left behind.
+- Arch Stripper: removes the CPU architecture a Mac doesn't need (for example Intel code on an Apple Silicon Mac) from universal apps, keeping app signatures intact.
+- System Monitor: CPU, memory, network, battery health and temperature, also in the menu bar.
+- Global search: find any file on the Mac with a keyboard shortcut (Control-Option-F).
+
+## Pages
+
+- [Home](https://www.macslice.online/): what Mac Slice does, screenshots and FAQ
+- [Pricing](https://www.macslice.online/pricing): plans and what Pro includes
+- [Download](https://github.com/0723naman/Mac-Slice/releases/latest/download/MacSlice.dmg): latest notarized DMG
+- [Support](https://www.macslice.online/support): activation help and contact
+- [Refund policy](https://www.macslice.online/refunds)
+
+## Guides
+
+- [How to free up space on Mac: 12 fixes that actually work](https://www.macslice.online/blog/free-up-space-on-mac)
+- [How to clear cookies on a Mac: Safari, Chrome and Firefox](https://www.macslice.online/blog/how-to-clear-cookies-on-mac)

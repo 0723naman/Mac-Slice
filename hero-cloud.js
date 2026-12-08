@@ -89,7 +89,7 @@
     if (hero && onHome) { ev.preventDefault(); hero.scrollIntoView({ behavior: 'smooth' }); history.replaceState(null, '', location.pathname + '#features'); }
     armed = true; mark(true); if (k !== 1) show(1, 1); else restart();
   }); });
-  document.querySelectorAll('a.logo, .nav a[href="index.html"], header a[href="index.html"]').forEach(function (a) { a.addEventListener('click', function (ev) {
+  document.querySelectorAll('a.logo, .nav a[href="/"], header a[href="/"]').forEach(function (a) { a.addEventListener('click', function (ev) {
     if (!onHome) return; ev.preventDefault(); armed = false; mark(false); window.scrollTo({ top: 0, behavior: 'smooth' }); history.replaceState(null, '', location.pathname); if (k !== 0) show(0, -1); else restart();
   }); });
   if (location.hash === '#features' && hero) { armed = true; mark(true); show(1, 1); }

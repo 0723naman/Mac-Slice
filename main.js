@@ -623,8 +623,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Determine active link based on current URL
-    let currentPath = window.location.pathname.split('/').pop() || 'index.html';
-    if (currentPath === '') currentPath = 'index.html';
+    const cleanPath = (p) => (p.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1') || '/');
+    const currentPath = cleanPath(window.location.pathname);
     
     
     // Mobile menu toggle
@@ -656,7 +656,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const linkHref = link.getAttribute('href');
         if (linkHref) {
             // e.g. "index.html#how-it-works" or "pricing.html"
-            const justPage = linkHref.split('#')[0] || 'index.html';
+            const justPage = cleanPath(linkHref.split('#')[0] || '/');
             if (justPage === currentPath) {
                 matchedLink = link;
             }
