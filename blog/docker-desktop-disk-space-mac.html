@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docker Desktop Using Too Much Space on Mac? How to Shrink Docker.raw</title>
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#000104">
+    <meta name="description" content="Docker Desktop keeps every image, container, volume and build cache in one file, Docker.raw, which can reach 60 GB or more. How to see what&#x27;s inside, prune it safely and cap its size.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css?v=26">
+    <link rel="stylesheet" href="../site.css?v=118">
+
+    <link rel="canonical" href="https://www.macslice.online/blog/docker-desktop-disk-space-mac" />
+    <meta property="og:url" content="https://www.macslice.online/blog/docker-desktop-disk-space-mac" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Docker Desktop Using Too Much Space on Mac? How to Shrink Docker.raw" />
+    <meta property="og:description" content="Docker Desktop keeps every image, container, volume and build cache in one file, Docker.raw, which can reach 60 GB or more. How to see what&#x27;s inside, prune it safely and cap its size." />
+    <meta property="og:image" content="https://www.macslice.online/assets/screenshots/media_1790450535782.webp" />
+    <meta property="article:published_time" content="2026-12-08" />
+    <meta property="article:modified_time" content="2026-12-08" />
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@thenamanraj">
+    <meta name="twitter:image" content="https://www.macslice.online/assets/screenshots/media_1790450535782.webp">
+
+    <style>
+        /* Fix for sticky sidebar and horizontal scroll */
+
+        .blog-top-section {
+            max-width: 1100px;
+            margin: 120px auto 0;
+            padding: 0 24px;
+        }
+
+        .blog-container {
+            max-width: 1400px; /* Wider for bigger font */
+            margin: 0 auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 260px minmax(0, 1fr) 300px;
+            gap: 56px;
+            align-items: start;
+        }
+
+        @media (max-width: 1100px) {
+            .blog-container { grid-template-columns: minmax(0, 1fr); }
+            .toc-sidebar, .cta-sidebar, .share-bar { display: none !important; }
+        }
+
+        .blog-header { text-align: center; margin-bottom: 40px; }
+        .blog-breadcrumbs { font-size: 12px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 16px; font-weight: 600; }
+        .blog-breadcrumbs a { color: var(--accent); text-decoration: none; }
+        .blog-title { font-size: 52px; font-weight: 700; color: var(--text-primary); line-height: 1.1; margin-bottom: 20px; text-wrap: balance; }
+        .blog-subtitle { font-size: 20px; color: var(--text-secondary); line-height: 1.6; max-width: 750px; margin: 0 auto 24px; text-wrap: pretty; }
+        
+        /* Author Top Bar */
+        .author-meta-top {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 24px;
+        }
+        .author-meta-top .avatar-img {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .author-meta-top .avatar-text { color: var(--text-primary); font-weight: 600; }
+        .author-meta-top .avatar-handle { color: var(--accent); text-decoration: none; margin-left: -4px; }
+        .author-meta-top .avatar-handle:hover { text-decoration: underline; }
+
+        .blog-hero { width: 100%; max-width: 100%; border-radius: 16px; margin-bottom: 56px; border: 1px solid var(--border-color); box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
+        
+        .toc-sidebar { position: sticky; top: 100px; }
+        .toc-sidebar h4 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-secondary); margin-bottom: 12px; }
+        .toc-sidebar ul { list-style: none; padding: 0; margin: 0; border-left: 1px solid var(--border-color); }
+        .toc-sidebar li a { display: block; padding: 8px 0 8px 16px; font-size: 15px; color: var(--text-secondary); text-decoration: none; margin-left: -1px; border-left: 1px solid transparent; transition: all 0.2s; line-height: 1.4; }
+        .toc-sidebar li a:hover, .toc-sidebar li a.active { color: var(--text-primary); border-left-color: var(--text-primary); font-weight: 600; }
+
+        .blog-article { min-width: 0; width: 100%; max-width: 100%; }
+        .blog-content { color: var(--text-primary); line-height: 1.8; font-size: 18px; min-width: 0; width: 100%; max-width: 100%; overflow-wrap: break-word; word-wrap: break-word; }
+        .blog-content h2 { color: var(--text-primary); font-size: 42px; margin: 64px 0 32px; font-weight: 700; scroll-margin-top: 100px; line-height: 1.2; }
+        .blog-content h3 { color: var(--text-primary); font-size: 28px; margin: 48px 0 20px; font-weight: 600; scroll-margin-top: 100px; line-height: 1.3; }
+        .blog-content p { margin-bottom: 24px; }
+        .blog-content ul, .blog-content ol { margin-bottom: 24px; padding-left: 24px; }
+        .blog-content li { margin-bottom: 10px; }
+        .blog-content a { color: var(--accent); text-decoration: none; }
+        .blog-content a:hover { text-decoration: underline; }
+        .blog-content code { background: #ffffff; padding: 4px 8px; border-radius: 6px; color: #137a13; font-size: 15px; border: 1px solid var(--border-color); font-family: monospace; word-wrap: break-word; overflow-wrap: break-word; word-break: break-all; }
+        .blog-content pre code { display: block; padding: 16px; background: #ffffff; color: #137a13; overflow-x: auto; border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 24px; font-family: monospace; }
+        [data-theme="dark"] .blog-content code, [data-theme="dark"] .blog-content pre code { background: #1e1e1e; color: #4af626; border-color: #333; }
+        .blog-content table { width: 100%; border-collapse: collapse; margin-bottom: 32px; font-size: 16px; }
+        .blog-content th, .blog-content td { text-align: left; padding: 16px; border-bottom: 1px solid var(--border-color); }
+        .blog-content th { font-weight: 600; color: var(--text-primary); }
+
+        /* Mid-content CTA */
+        .mid-cta {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 40px;
+            margin: 56px 0;
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+        @media (max-width: 768px) { .mid-cta { flex-direction: column; text-align: center; } }
+        .mid-cta-text h3 { margin: 0 0 16px; font-size: 26px; color: var(--text-primary); line-height: 1.2; }
+        .mid-cta-text p { margin-bottom: 24px; font-size: 17px; }
+        .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #1d5fa8; color: #ffffff !important; padding: 14px 28px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 16px; transition: 0.2s; border: none; cursor: pointer; }
+        .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); text-decoration: none !important; }
+        
+        /* Floating Right CTA */
+        .cta-sidebar { position: sticky; top: 100px; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 16px; overflow: hidden; }
+        .cta-sidebar-img { width: 100%; border-bottom: 1px solid var(--border-color); display: block; }
+        .cta-sidebar-content { padding: 24px; }
+        .cta-sidebar-content h4 { font-size: 18px; color: var(--text-primary); margin-bottom: 8px; font-weight: 600; }
+        .cta-sidebar-content p { font-size: 15px; color: var(--text-secondary); margin-bottom: 20px; line-height: 1.6; }
+        .cta-sidebar .btn-primary { width: 100%; }
+        
+        /* Author bio */
+        .author-box {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding-top: 32px;
+            border-top: 1px solid var(--border-color);
+            margin-top: 64px;
+            margin-bottom: 64px;
+        }
+        .author-box img {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        .author-info h4 { color: var(--text-primary); margin: 0 0 6px 0; font-size: 18px; }
+        .author-info h4 a { color: var(--accent); text-decoration: none; font-size: 14px; font-weight: normal; margin-left: 8px; }
+        .author-info h4 a:hover { text-decoration: underline; }
+        .author-info p { color: var(--text-secondary); margin: 0; font-size: 16px; line-height: 1.5; }
+        
+        /* Sticky Share Bar */
+        .share-bar {
+            position: fixed;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 50;
+        }
+        .share-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #ffffff !important;
+            border: 1px solid rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .share-btn:hover { transform: scale(1.1); filter: brightness(1.1); box-shadow: 0 8px 16px rgba(0,0,0,0.1); }
+        .share-btn svg { width: 20px; height: 20px; fill: currentColor; }
+
+        .blog-content img { max-width: 100%; height: auto; border-radius: 12px; }
+
+        /* Engagement Section */
+        .engagement-section { margin: 60px 0 40px; padding-top: 40px; border-top: 1px solid var(--border-color); }
+        .engagement-actions { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; flex-wrap: wrap; gap: 16px; }
+        .engagement-left, .engagement-right { display: flex; align-items: center; gap: 12px; }
+        .eng-btn { display: flex; align-items: center; gap: 8px; background: var(--bg-secondary); border: 1px solid var(--border-color); color: var(--text-primary); padding: 8px 16px; border-radius: 20px; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+        .eng-btn:hover { background: var(--hover-bg); transform: translateY(-1px); }
+        .eng-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+        
+        .comments-area h4 { font-size: 20px; color: var(--text-primary); margin-bottom: 20px; }
+        .comment-input-box { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+        .comment-input-box textarea, .comment-input-box input { width: 100%; box-sizing: border-box; padding: 16px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg-primary); color: var(--text-primary); font-family: inherit; }
+        .comment-input-box input { padding: 12px 16px; margin-bottom: -4px; font-size: 15px; }
+        .comment-input-box textarea { min-height: 80px; resize: vertical; }
+        .comment-input-box textarea:focus, .comment-input-box input:focus { outline: none; border-color: var(--accent); }
+        .comment-input-box .btn-primary { align-self: flex-end; padding: 10px 24px; font-size: 14px; }
+        
+        .mock-comment { display: flex; gap: 16px; margin-bottom: 24px; }
+        .mock-comment-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--border-color); display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--text-secondary); }
+        .mock-comment-content { flex: 1; }
+        .mock-comment-content h5 { margin: 0 0 4px 0; font-size: 15px; color: var(--text-primary); display: flex; align-items: center; gap: 8px; }
+        .mock-comment-content span { font-size: 12px; color: var(--text-secondary); font-weight: normal; }
+        .mock-comment-content p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text-secondary); }
+
+        @media (max-width: 768px) {
+            .blog-title { font-size: 32px; word-wrap: break-word; overflow-wrap: break-word; }
+            .blog-subtitle { font-size: 17px; }
+            .author-meta-top { flex-direction: column; gap: 8px; }
+            .author-meta-top .dot-sep { display: none; }
+            .blog-content { font-size: 16px; line-height: 1.6; word-wrap: break-word; overflow-wrap: break-word; }
+            .blog-content h2 { font-size: 26px; margin: 40px 0 20px; }
+            .blog-content h3 { font-size: 20px; }
+            .blog-container, .blog-top-section { padding: 0 20px; gap: 32px; margin-top: 90px; }
+            .blog-hero { margin-bottom: 32px; }
+            .author-box { flex-direction: column; text-align: center; padding: 24px; gap: 12px; margin-top: 40px; }
+            .mid-cta { padding: 24px; margin: 40px 0; }
+            .blog-content table { display: block; overflow-x: auto; width: 100%; border-collapse: collapse; }
+            .blog-content pre { max-width: 100%; margin-left: 0; margin-right: 0; border-radius: 8px; border-left: 1px solid #333; border-right: 1px solid #333; }
+            .blog-content pre code { border-radius: 8px; border: none; }
+        }
+        .blog-content h3 { font-size: 24px; }
+        .blog-content td code { word-break: normal; overflow-wrap: anywhere; font-size: 14px; }
+        .note { border-left: 3px solid var(--accent); padding: 4px 0 4px 20px; margin: 0 0 24px; color: var(--text-secondary); }
+    </style>
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Docker Desktop Using Too Much Space on Mac? How to Shrink Docker.raw",
+  "description": "Docker Desktop keeps every image, container, volume and build cache in one file, Docker.raw, which can reach 60 GB or more. How to see what's inside, prune it safely and cap its size.",
+  "url": "https://www.macslice.online/blog/docker-desktop-disk-space-mac",
+  "mainEntityOfPage": "https://www.macslice.online/blog/docker-desktop-disk-space-mac",
+  "inLanguage": "en-US",
+  "author": {
+    "@type": "Person",
+    "name": "Naman Raj",
+    "url": "https://x.com/thenamanraj"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mac Slice",
+    "@id": "https://www.macslice.online/#org",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.macslice.online/assets/mac_slice_logo.png"
+    }
+  },
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "image": "https://www.macslice.online/assets/screenshots/media_1790450535782.webp",
+  "about": [
+    "Docker Desktop",
+    "Docker.raw",
+    "docker system prune",
+    "macOS storage"
+  ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.macslice.online"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://www.macslice.online/blog"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Docker Desktop Using Too Much Space on Mac? How to Shrink Docker.raw",
+      "item": "https://www.macslice.online/blog/docker-desktop-disk-space-mac"
+    }
+  ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Where does Docker Desktop store data on a Mac?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In a single disk image, Docker.raw, at ~/Library/Containers/com.docker.docker/Data/vms/0/data/Docker.raw. Every image, container, volume and build cache lives inside that file, in Docker's Linux virtual machine."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it safe to delete Docker.raw?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if you're happy to lose everything in Docker: all images, containers and volumes, including database data stored in volumes. Use docker system prune first. If you do want a full reset, use Troubleshoot, Clean / Purge data in Docker Desktop rather than deleting the file in Finder."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why doesn't Docker.raw shrink after I prune?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Docker.raw is a sparse file: Finder can show its maximum size rather than the space it really uses. Check the real size with du -h on the file. Freed blocks are returned to macOS automatically, but it can take a few minutes, or a restart of Docker Desktop."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does docker system prune delete volumes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not by default. docker system prune removes stopped containers, unused networks, dangling images and unused build cache. Volumes are only removed if you add --volumes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I limit how much space Docker Desktop uses?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In Docker Desktop, open Settings, Resources, Advanced and lower the disk usage limit. Lowering it below what's currently used can mean recreating the disk and losing its data, so prune and back up volumes first."
+      }
+    }
+  ]
+}
+    </script>
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-F9N2S4S064"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-F9N2S4S064');
+    </script>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/mac_slice_logo.png">
+    <link rel="apple-touch-icon" href="/assets/mac_slice_logo.png">
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2263235682558835" crossorigin="anonymous"></script>
+<script>(function(){var t="dark";try{t=localStorage.getItem("theme-v2")||"dark"}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
+</head>
+<body>
+    <div class="share-bar">
+        <a href="https://twitter.com/intent/tweet?text=Docker%20Desktop%20eating%20your%20Mac%27s%20disk%3F%20How%20to%20shrink%20Docker.raw%20safely%3A&url=https%3A%2F%2Fwww.macslice.online%2Fblog%2Fdocker-desktop-disk-space-mac" target="_blank" rel="noopener" class="share-btn" aria-label="Share on X" style="color: #000000;">
+            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Fwww.macslice.online%2Fblog%2Fdocker-desktop-disk-space-mac&title=Docker%20Desktop%20Using%20Too%20Much%20Space%20on%20Mac%3F%20How%20to%20Shrink%20Docker.raw" target="_blank" rel="noopener" class="share-btn" aria-label="Share on LinkedIn" style="color: #0A66C2;">
+            <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+        <a href="https://www.reddit.com/submit?url=https%3A%2F%2Fwww.macslice.online%2Fblog%2Fdocker-desktop-disk-space-mac&title=Docker%20Desktop%20Using%20Too%20Much%20Space%20on%20Mac%3F%20How%20to%20Shrink%20Docker.raw" target="_blank" rel="noopener" class="share-btn" aria-label="Share on Reddit" style="color: #FF4500;">
+            <svg viewBox="0 0 24 24"><path d="M22 11.5c0-1.65-1.35-3-3-3-.93 0-1.76.43-2.3 1.1-.98-.63-2.22-1.03-3.6-1.12l1-4.75 3.3.7c.05 1.13 1 2.05 2.15 2.05 1.2 0 2.15-.97 2.15-2.17 0-1.2-.95-2.17-2.15-2.17-1.1 0-1.95.77-2.12 1.8l-3.8-.8c-.1-.02-.25.04-.3.13l-1.15 5.5c-1.4.08-2.65.48-3.65 1.1-1.3-1.6-3.85-1.4-5.02.3C2 13 3 15 4.3 15.3c-.03.22-.05.45-.05.67 0 3.3 3.48 6 7.75 6 4.25 0 7.72-2.7 7.72-6 0-.22-.02-.45-.05-.68 1.28-.3 2.3-1.9 2.3-3.8zm-15.3.5c0-1.1.9-2 2-2s2 .9 2 2-.9 2-2 2-2-.9-2-2zm8.55 4.4c-1.32 1.33-4.5 1.33-5.830 0-.17-.18-.17-.48 0-.66.18-.18.48-.18.67 0 .93.93 3.54.93 4.47 0 .18-.18.48-.18.66 0 .17.18.17.48 0 .66zm-.55-2.4c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
+        </a>
+        <a href="mailto:?subject=Docker%20Desktop%20Using%20Too%20Much%20Space%20on%20Mac%3F%20How%20to%20Shrink%20Docker.raw&body=Docker%20Desktop%20eating%20your%20Mac%27s%20disk%3F%20How%20to%20shrink%20Docker.raw%20safely%3A%0A%0Ahttps%3A%2F%2Fwww.macslice.online%2Fblog%2Fdocker-desktop-disk-space-mac" class="share-btn" aria-label="Share via Email" style="color: #EA4335;">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </a>
+    </div>
+
+              <a class="skip" href="#main" style="position:absolute;left:-999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="/"><img src="../assets/mac_slice_logo.webp" alt="" width="30" height="30">Mac Slice</a>
+    <ul class="nav-links">
+      <li><a href="/#features">Features</a></li>
+      <li><a href="/blog" aria-current="page">Blog</a></li>
+      <li><a href="/pricing">Pricing</a></li>
+      <li><a href="/support">Support</a></li>
+    </ul>
+    <div class="nav-cta">
+      <button class="theme-btn" type="button" aria-label="Toggle light or dark theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <a class="btn btn-ghost btn-sm" href="javascript:void(0)" onclick="openEmailModal('https://github.com/0723naman/Mac-Slice/releases/latest/download/MacSlice.dmg')">Download</a>
+      <a class="btn btn-solid btn-sm" href="/pricing">Get Pro</a>
+    </div>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+</header>
+
+    <div class="sheet article-sheet"><div class="blog-top-section">
+        <header class="blog-header">
+            <div class="blog-breadcrumbs">
+                <a href="/blog">Guides</a> / <a href="#why-docker-uses-so-much-space">Docker cleanup</a>
+            </div>
+            <h1 class="blog-title">Docker Desktop Using Too Much Space on Mac? How to Shrink Docker.raw</h1>
+            <p class="blog-subtitle">Why Docker Desktop's disk image keeps growing, how to see what's inside it, and the prune commands that shrink it without losing the volumes you care about.</p>
+
+            <div class="author-meta-top">
+                <img src="https://unavatar.io/twitter/thenamanraj" alt="Naman Raj" class="avatar-img">
+                <span class="avatar-text">Naman Raj</span>
+                <a href="https://x.com/thenamanraj" target="_blank" class="avatar-handle">@thenamanraj</a>
+                <span class="dot-sep">·</span>
+                <span>Published <time datetime="2026-12-08">Dec 8, 2026</time></span>
+                <span class="dot-sep">·</span>
+                <span>6 min read</span>
+            </div>
+        </header>
+
+        <img src="../assets/screenshots/media_1790450535782.webp" alt="Mac Slice listing large developer folders, including Docker&#x27;s" class="blog-hero">
+    </div>
+
+    <div class="blog-container">
+        <aside class="toc-sidebar">
+            <h4>On this page</h4>
+            <ul id="toc-list">
+                <li><a href="#why-docker-uses-so-much-space">Why Docker uses so much space on a Mac</a></li>
+                <li><a href="#check-real-size">Check how big Docker.raw really is</a></li>
+                <li><a href="#prune-safely">How to free space, safest first</a></li>
+                <li><a href="#docker-raw-not-shrinking">Docker.raw didn't shrink?</a></li>
+                <li><a href="#cap-disk-size">Cap how big Docker can grow</a></li>
+                <li><a href="#full-reset">Start again from zero</a></li>
+                <li><a href="#keep-it-small">Keep Docker small</a></li>
+                <li><a href="#faq">Questions people ask</a></li>
+            </ul>
+        </aside>
+
+        <main class="blog-article" id="main">
+            <div class="blog-content">
+
+<p class="note"><strong>Short answer:</strong> run <code>docker system df</code> to see what's using space, then <code>docker system prune -a</code> to remove unused images, stopped containers and build cache. Add <code>--volumes</code> only if you're sure no volume holds data you need. Docker.raw shrinks on its own afterwards.</p>
+
+                <h2 id="why-docker-uses-so-much-space" style="margin-top: 0;">Why Docker uses so much space on a Mac</h2>
+                <p>On a Mac, containers run inside a small Linux virtual machine. Docker Desktop gives that machine one virtual disk, a file called <code>Docker.raw</code>:</p>
+                <pre><code>~/Library/Containers/com.docker.docker/Data/vms/0/data/Docker.raw</code></pre>
+                <p>Every image you pull, every container, every volume and every layer of build cache lives inside it. Nothing is removed unless you ask, so after a few months of <code>docker build</code> and <code>docker pull</code> it's common for it to hold 30 to 80 GB. macOS just sees one big file, and counts it as System Data.</p>
+
+                <h2 id="check-real-size">Check how big Docker.raw really is</h2>
+                <p><code>Docker.raw</code> is a sparse file, so Finder may show its maximum size, not what it actually uses. Ask for the real number:</p>
+                <pre><code>du -h ~/Library/Containers/com.docker.docker/Data/vms/0/data/Docker.raw</code></pre>
+                <p>Then see what's inside it, by type:</p>
+                <pre><code>docker system df</code></pre>
+                <p>The <strong>RECLAIMABLE</strong> column is what you can free without touching anything in use. Add <code>-v</code> for a per-image and per-volume breakdown.</p>
+
+                <h2 id="prune-safely">How to free space, safest first</h2>
+                <h3>1. Remove build cache</h3>
+                <pre><code>docker builder prune</code></pre>
+                <p>Build cache is often the single largest item, and it's always safe to remove; the next build is just slower. Add <code>-a</code> to remove all of it, not only the unused part.</p>
+
+                <h3>2. Remove stopped containers, dangling images and unused networks</h3>
+                <pre><code>docker system prune</code></pre>
+                <p>This keeps every image a container uses, every tagged image and every volume.</p>
+
+                <h3>3. Remove all images no container uses</h3>
+                <pre><code>docker system prune -a</code></pre>
+                <p>This also removes tagged images that aren't used by any container, such as old versions of base images. They download again the next time you need them.</p>
+
+                <h3>4. Remove unused volumes, carefully</h3>
+                <pre><code>docker volume ls
+docker volume prune</code></pre>
+                <p>Volumes are where databases and other containers keep their data. <code>docker volume prune</code> deletes volumes that no container currently uses, which includes data from a project whose containers you removed. Look at the list first, and back up anything you'd miss.</p>
+
+                <div class="mid-cta">
+                    <div class="mid-cta-text">
+                        <h3>See what else is filling your Mac.</h3>
+                        <p>Docker is rarely the only culprit. Mac Slice maps your whole disk, hidden Library folders included, so a 60 GB Docker.raw or a forgotten virtual machine stands out at a glance. Its Junk Cleaner then clears developer caches such as npm, Yarn, Homebrew and Xcode's DerivedData, sending everything to the Trash first.</p>
+                        <a href="/pricing" class="btn-primary">Get Mac Slice · from $14.99</a>
+                        <p style="font-size: 14px; margin-top: 16px; color: var(--text-secondary);">✓ Free to scan · One-time payment · 7-day guarantee</p>
+                    </div>
+                    <div style="flex: 1;">
+                        <img src="../assets/screenshots/media_1790450718337_mobile.webp" alt="Mac Slice storage map" style="width: 100%; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 10px 30px rgba(0,0,0,0.15);" loading="lazy">
+                    </div>
+                </div>
+
+                <h2 id="docker-raw-not-shrinking">Docker.raw didn't shrink?</h2>
+                <p>Docker Desktop returns freed space to macOS on its own, but not always instantly. If the <code>du</code> number hasn't dropped after a prune:</p>
+                <ul>
+                    <li>Wait a few minutes, then check again.</li>
+                    <li>Quit and reopen Docker Desktop.</li>
+                    <li>Make sure you measured with <code>du -h</code>, not Finder's Get Info.</li>
+                </ul>
+
+                <h2 id="cap-disk-size">Cap how big Docker can grow</h2>
+                <p>In Docker Desktop open <strong>Settings &gt; Resources &gt; Advanced</strong> and lower the <strong>disk usage limit</strong>. Docker then can't grow past it, and builds fail with a clear "no space left" error instead of silently filling your Mac.</p>
+                <p>Lowering the limit below what's in use can require recreating the disk, which deletes its contents. Prune first, and export any volume you need.</p>
+
+                <h2 id="full-reset">Start again from zero</h2>
+                <p>If you don't need anything in Docker, the fastest fix is a full reset: <strong>Troubleshoot</strong> (the bug icon) &gt; <strong>Clean / Purge data</strong>. This deletes every image, container and volume and gives you a fresh, small disk. Don't delete <code>Docker.raw</code> by hand while Docker is running.</p>
+
+                <h2 id="keep-it-small">Keep Docker small</h2>
+                <ul>
+                    <li>Run <code>docker builder prune</code> every few weeks if you build images often.</li>
+                    <li>Use <code>docker run --rm</code> for one-off containers so they delete themselves when they stop.</li>
+                    <li>Set a disk limit that fits your Mac, so Docker can't take more than you planned.</li>
+                </ul>
+                <p>Docker is one of several things macOS lumps into System Data. Here's <a href="/blog/what-is-system-data-on-mac">what else is usually in there</a>.</p>
+
+                <h2 id="faq">Questions people ask</h2>
+                <h3>Where does Docker Desktop store data on a Mac?</h3>
+                <p>In a single disk image, Docker.raw, at ~/Library/Containers/com.docker.docker/Data/vms/0/data/Docker.raw. Every image, container, volume and build cache lives inside that file, in Docker's Linux virtual machine.</p>
+                <h3>Is it safe to delete Docker.raw?</h3>
+                <p>Only if you're happy to lose everything in Docker: all images, containers and volumes, including database data stored in volumes. Use docker system prune first. If you do want a full reset, use Troubleshoot, Clean / Purge data in Docker Desktop rather than deleting the file in Finder.</p>
+                <h3>Why doesn&#x27;t Docker.raw shrink after I prune?</h3>
+                <p>Docker.raw is a sparse file: Finder can show its maximum size rather than the space it really uses. Check the real size with du -h on the file. Freed blocks are returned to macOS automatically, but it can take a few minutes, or a restart of Docker Desktop.</p>
+                <h3>Does docker system prune delete volumes?</h3>
+                <p>Not by default. docker system prune removes stopped containers, unused networks, dangling images and unused build cache. Volumes are only removed if you add --volumes.</p>
+                <h3>How do I limit how much space Docker Desktop uses?</h3>
+                <p>In Docker Desktop, open Settings, Resources, Advanced and lower the disk usage limit. Lowering it below what's currently used can mean recreating the disk and losing its data, so prune and back up volumes first.</p>
+
+                <div class="author-box">
+                    <img src="https://unavatar.io/twitter/thenamanraj" alt="Naman Raj" class="author-avatar-img">
+                    <div class="author-info">
+                        <h4>Naman Raj <a href="https://x.com/thenamanraj" target="_blank">@thenamanraj</a></h4>
+                        <p>Builds Mac Slice and writes these guides from what the app finds on real Macs. Last checked this one on Dec 8, 2026.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <aside class="cta-sidebar">
+            <img src="../assets/screenshots/real_hero_image.webp" alt="Mac Slice Interface" class="cta-sidebar-img">
+            <div class="cta-sidebar-content">
+                <h4>Mac Slice</h4>
+                <p>See every folder on your Mac drawn to scale, then clear what you don't need natively.</p>
+                <a href="/pricing" class="btn-primary">Get Mac Slice · from $14.99</a>
+            </div>
+        </aside>
+    </div>
+
+    </div>
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-fan" data-reveal>
+      <h2>Let your Mac<br>breathe again.</h2>
+      <p>One payment from $14.99 (Christmas price, ends Dec 25), yours for good. Scanning is free. If it doesn&rsquo;t earn its place in 7 days, email us for a full refund.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid btn-lg" href="/pricing">Get Mac Slice Pro</a>
+        <a class="btn btn-ghost btn-lg" href="javascript:void(0)" onclick="openEmailModal('https://github.com/0723naman/Mac-Slice/releases/latest/download/MacSlice.dmg')">Download free</a>
+      </div>
+      <div class="fan" aria-hidden="true">
+        <img src="../assets/screenshots/feature2.webp" alt="" loading="lazy">
+        <img src="../assets/screenshots/media_1790450535782.webp" alt="" loading="lazy">
+        <img src="../assets/screenshots/feature3.webp" alt="" loading="lazy">
+        <img src="../assets/screenshots/media_1790450718337.webp" alt="" loading="lazy">
+        <img src="../assets/screenshots/real_hero_image.webp" alt="" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-intro"><b>Mac Slice</b><p>The native macOS storage cleaner. One payment, no subscription.</p></div>
+      <div class="foot-col"><h4>Product</h4>
+        <a href="/#features">Features</a><a href="/pricing">Pricing</a><a href="/blog">Blog</a></div>
+      <div class="foot-col"><h4>Help</h4>
+        <a href="/support">Contact support</a><a href="/refunds">Refund policy</a><a href="https://x.com/thenamanraj" target="_blank" rel="noopener">Follow on X</a></div>
+      <div class="foot-col"><h4>Legal</h4>
+        <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a></div>
+    </div>
+    <div class="foot-base"><span>&copy; 2026 Mac Slice. Built natively for macOS.</span><span>macOS 13 or later &middot; Apple Silicon and Intel</span></div>
+  </div>
+<div class="foot-giant" aria-hidden="true">mac slice</div>
+</footer>
+    <script src="../site.js?v=117"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('.blog-content h2[id]');
+            const navLinks = document.querySelectorAll('.toc-sidebar li a');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id));
+                });
+            }, { rootMargin: '-100px 0px -70% 0px', threshold: 0 });
+            sections.forEach(sec => observer.observe(sec));
+        });
+    </script>
+</body>
+</html>

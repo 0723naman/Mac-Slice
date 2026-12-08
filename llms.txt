@@ -31,3 +31,11 @@ Key facts:
 
 - [How to free up space on Mac: 12 fixes that actually work](https://www.macslice.online/blog/free-up-space-on-mac)
 - [How to clear cookies on a Mac: Safari, Chrome and Firefox](https://www.macslice.online/blog/how-to-clear-cookies-on-mac)
+- [What Is System Data on Mac and How to Clear It Safely](https://www.macslice.online/blog/what-is-system-data-on-mac)
+- [How to Clear Xcode DerivedData, Simulators and Caches on Mac](https://www.macslice.online/blog/clear-xcode-derived-data-and-simulators)
+- [How to Clear npm, Yarn and pnpm Cache and node_modules on Mac](https://www.macslice.online/blog/clear-npm-yarn-pnpm-cache-mac)
+- [Docker Desktop Using Too Much Space on Mac? How to Shrink Docker.raw](https://www.macslice.online/blog/docker-desktop-disk-space-mac)
+- [Where Ollama, LM Studio and Hugging Face Store Models on Mac (and How to Delete Them)](https://www.macslice.online/blog/delete-ollama-models-mac)
+- [Mac Slice vs CleanMyMac vs DaisyDisk: Which Mac Cleaner Should You Use?](https://www.macslice.online/blog/mac-slice-vs-cleanmymac-vs-daisydisk)
+- [How to Uninstall Apps on Mac Completely, Including Leftover Files](https://www.macslice.online/blog/uninstall-mac-apps-completely)
+- [Homebrew Cleanup: How to Free Space Taken by brew on Mac](https://www.macslice.online/blog/homebrew-cleanup-mac)

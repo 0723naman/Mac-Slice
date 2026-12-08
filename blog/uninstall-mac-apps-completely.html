@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Uninstall Apps on Mac Completely, Including Leftover Files</title>
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#000104">
+    <meta name="description" content="Dragging an app to the Trash leaves its caches, settings and support files behind, sometimes gigabytes. How to uninstall Mac apps completely and find leftovers from apps you already deleted.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css?v=26">
+    <link rel="stylesheet" href="../site.css?v=118">
+
+    <link rel="canonical" href="https://www.macslice.online/blog/uninstall-mac-apps-completely" />
+    <meta property="og:url" content="https://www.macslice.online/blog/uninstall-mac-apps-completely" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="How to Uninstall Apps on Mac Completely, Including Leftover Files" />
+    <meta property="og:description" content="Dragging an app to the Trash leaves its caches, settings and support files behind, sometimes gigabytes. How to uninstall Mac apps completely and find leftovers from apps you already deleted." />
+    <meta property="og:image" content="https://www.macslice.online/assets/screenshots/ui-leftover.jpg" />
+    <meta property="article:published_time" content="2026-12-08" />
+    <meta property="article:modified_time" content="2026-12-08" />
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@thenamanraj">
+    <meta name="twitter:image" content="https://www.macslice.online/assets/screenshots/ui-leftover.jpg">
+
+    <style>
+        /* Fix for sticky sidebar and horizontal scroll */
+
+        .blog-top-section {
+            max-width: 1100px;
+            margin: 120px auto 0;
+            padding: 0 24px;
+        }
+
+        .blog-container {
+            max-width: 1400px; /* Wider for bigger font */
+            margin: 0 auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 260px minmax(0, 1fr) 300px;
+            gap: 56px;
+            align-items: start;
+        }
+
+        @media (max-width: 1100px) {
+            .blog-container { grid-template-columns: minmax(0, 1fr); }
+            .toc-sidebar, .cta-sidebar, .share-bar { display: none !important; }
+        }
+
+        .blog-header { text-align: center; margin-bottom: 40px; }
+        .blog-breadcrumbs { font-size: 12px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 16px; font-weight: 600; }
+        .blog-breadcrumbs a { color: var(--accent); text-decoration: none; }
+        .blog-title { font-size: 52px; font-weight: 700; color: var(--text-primary); line-height: 1.1; margin-bottom: 20px; text-wrap: balance; }
+        .blog-subtitle { font-size: 20px; color: var(--text-secondary); line-height: 1.6; max-width: 750px; margin: 0 auto 24px; text-wrap: pretty; }
+        
+        /* Author Top Bar */
+        .author-meta-top {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 24px;
+        }
+        .author-meta-top .avatar-img {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .author-meta-top .avatar-text { color: var(--text-primary); font-weight: 600; }
+        .author-meta-top .avatar-handle { color: var(--accent); text-decoration: none; margin-left: -4px; }
+        .author-meta-top .avatar-handle:hover { text-decoration: underline; }
+
+        .blog-hero { width: 100%; max-width: 100%; border-radius: 16px; margin-bottom: 56px; border: 1px solid var(--border-color); box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
+        
+        .toc-sidebar { position: sticky; top: 100px; }
+        .toc-sidebar h4 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-secondary); margin-bottom: 12px; }
+        .toc-sidebar ul { list-style: none; padding: 0; margin: 0; border-left: 1px solid var(--border-color); }
+        .toc-sidebar li a { display: block; padding: 8px 0 8px 16px; font-size: 15px; color: var(--text-secondary); text-decoration: none; margin-left: -1px; border-left: 1px solid transparent; transition: all 0.2s; line-height: 1.4; }
+        .toc-sidebar li a:hover, .toc-sidebar li a.active { color: var(--text-primary); border-left-color: var(--text-primary); font-weight: 600; }
+
+        .blog-article { min-width: 0; width: 100%; max-width: 100%; }
+        .blog-content { color: var(--text-primary); line-height: 1.8; font-size: 18px; min-width: 0; width: 100%; max-width: 100%; overflow-wrap: break-word; word-wrap: break-word; }
+        .blog-content h2 { color: var(--text-primary); font-size: 42px; margin: 64px 0 32px; font-weight: 700; scroll-margin-top: 100px; line-height: 1.2; }
+        .blog-content h3 { color: var(--text-primary); font-size: 28px; margin: 48px 0 20px; font-weight: 600; scroll-margin-top: 100px; line-height: 1.3; }
+        .blog-content p { margin-bottom: 24px; }
+        .blog-content ul, .blog-content ol { margin-bottom: 24px; padding-left: 24px; }
+        .blog-content li { margin-bottom: 10px; }
+        .blog-content a { color: var(--accent); text-decoration: none; }
+        .blog-content a:hover { text-decoration: underline; }
+        .blog-content code { background: #ffffff; padding: 4px 8px; border-radius: 6px; color: #137a13; font-size: 15px; border: 1px solid var(--border-color); font-family: monospace; word-wrap: break-word; overflow-wrap: break-word; word-break: break-all; }
+        .blog-content pre code { display: block; padding: 16px; background: #ffffff; color: #137a13; overflow-x: auto; border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 24px; font-family: monospace; }
+        [data-theme="dark"] .blog-content code, [data-theme="dark"] .blog-content pre code { background: #1e1e1e; color: #4af626; border-color: #333; }
+        .blog-content table { width: 100%; border-collapse: collapse; margin-bottom: 32px; font-size: 16px; }
+        .blog-content th, .blog-content td { text-align: left; padding: 16px; border-bottom: 1px solid var(--border-color); }
+        .blog-content th { font-weight: 600; color: var(--text-primary); }
+
+        /* Mid-content CTA */
+        .mid-cta {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 40px;
+            margin: 56px 0;
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+        @media (max-width: 768px) { .mid-cta { flex-direction: column; text-align: center; } }
+        .mid-cta-text h3 { margin: 0 0 16px; font-size: 26px; color: var(--text-primary); line-height: 1.2; }
+        .mid-cta-text p { margin-bottom: 24px; font-size: 17px; }
+        .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #1d5fa8; color: #ffffff !important; padding: 14px 28px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 16px; transition: 0.2s; border: none; cursor: pointer; }
+        .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); text-decoration: none !important; }
+        
+        /* Floating Right CTA */
+        .cta-sidebar { position: sticky; top: 100px; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 16px; overflow: hidden; }
+        .cta-sidebar-img { width: 100%; border-bottom: 1px solid var(--border-color); display: block; }
+        .cta-sidebar-content { padding: 24px; }
+        .cta-sidebar-content h4 { font-size: 18px; color: var(--text-primary); margin-bottom: 8px; font-weight: 600; }
+        .cta-sidebar-content p { font-size: 15px; color: var(--text-secondary); margin-bottom: 20px; line-height: 1.6; }
+        .cta-sidebar .btn-primary { width: 100%; }
+        
+        /* Author bio */
+        .author-box {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding-top: 32px;
+            border-top: 1px solid var(--border-color);
+            margin-top: 64px;
+            margin-bottom: 64px;
+        }
+        .author-box img {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        .author-info h4 { color: var(--text-primary); margin: 0 0 6px 0; font-size: 18px; }
+        .author-info h4 a { color: var(--accent); text-decoration: none; font-size: 14px; font-weight: normal; margin-left: 8px; }
+        .author-info h4 a:hover { text-decoration: underline; }
+        .author-info p { color: var(--text-secondary); margin: 0; font-size: 16px; line-height: 1.5; }
+        
+        /* Sticky Share Bar */
+        .share-bar {
+            position: fixed;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 50;
+        }
+        .share-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #ffffff !important;
+            border: 1px solid rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .share-btn:hover { transform: scale(1.1); filter: brightness(1.1); box-shadow: 0 8px 16px rgba(0,0,0,0.1); }
+        .share-btn svg { width: 20px; height: 20px; fill: currentColor; }
+
+        .blog-content img { max-width: 100%; height: auto; border-radius: 12px; }
+
+        /* Engagement Section */
+        .engagement-section { margin: 60px 0 40px; padding-top: 40px; border-top: 1px solid var(--border-color); }
+        .engagement-actions { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; flex-wrap: wrap; gap: 16px; }
+        .engagement-left, .engagement-right { display: flex; align-items: center; gap: 12px; }
+        .eng-btn { display: flex; align-items: center; gap: 8px; background: var(--bg-secondary); border: 1px solid var(--border-color); color: var(--text-primary); padding: 8px 16px; border-radius: 20px; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+        .eng-btn:hover { background: var(--hover-bg); transform: translateY(-1px); }
+        .eng-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+        
+        .comments-area h4 { font-size: 20px; color: var(--text-primary); margin-bottom: 20px; }
+        .comment-input-box { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+        .comment-input-box textarea, .comment-input-box input { width: 100%; box-sizing: border-box; padding: 16px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg-primary); color: var(--text-primary); font-family: inherit; }
+        .comment-input-box input { padding: 12px 16px; margin-bottom: -4px; font-size: 15px; }
+        .comment-input-box textarea { min-height: 80px; resize: vertical; }
+        .comment-input-box textarea:focus, .comment-input-box input:focus { outline: none; border-color: var(--accent); }
+        .comment-input-box .btn-primary { align-self: flex-end; padding: 10px 24px; font-size: 14px; }
+        
+        .mock-comment { display: flex; gap: 16px; margin-bottom: 24px; }
+        .mock-comment-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--border-color); display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--text-secondary); }
+        .mock-comment-content { flex: 1; }
+        .mock-comment-content h5 { margin: 0 0 4px 0; font-size: 15px; color: var(--text-primary); display: flex; align-items: center; gap: 8px; }
+        .mock-comment-content span { font-size: 12px; color: var(--text-secondary); font-weight: normal; }
+        .mock-comment-content p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text-secondary); }
+
+        @media (max-width: 768px) {
+            .blog-title { font-size: 32px; word-wrap: break-word; overflow-wrap: break-word; }
+            .blog-subtitle { font-size: 17px; }
+            .author-meta-top { flex-direction: column; gap: 8px; }
+            .author-meta-top .dot-sep { display: none; }
+            .blog-content { font-size: 16px; line-height: 1.6; word-wrap: break-word; overflow-wrap: break-word; }
+            .blog-content h2 { font-size: 26px; margin: 40px 0 20px; }
+            .blog-content h3 { font-size: 20px; }
+            .blog-container, .blog-top-section { padding: 0 20px; gap: 32px; margin-top: 90px; }
+            .blog-hero { margin-bottom: 32px; }
+            .author-box { flex-direction: column; text-align: center; padding: 24px; gap: 12px; margin-top: 40px; }
+            .mid-cta { padding: 24px; margin: 40px 0; }
+            .blog-content table { display: block; overflow-x: auto; width: 100%; border-collapse: collapse; }
+            .blog-content pre { max-width: 100%; margin-left: 0; margin-right: 0; border-radius: 8px; border-left: 1px solid #333; border-right: 1px solid #333; }
+            .blog-content pre code { border-radius: 8px; border: none; }
+        }
+        .blog-content h3 { font-size: 24px; }
+        .blog-content td code { word-break: normal; overflow-wrap: anywhere; font-size: 14px; }
+        .note { border-left: 3px solid var(--accent); padding: 4px 0 4px 20px; margin: 0 0 24px; color: var(--text-secondary); }
+    </style>
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How to Uninstall Apps on Mac Completely, Including Leftover Files",
+  "description": "Dragging an app to the Trash leaves its caches, settings and support files behind, sometimes gigabytes. How to uninstall Mac apps completely and find leftovers from apps you already deleted.",
+  "url": "https://www.macslice.online/blog/uninstall-mac-apps-completely",
+  "mainEntityOfPage": "https://www.macslice.online/blog/uninstall-mac-apps-completely",
+  "inLanguage": "en-US",
+  "author": {
+    "@type": "Person",
+    "name": "Naman Raj",
+    "url": "https://x.com/thenamanraj"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mac Slice",
+    "@id": "https://www.macslice.online/#org",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.macslice.online/assets/mac_slice_logo.png"
+    }
+  },
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "image": "https://www.macslice.online/assets/screenshots/ui-leftover.jpg",
+  "about": [
+    "uninstall Mac apps",
+    "app leftovers",
+    "Library folder",
+    "macOS storage"
+  ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.macslice.online"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://www.macslice.online/blog"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Uninstall Apps on Mac Completely, Including Leftover Files",
+      "item": "https://www.macslice.online/blog/uninstall-mac-apps-completely"
+    }
+  ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does dragging an app to the Trash uninstall it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It removes the app itself, but not the files it created in your Library folder: settings, caches, support files, containers and saved state. For most apps that's a few megabytes; for large apps such as Adobe, Android Studio or game launchers it can be several gigabytes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do Mac apps leave files after uninstalling?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mostly in ~/Library: Application Support, Caches, Preferences, Containers, Group Containers, Logs, Saved Application State, HTTPStorages and WebKit. Apps that install helpers also use /Library/LaunchAgents, /Library/LaunchDaemons and /Library/Application Support."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it safe to delete leftover app files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for apps you've already removed and don't plan to reinstall. Settings and saved data for that app are lost, so if you might reinstall it, keep its Application Support folder. Move leftovers to the Trash rather than deleting them, so you can put them back."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I uninstall an app that won't move to the Trash?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Quit it first, including any menu bar icon. If it still refuses, it's usually running a background helper: check System Settings, General, Login Items & Extensions, turn its items off, restart, and try again. Some apps, such as Adobe and Microsoft Office, need their own uninstaller."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do App Store apps leave files behind?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fewer, because they're sandboxed and keep most of their data in ~/Library/Containers under their bundle ID. That container stays after you delete the app, though, and for apps with offline media or large libraries it can be big."
+      }
+    }
+  ]
+}
+    </script>
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-F9N2S4S064"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-F9N2S4S064');
+    </script>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/mac_slice_logo.png">
+    <link rel="apple-touch-icon" href="/assets/mac_slice_logo.png">
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2263235682558835" crossorigin="anonymous"></script>
+<script>(function(){var t="dark";try{t=localStorage.getItem("theme-v2")||"dark"}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
+</head>
+<body>
+    <div class="share-bar">
+        <a href="https://twitter.com/intent/tweet?text=Dragging%20Mac%20apps%20to%20the%20Trash%20leaves%20gigabytes%20behind.%20How%20to%20uninstall%20them%20completely%3A&url=https%3A%2F%2Fwww.macslice.online%2Fblog%2Funinstall-mac-apps-completely" target="_blank" rel="noopener" class="share-btn" aria-label="Share on X" style="color: #000000;">
+            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Fwww.macslice.online%2Fblog%2Funinstall-mac-apps-completely&title=How%20to%20Uninstall%20Apps%20on%20Mac%20Completely%2C%20Including%20Leftover%20Files" target="_blank" rel="noopener" class="share-btn" aria-label="Share on LinkedIn" style="color: #0A66C2;">
+            <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+        <a href="https://www.reddit.com/submit?url=https%3A%2F%2Fwww.macslice.online%2Fblog%2Funinstall-mac-apps-completely&title=How%20to%20Uninstall%20Apps%20on%20Mac%20Completely%2C%20Including%20Leftover%20Files" target="_blank" rel="noopener" class="share-btn" aria-label="Share on Reddit" style="color: #FF4500;">
+            <svg viewBox="0 0 24 24"><path d="M22 11.5c0-1.65-1.35-3-3-3-.93 0-1.76.43-2.3 1.1-.98-.63-2.22-1.03-3.6-1.12l1-4.75 3.3.7c.05 1.13 1 2.05 2.15 2.05 1.2 0 2.15-.97 2.15-2.17 0-1.2-.95-2.17-2.15-2.17-1.1 0-1.95.77-2.12 1.8l-3.8-.8c-.1-.02-.25.04-.3.13l-1.15 5.5c-1.4.08-2.65.48-3.65 1.1-1.3-1.6-3.85-1.4-5.02.3C2 13 3 15 4.3 15.3c-.03.22-.05.45-.05.67 0 3.3 3.48 6 7.75 6 4.25 0 7.72-2.7 7.72-6 0-.22-.02-.45-.05-.68 1.28-.3 2.3-1.9 2.3-3.8zm-15.3.5c0-1.1.9-2 2-2s2 .9 2 2-.9 2-2 2-2-.9-2-2zm8.55 4.4c-1.32 1.33-4.5 1.33-5.830 0-.17-.18-.17-.48 0-.66.18-.18.48-.18.67 0 .93.93 3.54.93 4.47 0 .18-.18.48-.18.66 0 .17.18.17.48 0 .66zm-.55-2.4c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
+        </a>
+        <a href="mailto:?subject=How%20to%20Uninstall%20Apps%20on%20Mac%20Completely%2C%20Including%20Leftover%20Files&body=Dragging%20Mac%20apps%20to%20the%20Trash%20leaves%20gigabytes%20behind.%20How%20to%20uninstall%20them%20completely%3A%0A%0Ahttps%3A%2F%2Fwww.macslice.online%2Fblog%2Funinstall-mac-apps-completely" class="share-btn" aria-label="Share via Email" style="color: #EA4335;">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </a>
+    </div>
+
+              <a class="skip" href="#main" style="position:absolute;left:-999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="/"><img src="../assets/mac_slice_logo.webp" alt="" width="30" height="30">Mac Slice</a>
+    <ul class="nav-links">
+      <li><a href="/#features">Features</a></li>
+      <li><a href="/blog" aria-current="page">Blog</a></li>
+      <li><a href="/pricing">Pricing</a></li>
+      <li><a href="/support">Support</a></li>
+    </ul>
+    <div class="nav-cta">
+      <button class="theme-btn" type="button" aria-label="Toggle light or dark theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <a class="btn btn-ghost btn-sm" href="javascript:void(0)" onclick="openEmailModal('https://github.com/0723naman/Mac-Slice/releases/latest/download/MacSlice.dmg')">Download</a>
+      <a class="btn btn-solid btn-sm" href="/pricing">Get Pro</a>
+    </div>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+</header>
+
+    <div class="sheet article-sheet"><div class="blog-top-section">
+        <header class="blog-header">
+            <div class="blog-breadcrumbs">
+                <a href="/blog">Guides</a> / <a href="#why-trash-is-not-enough">Uninstall apps</a>
+            </div>
+            <h1 class="blog-title">How to Uninstall Apps on Mac Completely, Including Leftover Files</h1>
+            <p class="blog-subtitle">Dragging an app to the Trash removes the app, not the gigabytes of files it left in your Library. Here's how to remove both, and clean up after apps you deleted long ago.</p>
+
+            <div class="author-meta-top">
+                <img src="https://unavatar.io/twitter/thenamanraj" alt="Naman Raj" class="avatar-img">
+                <span class="avatar-text">Naman Raj</span>
+                <a href="https://x.com/thenamanraj" target="_blank" class="avatar-handle">@thenamanraj</a>
+                <span class="dot-sep">·</span>
+                <span>Published <time datetime="2026-12-08">Dec 8, 2026</time></span>
+                <span class="dot-sep">·</span>
+                <span>6 min read</span>
+            </div>
+        </header>
+
+        <img src="../assets/screenshots/ui-leftover.jpg" alt="Mac Slice listing leftover files from uninstalled apps" class="blog-hero">
+    </div>
+
+    <div class="blog-container">
+        <aside class="toc-sidebar">
+            <h4>On this page</h4>
+            <ul id="toc-list">
+                <li><a href="#why-trash-is-not-enough">Why dragging to the Trash isn't enough</a></li>
+                <li><a href="#step-by-step">How to uninstall a Mac app completely</a></li>
+                <li><a href="#find-old-leftovers">Find leftovers from apps you already deleted</a></li>
+                <li><a href="#homebrew-apps">Apps installed with Homebrew</a></li>
+                <li><a href="#apps-that-wont-delete">When an app won't delete</a></li>
+                <li><a href="#faq">Questions people ask</a></li>
+            </ul>
+        </aside>
+
+        <main class="blog-article" id="main">
+            <div class="blog-content">
+
+<p class="note"><strong>Short answer:</strong> quit the app, run its own uninstaller if it has one, drag it to the Trash, then search <code>~/Library</code> for folders named after the app or its bundle ID (such as <code>com.spotify.client</code>) and move those to the Trash too.</p>
+
+                <h2 id="why-trash-is-not-enough" style="margin-top: 0;">Why dragging to the Trash isn't enough</h2>
+                <p>A Mac app is one bundle in <code>/Applications</code>, but the moment you open it, it starts writing files elsewhere: settings, caches, downloads, databases, logs. macOS doesn't track these, so deleting the app leaves them behind. Most are small. Some aren't: creative suites, IDEs, game launchers and chat apps with media caches often leave 1 to 10 GB each.</p>
+
+                <h2 id="step-by-step">How to uninstall a Mac app completely</h2>
+                <h3>1. Quit the app and its helpers</h3>
+                <p>Quit it from the Dock and from its menu bar icon if it has one. Check <strong>System Settings &gt; General &gt; Login Items &amp; Extensions</strong> and turn off anything that belongs to it.</p>
+
+                <h3>2. Use the app's own uninstaller if it has one</h3>
+                <p>Adobe Creative Cloud, Microsoft Office, antivirus apps, VPNs and drivers install system parts that dragging to the Trash can't remove. Look for an uninstaller in the app's folder, its menu, or the developer's website, and use it first.</p>
+
+                <h3>3. Delete the app</h3>
+                <p>Drag it from <code>/Applications</code> to the Trash. App Store apps can also be removed from Launchpad: hold the icon until it wiggles and click the ×.</p>
+
+                <h3>4. Find its bundle ID</h3>
+                <p>Most leftover folders are named after the app's bundle ID rather than its name. Get it <em>before</em> emptying the Trash:</p>
+                <pre><code>osascript -e 'id of app "Spotify"'</code></pre>
+                <p>This prints something like <code>com.spotify.client</code>. If the app is already gone, guess from the developer's name; most bundle IDs are <code>com.developer.appname</code>.</p>
+
+                <h3>5. Remove the leftovers</h3>
+                <p>Search your Library for both the app name and its bundle ID:</p>
+                <pre><code>find ~/Library -maxdepth 3 \( -iname "*spotify*" -o -iname "*com.spotify.client*" \) 2&gt;/dev/null</code></pre>
+                <p>Check each result before removing it; a short name can match other apps. These are the usual places:</p>
+                <table>
+                    <thead><tr><th>Folder in ~/Library</th><th>What's there</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>Application Support</code></td><td>Data, databases, plug-ins. Often the largest.</td></tr>
+                        <tr><td><code>Caches</code></td><td>Cached downloads and media</td></tr>
+                        <tr><td><code>Containers</code>, <code>Group Containers</code></td><td>Everything a sandboxed (App Store) app saved</td></tr>
+                        <tr><td><code>Preferences</code></td><td>Settings, as <code>.plist</code> files</td></tr>
+                        <tr><td><code>Logs</code></td><td>Log files</td></tr>
+                        <tr><td><code>Saved Application State</code></td><td>Window positions</td></tr>
+                        <tr><td><code>HTTPStorages</code>, <code>WebKit</code></td><td>Web data for apps with built-in browsers</td></tr>
+                        <tr><td><code>LaunchAgents</code></td><td>Background helpers that start at login</td></tr>
+                    </tbody>
+                </table>
+                <p>Apps that installed system-wide helpers may also have files in <code>/Library/Application Support</code>, <code>/Library/LaunchAgents</code> and <code>/Library/LaunchDaemons</code>. Removing those needs an administrator password; only remove files you're sure belong to the app.</p>
+
+                <h3>6. Empty the Trash</h3>
+                <p>Once you've checked nothing else is broken, empty the Trash to get the space back.</p>
+
+                <div class="mid-cta">
+                    <div class="mid-cta-text">
+                        <h3>Uninstall apps and their leftovers in one step.</h3>
+                        <p>Mac Slice lists each app with everything it left in your Library, so you can remove both together. Its Leftover Cleanup finds folders from apps you deleted long ago. Apps that come with macOS are protected, and everything goes to the Trash first, so you can put it back.</p>
+                        <a href="/pricing" class="btn-primary">Get Mac Slice · from $14.99</a>
+                        <p style="font-size: 14px; margin-top: 16px; color: var(--text-secondary);">✓ Free to scan · One-time payment · 7-day guarantee</p>
+                    </div>
+                    <div style="flex: 1;">
+                        <img src="../assets/screenshots/media_1790450718337_mobile.webp" alt="Mac Slice storage map" style="width: 100%; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 10px 30px rgba(0,0,0,0.15);" loading="lazy">
+                    </div>
+                </div>
+
+                <h2 id="find-old-leftovers">Find leftovers from apps you already deleted</h2>
+                <p>If you've been dragging apps to the Trash for years, there's probably a pile of leftovers already. The quickest place to look is Application Support, sorted by size:</p>
+                <pre><code>du -sh ~/Library/Application\ Support/* 2&gt;/dev/null | sort -h | tail -20</code></pre>
+                <p>Do the same for <code>~/Library/Caches</code> and <code>~/Library/Containers</code>. Any large folder named after an app you no longer have is safe to move to the Trash. Leave folders you don't recognise if they might belong to macOS (names starting with <code>com.apple.</code>).</p>
+
+                <h2 id="homebrew-apps">Apps installed with Homebrew</h2>
+                <p>For apps installed with <code>brew install --cask</code>, Homebrew can remove the leftovers it knows about:</p>
+                <pre><code>brew uninstall --zap --cask visual-studio-code</code></pre>
+                <p><code>--zap</code> removes the app plus the support files, caches and preferences listed in the cask. It also deletes your settings for that app, so skip it if you might reinstall.</p>
+
+                <h2 id="apps-that-wont-delete">When an app won't delete</h2>
+                <ul>
+                    <li><strong>"The item can't be moved to the Trash because it's open."</strong> Quit it from the menu bar too, or open Activity Monitor, search for its name and quit the process.</li>
+                    <li><strong>It comes back after a restart.</strong> A helper is reinstalling it. Remove its Login Items, then its files in <code>LaunchAgents</code>.</li>
+                    <li><strong>It's a macOS app</strong> such as Safari or Mail. These are part of the system and can't be removed.</li>
+                </ul>
+                <p>Leftovers are one of many things hiding in your Library. For the rest, see <a href="/blog/what-is-system-data-on-mac">what System Data is and how to clear it</a>.</p>
+
+                <h2 id="faq">Questions people ask</h2>
+                <h3>Does dragging an app to the Trash uninstall it?</h3>
+                <p>It removes the app itself, but not the files it created in your Library folder: settings, caches, support files, containers and saved state. For most apps that's a few megabytes; for large apps such as Adobe, Android Studio or game launchers it can be several gigabytes.</p>
+                <h3>Where do Mac apps leave files after uninstalling?</h3>
+                <p>Mostly in ~/Library: Application Support, Caches, Preferences, Containers, Group Containers, Logs, Saved Application State, HTTPStorages and WebKit. Apps that install helpers also use /Library/LaunchAgents, /Library/LaunchDaemons and /Library/Application Support.</p>
+                <h3>Is it safe to delete leftover app files?</h3>
+                <p>Yes, for apps you've already removed and don't plan to reinstall. Settings and saved data for that app are lost, so if you might reinstall it, keep its Application Support folder. Move leftovers to the Trash rather than deleting them, so you can put them back.</p>
+                <h3>How do I uninstall an app that won&#x27;t move to the Trash?</h3>
+                <p>Quit it first, including any menu bar icon. If it still refuses, it's usually running a background helper: check System Settings, General, Login Items & Extensions, turn its items off, restart, and try again. Some apps, such as Adobe and Microsoft Office, need their own uninstaller.</p>
+                <h3>Do App Store apps leave files behind?</h3>
+                <p>Fewer, because they're sandboxed and keep most of their data in ~/Library/Containers under their bundle ID. That container stays after you delete the app, though, and for apps with offline media or large libraries it can be big.</p>
+
+                <div class="author-box">
+                    <img src="https://unavatar.io/twitter/thenamanraj" alt="Naman Raj" class="author-avatar-img">
+                    <div class="author-info">
+                        <h4>Naman Raj <a href="https://x.com/thenamanraj" target="_blank">@thenamanraj</a></h4>
+                        <p>Builds Mac Slice and writes these guides from what the app finds on real Macs. Last checked this one on Dec 8, 2026.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <aside class="cta-sidebar">
+            <img src="../assets/screenshots/real_hero_image.webp" alt="Mac Slice Interface" class="cta-sidebar-img">
+            <div class="cta-sidebar-content">
+                <h4>Mac Slice</h4>
+                <p>See every folder on your Mac drawn to scale, then clear what you don't need natively.</p>
+                <a href="/pricing" class="btn-primary">Get Mac Slice · from $14.99</a>
+            </div>
+        </aside>
+    </div>
+
+    </div>
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-fan" data-reveal>
+      <h2>Let your Mac<br>breathe again.</h2>
+      <p>One payment from $14.99 (Christmas price, ends Dec 25), yours for good. Scanning is free. If it doesn&rsquo;t earn its place in 7 days, email us for a full refund.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid btn-lg" href="/pricing">Get Mac Slice Pro</a>
+        <a class="btn btn-ghost btn-lg" href="javascript:void(0)" onclick="openEmailModal('https://github.com/0723naman/Mac-Slice/releases/latest/download/MacSlice.dmg')">Download free</a>
+      </div>
+      <div class="fan" aria-hidden="true">
+        <img src="../assets/screenshots/feature2.webp" alt="" loading="lazy">
+        <img src="../assets/screenshots/media_1790450535782.webp" alt="" loading="lazy">
+        <img src="../assets/screenshots/feature3.webp" alt="" loading="lazy">
+        <img src="../assets/screenshots/media_1790450718337.webp" alt="" loading="lazy">
+        <img src="../assets/screenshots/real_hero_image.webp" alt="" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-intro"><b>Mac Slice</b><p>The native macOS storage cleaner. One payment, no subscription.</p></div>
+      <div class="foot-col"><h4>Product</h4>
+        <a href="/#features">Features</a><a href="/pricing">Pricing</a><a href="/blog">Blog</a></div>
+      <div class="foot-col"><h4>Help</h4>
+        <a href="/support">Contact support</a><a href="/refunds">Refund policy</a><a href="https://x.com/thenamanraj" target="_blank" rel="noopener">Follow on X</a></div>
+      <div class="foot-col"><h4>Legal</h4>
+        <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a></div>
+    </div>
+    <div class="foot-base"><span>&copy; 2026 Mac Slice. Built natively for macOS.</span><span>macOS 13 or later &middot; Apple Silicon and Intel</span></div>
+  </div>
+<div class="foot-giant" aria-hidden="true">mac slice</div>
+</footer>
+    <script src="../site.js?v=117"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('.blog-content h2[id]');
+            const navLinks = document.querySelectorAll('.toc-sidebar li a');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id));
+                });
+            }, { rootMargin: '-100px 0px -70% 0px', threshold: 0 });
+            sections.forEach(sec => observer.observe(sec));
+        });
+    </script>
+</body>
+</html>
