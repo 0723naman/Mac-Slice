@@ -293,11 +293,11 @@ async function verifyLicenseKey(baseUrl, apiKey, licenseKey, machineId) {
 // ---------------------------------------------------------------------------
 
 // Mac Slice products and how many Macs one purchase may activate (matched by prefix).
-// Personal / Duo / Family are the plans sold from Dec 2026; the older two are 1-Mac lifetime.
+// Personal / Duo / Trio are the plans sold from Dec 2026; the older two are 1-Mac lifetime.
 const PRODUCT_SEATS = {
   pdt_0NtZawFQTuYMrqO5rwkJT: 1, // Personal
   pdt_0NtZbCSvC1MzhLcWP8XqS: 2, // Duo
-  pdt_0NtZbTDGdfCAFAi36efcv: 3, // Family (5 Macs if bought before FAMILY_THREE_FROM)
+  pdt_0NtZbTDGdfCAFAi36efcv: 3, // Trio, sold as "Family" with 5 Macs before FAMILY_THREE_FROM
   pdt_0NoShJieL7BRFC3ClybQG: 1, // Lifetime ($11.99)
   pdt_0NoSiE9fo60nRBi: 1 // archived $24.99 lifetime
 };
@@ -403,7 +403,7 @@ function isGenuineAppSumoCode(secret, code) {
 }
 
 // Stacked codes match the site's plans: 1 code is Personal (1 Mac), 2 is Duo (2 Macs),
-// 3 is Family (3 Macs). Codes join one group, keyed by the first code in it, so a buyer
+// 3 is Trio (3 Macs). Codes join one group, keyed by the first code in it, so a buyer
 // can paste them together or add more later; every Mac in the group shares its seats.
 const APPSUMO_MAX_CODES = 3;
 const APPSUMO_SEATS = { 1: 1, 2: 2, 3: 3 };
