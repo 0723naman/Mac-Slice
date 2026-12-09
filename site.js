@@ -474,3 +474,97 @@ document.addEventListener('DOMContentLoaded', () => {
         c.classList.toggle('open');
     }));
 });
+
+// --- Seasonal snowfall (Dec 1 to Jan 5). Decorative, ignores clicks, off for reduced-motion. ---
+(function () {
+    var now = new Date(), m = now.getMonth(), d = now.getDate();
+    if (!((m === 11) || (m === 0 && d <= 5))) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (document.getElementById('snowCanvas')) return;
+
+    var c = document.createElement('canvas');
+    c.id = 'snowCanvas';
+    c.setAttribute('aria-hidden', 'true');
+    c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40';
+    document.body.appendChild(c);
+    var ctx = c.getContext('2d'), w = 0, h = 0, flakes = [], dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    function size() {
+        w = window.innerWidth; h = window.innerHeight;
+        c.width = w * dpr; c.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var n = Math.round(Math.min(120, Math.max(35, w / 14)));
+        while (flakes.length < n) flakes.push(make(true));
+        flakes.length = n;
+    }
+    function make(anywhere) {
+        var r = Math.random() * 2.6 + 0.8;
+        return { x: Math.random() * w, y: anywhere ? Math.random() * h : -10, r: r,
+                 v: r * 0.35 + 0.35, s: Math.random() * Math.PI * 2, a: Math.random() * 0.012 + 0.004,
+                 o: Math.random() * 0.4 + 0.5 };
+    }
+    function frame() {
+        ctx.clearRect(0, 0, w, h);
+        var light = document.documentElement.getAttribute('data-theme') === 'light';
+        ctx.shadowBlur = light ? 3 : 0;
+        ctx.shadowColor = 'rgba(70,110,160,0.55)';
+        for (var i = 0; i < flakes.length; i++) {
+            var f = flakes[i];
+            f.s += f.a; f.y += f.v; f.x += Math.sin(f.s) * 0.5;
+            if (f.y > h + 10) { flakes[i] = make(false); continue; }
+            if (f.x < -10) f.x = w + 10; else if (f.x > w + 10) f.x = -10;
+            ctx.globalAlpha = f.o;
+            ctx.fillStyle = '#fff';
+            ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        raf = requestAnimationFrame(frame);
+    }
+    var raf = 0;
+    size();
+    window.addEventListener('resize', size);
+    document.addEventListener('visibilitychange', function () {
+        if (document.hidden) { cancelAnimationFrame(raf); } else { raf = requestAnimationFrame(frame); }
+    });
+    raf = requestAnimationFrame(frame);
+
+    // A thin snow drift at the very end of the page.
+    var drift = document.createElement('div');
+    drift.setAttribute('aria-hidden', 'true');
+    drift.style.cssText = 'height:18px;pointer-events:none;background:radial-gradient(ellipse 60px 18px at 30px 18px,#fff 98%,transparent) 0 0/60px 18px repeat-x;opacity:.9;filter:drop-shadow(0 -1px 2px rgba(70,110,160,.35))';
+    document.body.appendChild(drift);
+})();
+
+// --- Launch-price banner: scrolling sale line at the top of every page, until the sale ends (Dec 25, 2026). ---
+(function () {
+    if (Date.now() >= new Date('2026-12-26T00:00:00').getTime()) return;
+    if (document.getElementById('saleBanner')) return;
+
+    var st = document.createElement('style');
+    st.textContent =
+        '#saleBanner{position:relative;z-index:60;overflow:hidden;background:#d4101a;color:#fff;font:600 14px/1 Inter,system-ui,sans-serif;height:38px;display:flex;align-items:center}' +
+        '#saleBanner a{color:inherit;text-decoration:none;display:block;width:100%}' +
+        '#saleBanner .sb-track{display:flex;width:max-content;animation:sbScroll 38s linear infinite}' +
+        '#saleBanner:hover .sb-track{animation-play-state:paused}' +
+        '#saleBanner .sb-item{white-space:nowrap;padding:0 28px}' +
+        '#saleBanner .sb-item s{opacity:.65;font-weight:500;margin-right:4px}' +
+        '#saleBanner .sb-dot{opacity:.6}' +
+        '@keyframes sbScroll{to{transform:translateX(-50%)}}' +
+        '@media (prefers-reduced-motion:reduce){#saleBanner .sb-track{animation:none;width:100%;justify-content:center}#saleBanner .sb-item:not(:first-child){display:none}}';
+    document.head.appendChild(st);
+
+    var items = [
+        '❄️ Holiday launch price: Mac Slice Pro <s>$19.99</s> $14.99',
+        'Duo (2 Macs) <s>$29.99</s> $24.99',
+        'Trio (3 Macs) <s>$49.99</s> $39.99',
+        'One-time payment, no subscription',
+        'Price rises after Dec 25'
+    ];
+    var row = items.map(function (t) { return '<span class="sb-item">' + t + '</span><span class="sb-dot" aria-hidden="true">•</span>'; }).join('');
+    var b = document.createElement('div');
+    b.id = 'saleBanner';
+    b.innerHTML = '<a href="/pricing" aria-label="Launch price: Mac Slice Pro from $14.99, one-time payment. Price rises after Dec 25. See pricing."><div class="sb-track" aria-hidden="true">' + row + row + '</div></a>';
+    var skip = document.querySelector('.skip');
+    if (skip && skip.parentNode === document.body) skip.insertAdjacentElement('afterend', b);
+    else document.body.insertBefore(b, document.body.firstChild);
+})();
