@@ -42,3 +42,4 @@ Key facts:
 - [How to Clear Cache on Mac: Safari, Chrome and System](https://www.macslice.online/blog/clear-cache-on-mac)
 - [Uninstall Docker Desktop on Mac Completely](https://www.macslice.online/blog/uninstall-docker-desktop-mac)
 - [How to Uninstall Xcode on Mac and Remove Its Files](https://www.macslice.online/blog/uninstall-xcode-mac)
+- [How to Find and Delete Duplicate Files on Mac](https://www.macslice.online/blog/find-duplicate-files-mac)
