@@ -40,3 +40,4 @@ Key facts:
 - [Uninstall Apps on Mac Completely, Leftover Files Too](https://www.macslice.online/blog/uninstall-mac-apps-completely)
 - [Homebrew Cleanup: How to Free Space Taken by brew on Mac](https://www.macslice.online/blog/homebrew-cleanup-mac)
 - [How to Clear Cache on Mac: Safari, Chrome and System](https://www.macslice.online/blog/clear-cache-on-mac)
+- [Uninstall Docker Desktop on Mac Completely](https://www.macslice.online/blog/uninstall-docker-desktop-mac)
