@@ -1,4 +1,15 @@
 User-agent: *
 Allow: /
 
+# Named so it is clear these AI search bots and assistants are welcome.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+
 Sitemap: https://www.macslice.online/sitemap.xml

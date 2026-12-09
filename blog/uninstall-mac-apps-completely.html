@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>How to Uninstall Apps on Mac Completely, Including Leftover Files</title>
+    <title>Uninstall Apps on Mac Completely, Leftover Files Too</title>
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#000104">
-    <meta name="description" content="Dragging an app to the Trash leaves its caches, settings and support files behind, sometimes gigabytes. How to uninstall Mac apps completely and find leftovers from apps you already deleted.">
+    <meta name="description" content="Dragging an app to the Trash leaves caches and support files behind, sometimes gigabytes. How to uninstall Mac apps completely and find old leftovers.">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../styles.css?v=26">
     <link rel="stylesheet" href="../site.css?v=118">
@@ -14,8 +14,8 @@
     <link rel="canonical" href="https://www.macslice.online/blog/uninstall-mac-apps-completely" />
     <meta property="og:url" content="https://www.macslice.online/blog/uninstall-mac-apps-completely" />
     <meta property="og:type" content="article" />
-    <meta property="og:title" content="How to Uninstall Apps on Mac Completely, Including Leftover Files" />
-    <meta property="og:description" content="Dragging an app to the Trash leaves its caches, settings and support files behind, sometimes gigabytes. How to uninstall Mac apps completely and find leftovers from apps you already deleted." />
+    <meta property="og:title" content="Uninstall Apps on Mac Completely, Leftover Files Too" />
+    <meta property="og:description" content="Dragging an app to the Trash leaves caches and support files behind, sometimes gigabytes. How to uninstall Mac apps completely and find old leftovers." />
     <meta property="og:image" content="https://www.macslice.online/assets/screenshots/ui-leftover.jpg" />
     <meta property="article:published_time" content="2026-12-08" />
     <meta property="article:modified_time" content="2026-12-08" />
@@ -223,8 +223,8 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "How to Uninstall Apps on Mac Completely, Including Leftover Files",
-  "description": "Dragging an app to the Trash leaves its caches, settings and support files behind, sometimes gigabytes. How to uninstall Mac apps completely and find leftovers from apps you already deleted.",
+  "headline": "Uninstall Apps on Mac Completely, Leftover Files Too",
+  "description": "Dragging an app to the Trash leaves caches and support files behind, sometimes gigabytes. How to uninstall Mac apps completely and find old leftovers.",
   "url": "https://www.macslice.online/blog/uninstall-mac-apps-completely",
   "mainEntityOfPage": "https://www.macslice.online/blog/uninstall-mac-apps-completely",
   "inLanguage": "en-US",
@@ -273,7 +273,7 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "How to Uninstall Apps on Mac Completely, Including Leftover Files",
+      "name": "Uninstall Apps on Mac Completely, Leftover Files Too",
       "item": "https://www.macslice.online/blog/uninstall-mac-apps-completely"
     }
   ]
@@ -322,6 +322,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Fewer, because they're sandboxed and keep most of their data in ~/Library/Containers under their bundle ID. That container stays after you delete the app, though, and for apps with offline media or large libraries it can be big."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I uninstall an app on a MacBook?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Quit the app, open Applications in Finder, drag it to the Trash, then empty the Trash. That leaves caches and settings behind, so also remove the leftovers described above."
       }
     }
   ]
@@ -385,7 +393,7 @@
             <div class="blog-breadcrumbs">
                 <a href="/blog">Guides</a> / <a href="#why-trash-is-not-enough">Uninstall apps</a>
             </div>
-            <h1 class="blog-title">How to Uninstall Apps on Mac Completely, Including Leftover Files</h1>
+            <h1 class="blog-title">Uninstall Apps on Mac Completely, Leftover Files Too</h1>
             <p class="blog-subtitle">Dragging an app to the Trash removes the app, not the gigabytes of files it left in your Library. Here's how to remove both, and clean up after apps you deleted long ago.</p>
 
             <div class="author-meta-top">
@@ -407,7 +415,7 @@
             <h4>On this page</h4>
             <ul id="toc-list">
                 <li><a href="#why-trash-is-not-enough">Why dragging to the Trash isn't enough</a></li>
-                <li><a href="#step-by-step">How to uninstall a Mac app completely</a></li>
+                <li><a href="#step-by-step">How to uninstall apps on a Mac completely</a></li>
                 <li><a href="#find-old-leftovers">Find leftovers from apps you already deleted</a></li>
                 <li><a href="#homebrew-apps">Apps installed with Homebrew</a></li>
                 <li><a href="#apps-that-wont-delete">When an app won't delete</a></li>
@@ -423,7 +431,7 @@
                 <h2 id="why-trash-is-not-enough" style="margin-top: 0;">Why dragging to the Trash isn't enough</h2>
                 <p>A Mac app is one bundle in <code>/Applications</code>, but the moment you open it, it starts writing files elsewhere: settings, caches, downloads, databases, logs. macOS doesn't track these, so deleting the app leaves them behind. Most are small. Some aren't: creative suites, IDEs, game launchers and chat apps with media caches often leave 1 to 10 GB each.</p>
 
-                <h2 id="step-by-step">How to uninstall a Mac app completely</h2>
+                <h2 id="step-by-step">How to uninstall apps on a Mac completely</h2>
                 <h3>1. Quit the app and its helpers</h3>
                 <p>Quit it from the Dock and from its menu bar icon if it has one. Check <strong>System Settings &gt; General &gt; Login Items &amp; Extensions</strong> and turn off anything that belongs to it.</p>
 
@@ -501,6 +509,8 @@
                 <p>Quit it first, including any menu bar icon. If it still refuses, it's usually running a background helper: check System Settings, General, Login Items & Extensions, turn its items off, restart, and try again. Some apps, such as Adobe and Microsoft Office, need their own uninstaller.</p>
                 <h3>Do App Store apps leave files behind?</h3>
                 <p>Fewer, because they're sandboxed and keep most of their data in ~/Library/Containers under their bundle ID. That container stays after you delete the app, though, and for apps with offline media or large libraries it can be big.</p>
+                <h3>How do I uninstall an app on a MacBook?</h3>
+                <p>Quit the app, open Applications in Finder, drag it to the Trash, then empty the Trash. That leaves caches and settings behind, so also remove the leftovers described above.</p>
 
                 <div class="author-box">
                     <img src="https://unavatar.io/twitter/thenamanraj" alt="Naman Raj" class="author-avatar-img">
