@@ -294,6 +294,7 @@ function injectEmailModal() {
         } catch (err) {
             console.error('Failed to save email', err);
         }
+        trackDownload('app_download');
         window.location.href = currentDownloadUrl;
         btn.disabled = false;
         btn.classList.remove('loading');
@@ -306,6 +307,11 @@ function injectEmailModal() {
         error.hidden = false;
         field.focus();
     }
+}
+
+// Google Analytics events for the download funnel. Never send the email or other personal data.
+function trackDownload(name) {
+    if (typeof window.gtag === 'function') window.gtag('event', name, { file_name: 'MacSlice.dmg', page_path: location.pathname });
 }
 
 function showView(name) {
@@ -329,6 +335,7 @@ window.openEmailModal = function(url) {
         emailModalInitialized = true;
     }
     currentDownloadUrl = url;
+    trackDownload('download_open');
     modalReturnFocus = document.activeElement;
     const modal = document.getElementById('emailDownloadModal');
     if (!modal) return;
