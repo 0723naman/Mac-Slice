@@ -1280,3 +1280,7 @@ html { background-color: #000104; }
 /* light theme: inline code and the "finds junk in" names a touch darker */
 :root[data-theme="light"] .ax-trust span { color: #4a5568; }
 .plans-3 .plan.pro .price s { color: #a9b6c8; }
+
+/* Download is the main call to action */
+.ax-note { margin: 14px 0 0; font-size: 13px; letter-spacing: .01em; color: var(--muted, #6b6b70); text-align: center; }
+.nav-cta .nav-dl { padding: 0 18px; }
