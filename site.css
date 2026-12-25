@@ -1,3 +1,4 @@
+/* Pages load site.min.css, not this file. After editing here, run: node tools/build_site_css.js (from the project folder), then raise ?v= in the pages. */
 /* Mac Slice — site design system
    Paper + ink, one blue, and the colours of the storage bar from the app. */
 
@@ -273,7 +274,7 @@ kbd { font-family: var(--mono); font-size: .82em; padding: 2px 7px; border-radiu
 .site-footer { border-top: 1px solid var(--line); padding: 72px 0 40px; }
 .foot-grid { display: grid; grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr)); gap: 40px; }
 .foot-brand { font-size: clamp(40px, 6vw, 84px); line-height: .9; letter-spacing: -0.05em; font-weight: 700; }
-.foot-col h4 { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin-bottom: 16px; }
+.foot-col .h4 { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin-bottom: 16px; }
 .foot-col a { display: block; text-decoration: none; padding: 5px 0; font-size: 15px; color: var(--ink); }
 .foot-col a:hover { color: var(--accent); }
 .foot-base { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line-soft); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
@@ -835,7 +836,7 @@ body { background: var(--paper); }
 .ax-glass { position: absolute; left: 22px; bottom: 22px; width: min(300px, 52%); padding: 18px 18px 20px; color: #fff; background: rgba(255,255,255,.2); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.35); border-radius: 4px; font-family: var(--mono); min-height: 150px; }
 .ax-glass .gl { display: grid; grid-template-columns: repeat(3, 6px); gap: 5px; margin-bottom: 34px; }
 .ax-glass .gl i { width: 6px; height: 6px; border-radius: 50%; border: 1px solid #fff; }
-.ax-glass h3 { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 6px; }
+.ax-glass h2 { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 6px; }
 .ax-glass p { font-size: 11px; line-height: 1.55; margin: 0; opacity: .85; }
 .ax-glass .tx { transition: opacity .35s ease, transform .35s ease; }
 .ax-glass.sw .tx { opacity: 0; transform: translateY(6px); }
@@ -876,8 +877,8 @@ a.inline, .doc a { color: #124792; }
 .ccard { position: relative; display: flex; flex-direction: column; min-height: 340px; padding: 28px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: var(--ink) !important; text-decoration: none !important; overflow: hidden; transition: transform .35s cubic-bezier(.2,.8,.2,1), background .35s, color .35s, border-color .35s; }
 .ccard::before { content: ""; position: absolute; right: -40px; top: -40px; width: 260px; height: 260px; background: radial-gradient(circle, rgba(18,71,146,.35) 1.2px, transparent 1.7px) 0 0/9px 9px; -webkit-mask-image: radial-gradient(closest-side, #000, transparent); mask-image: radial-gradient(closest-side, #000, transparent); transition: opacity .35s; }
 .ccard .clabel { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #124792; position: relative; }
-.ccard h3 { margin: auto 0 0; padding-top: 80px; font-family: var(--mono); font-weight: 400; text-transform: uppercase; font-size: clamp(26px, 3vw, 40px); line-height: 1.04; letter-spacing: -.01em; position: relative; }
-.ccard h3 i { font-family: var(--serif); font-style: italic; text-transform: none; font-size: 1.1em; letter-spacing: -.02em; }
+.ccard h2 { margin: auto 0 0; padding-top: 80px; font-family: var(--mono); font-weight: 400; text-transform: uppercase; font-size: clamp(26px, 3vw, 40px); line-height: 1.04; letter-spacing: -.01em; position: relative; }
+.ccard h2 i { font-family: var(--serif); font-style: italic; text-transform: none; font-size: 1.1em; letter-spacing: -.02em; }
 .ccard p { margin-top: 14px; font-size: 14px; line-height: 1.6; color: var(--muted); max-width: 30em; position: relative; }
 .ccard .cgo { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 13px; position: relative; }
 .ccard .cgo b { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: #052b6b; color: #fff; font-weight: 400; transition: transform .35s; }
@@ -964,7 +965,7 @@ a.inline, .doc a { color: #124792; }
 :root[data-theme="dark"] .article-sheet .blog-header h1, :root[data-theme="dark"] .article-sheet .blog-content h2, :root[data-theme="dark"] .article-sheet .blog-content h3, :root[data-theme="dark"] .article-sheet .blog-content strong { color: #f2f6fc !important; }
 :root[data-theme="dark"] .article-sheet .blog-content p, :root[data-theme="dark"] .article-sheet .blog-content li, :root[data-theme="dark"] .article-sheet .blog-header p { color: rgba(242,246,252,.82) !important; }
 :root[data-theme="dark"] .blog-content-wrapper .tag { color: #f2f6fc; }
-:root[data-theme="dark"] .ccard h3, :root[data-theme="dark"] .ccard { color: #f2f6fc !important; }
+:root[data-theme="dark"] .ccard h2, :root[data-theme="dark"] .ccard { color: #f2f6fc !important; }
 :root[data-theme="dark"] .ccard .cgo b { background: #639bc4; color: #031433; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .blog-content-wrapper .section-heading, :root:not([data-theme="light"]) .blog-content-wrapper .card-meta-top { color: #8fb8dc; } }
 .foot-giant { max-width: none !important; width: 100%; padding: 0 !important; font-size: 22vw !important; text-align: center; white-space: nowrap; overflow: hidden; line-height: .9 !important; padding-bottom: .06em !important; }
@@ -983,7 +984,7 @@ a.inline, .doc a { color: #124792; }
 .ax-glass { width: min(440px, calc(100% - 190px)); min-height: 0; padding: 18px 20px 20px; }
 .ax-glass .gnum { display: block; font-size: 10px; letter-spacing: .14em; margin-bottom: 10px; color: #cfe0f0; }
 .ax-text { display: none; } .ax-text.active { display: block; }
-.ax-glass h3 { font-size: 14px; letter-spacing: .02em; line-height: 1.3; margin-bottom: 8px; }
+.ax-glass h2 { font-size: 14px; letter-spacing: .02em; line-height: 1.3; margin-bottom: 8px; }
 .ax-glass p { font-size: 11px; line-height: 1.6; }
 .ax-arrows { align-items: center; }
 .ax-count { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: #fff; margin-right: 10px; }
@@ -1216,7 +1217,7 @@ a.inline, .doc a { color: #124792; }
   box-shadow: none;
   text-shadow: 0 1px 3px rgba(0,16,48,.55), 0 0 12px rgba(0,16,48,.35);
 }
-.ax-glass h3 { color: #fff; }
+.ax-glass h2 { color: #fff; }
 .ax-glass .gnum { color: #fff; }
 .ax-glass p { opacity: 1; color: #fff; font-size: 12px; font-weight: 500; }
 @media (max-width: 900px) { .ax-glass p { font-size: 12.5px; } }
@@ -1232,7 +1233,7 @@ html { background-color: #000104; }
   .ax-right { min-height: 640px; }
   .ax-slide:not(.icon) { height: 52%; }
   .ax-glass { bottom: 84px; min-height: 168px; text-shadow: 0 1px 2px rgba(0,16,48,.5); }
-  .ax-glass h3 { font-size: 13px; }
+  .ax-glass h2 { font-size: 13px; }
   .ax-glass p { font-size: 11.5px; line-height: 1.55; font-weight: 400; }
   .ax-arrows { right: 22px; bottom: 18px; }
   .ax-arrows .ax-count { margin-right: auto; }
@@ -1284,3 +1285,10 @@ html { background-color: #000104; }
 /* Download is the main call to action */
 .ax-note { margin: 14px 0 0; font-size: 13px; letter-spacing: .01em; color: var(--muted, #6b6b70); text-align: center; }
 .nav-cta .nav-dl { padding: 0 18px; }
+
+/* Labels that look like small headings but are not part of the page outline. */
+.h4 { font-weight: 700; }
+/* Decorative words, drawn by CSS so they are not read or checked as page text. */
+.foot-giant::before, .fly::before { content: attr(data-t); }
+/* Images carry width/height attributes to reserve space; CSS still sets the size. */
+.fan img, .blog-hero { height: auto; }

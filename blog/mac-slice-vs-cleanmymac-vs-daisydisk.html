@@ -7,9 +7,10 @@
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#000104">
     <meta name="description" content="Mac Slice vs CleanMyMac vs DaisyDisk compared: what each does best, what it costs, and which suits a disk map, all-in-one care or developer cleanup.">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
     <link rel="stylesheet" href="../styles.css?v=26">
-    <link rel="stylesheet" href="../site.css?v=118">
+    <link rel="stylesheet" href="../site.min.css?v=119">
 
     <link rel="canonical" href="https://www.macslice.online/blog/mac-slice-vs-cleanmymac-vs-daisydisk" />
     <meta property="og:url" content="https://www.macslice.online/blog/mac-slice-vs-cleanmymac-vs-daisydisk" />
@@ -76,7 +77,7 @@
         .blog-hero { width: 100%; max-width: 100%; border-radius: 16px; margin-bottom: 56px; border: 1px solid var(--border-color); box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
         
         .toc-sidebar { position: sticky; top: 100px; }
-        .toc-sidebar h4 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-secondary); margin-bottom: 12px; }
+        .toc-sidebar .h4 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-secondary); margin-bottom: 12px; }
         .toc-sidebar ul { list-style: none; padding: 0; margin: 0; border-left: 1px solid var(--border-color); }
         .toc-sidebar li a { display: block; padding: 8px 0 8px 16px; font-size: 15px; color: var(--text-secondary); text-decoration: none; margin-left: -1px; border-left: 1px solid transparent; transition: all 0.2s; line-height: 1.4; }
         .toc-sidebar li a:hover, .toc-sidebar li a.active { color: var(--text-primary); border-left-color: var(--text-primary); font-weight: 600; }
@@ -118,7 +119,7 @@
         .cta-sidebar { position: sticky; top: 100px; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 16px; overflow: hidden; }
         .cta-sidebar-img { width: 100%; border-bottom: 1px solid var(--border-color); display: block; }
         .cta-sidebar-content { padding: 24px; }
-        .cta-sidebar-content h4 { font-size: 18px; color: var(--text-primary); margin-bottom: 8px; font-weight: 600; }
+        .cta-sidebar-content .h4 { font-size: 18px; color: var(--text-primary); margin-bottom: 8px; font-weight: 600; }
         .cta-sidebar-content p { font-size: 15px; color: var(--text-secondary); margin-bottom: 20px; line-height: 1.6; }
         .cta-sidebar .btn-primary { width: 100%; }
         .cta-pro-link { display: block; margin-top: 12px; font-size: 15px; font-weight: 600; color: var(--text-secondary) !important; }
@@ -142,9 +143,9 @@
             object-fit: cover;
             flex-shrink: 0;
         }
-        .author-info h4 { color: var(--text-primary); margin: 0 0 6px 0; font-size: 18px; }
-        .author-info h4 a { color: var(--accent); text-decoration: none; font-size: 14px; font-weight: normal; margin-left: 8px; }
-        .author-info h4 a:hover { text-decoration: underline; }
+        .author-info .h4 { color: var(--text-primary); margin: 0 0 6px 0; font-size: 18px; }
+        .author-info .h4 a { color: var(--accent); text-decoration: none; font-size: 14px; font-weight: normal; margin-left: 8px; }
+        .author-info .h4 a:hover { text-decoration: underline; }
         .author-info p { color: var(--text-secondary); margin: 0; font-size: 16px; line-height: 1.5; }
         
         /* Sticky Share Bar */
@@ -386,7 +387,7 @@
     <div class="nav-cta">
       <button class="theme-btn" type="button" aria-label="Toggle light or dark theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       <a class="btn btn-ghost btn-sm" href="/pricing">Get Pro</a>
-      <a class="btn btn-solid btn-sm nav-dl" href="javascript:void(0)" onclick="openEmailModal('https://github.com/0723naman/Mac-Slice/releases/latest/download/MacSlice.dmg')">Download free</a>
+      <a class="btn btn-solid btn-sm nav-dl" href="/download" onclick="openEmailModal('https://github.com/0723naman/Mac-Slice/releases/latest/download/MacSlice.dmg');return false">Download free</a>
     </div>
     <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
   </div>
@@ -416,7 +417,7 @@
 
     <div class="blog-container">
         <aside class="toc-sidebar">
-            <h4>On this page</h4>
+            <div class="h4">On this page</div>
             <ul id="toc-list">
                 <li><a href="#at-a-glance">At a glance</a></li>
                 <li><a href="#daisydisk">DaisyDisk: the best pure disk map</a></li>
@@ -516,7 +517,7 @@
                 <div class="author-box">
                     <img src="https://unavatar.io/twitter/thenamanraj" alt="Naman Raj" class="author-avatar-img">
                     <div class="author-info">
-                        <h4>Naman Raj <a href="https://x.com/thenamanraj" target="_blank">@thenamanraj</a></h4>
+                        <div class="h4">Naman Raj <a href="https://x.com/thenamanraj" target="_blank">@thenamanraj</a></div>
                         <p>Builds Mac Slice and writes these guides from what the app finds on real Macs. Last checked this one on Dec 8, 2026.</p>
                     </div>
                 </div>
@@ -526,9 +527,9 @@
         <aside class="cta-sidebar">
             <img src="../assets/screenshots/real_hero_image.webp" alt="Mac Slice Interface" class="cta-sidebar-img">
             <div class="cta-sidebar-content">
-                <h4>Mac Slice</h4>
+                <div class="h4">Mac Slice</div>
                 <p>See every folder on your Mac drawn to scale, then clear what you don't need natively.</p>
-                <a href="javascript:void(0)" onclick="openEmailModal('https://github.com/0723naman/Mac-Slice/releases/latest/download/MacSlice.dmg')" class="btn-primary">Scan your Mac free</a>
+                <a href="/download" onclick="openEmailModal('https://github.com/0723naman/Mac-Slice/releases/latest/download/MacSlice.dmg');return false" class="btn-primary">Scan your Mac free</a>
                 <a href="/pricing" class="cta-pro-link">or get Pro from $14.99 →</a>
             </div>
         </aside>
@@ -542,14 +543,14 @@
       <p>One payment from $14.99 (Christmas price, ends Dec 25), yours for good. Scanning is free. If it doesn&rsquo;t earn its place in 7 days, email us for a full refund.</p>
       <div class="hero-actions">
         <a class="btn btn-solid btn-lg" href="/pricing">Get Mac Slice Pro</a>
-        <a class="btn btn-ghost btn-lg" href="javascript:void(0)" onclick="openEmailModal('https://github.com/0723naman/Mac-Slice/releases/latest/download/MacSlice.dmg')">Download free</a>
+        <a class="btn btn-ghost btn-lg" href="/download" onclick="openEmailModal('https://github.com/0723naman/Mac-Slice/releases/latest/download/MacSlice.dmg');return false">Download free</a>
       </div>
       <div class="fan" aria-hidden="true">
-        <img src="../assets/screenshots/feature2.webp" alt="" loading="lazy">
-        <img src="../assets/screenshots/media_1790450535782.webp" alt="" loading="lazy">
-        <img src="../assets/screenshots/feature3.webp" alt="" loading="lazy">
-        <img src="../assets/screenshots/media_1790450718337.webp" alt="" loading="lazy">
-        <img src="../assets/screenshots/real_hero_image.webp" alt="" loading="lazy">
+        <img src="../assets/screenshots/feature2.webp" width="1024" height="783" alt="" loading="lazy">
+        <img src="../assets/screenshots/media_1790450535782.webp" width="1024" height="783" alt="" loading="lazy">
+        <img src="../assets/screenshots/feature3.webp" width="1024" height="771" alt="" loading="lazy">
+        <img src="../assets/screenshots/media_1790450718337.webp" width="1024" height="783" alt="" loading="lazy">
+        <img src="../assets/screenshots/real_hero_image.webp" width="1435" height="1096" alt="" loading="lazy">
       </div>
     </div>
   </div>
@@ -558,18 +559,18 @@
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-intro"><b>Mac Slice</b><p>The native macOS storage cleaner. One payment, no subscription.</p></div>
-      <div class="foot-col"><h4>Product</h4>
+      <div class="foot-col"><div class="h4">Product</div>
         <a href="/#features">Features</a><a href="/pricing">Pricing</a><a href="/blog">Blog</a></div>
-      <div class="foot-col"><h4>Help</h4>
+      <div class="foot-col"><div class="h4">Help</div>
         <a href="/support">Contact support</a><a href="/refunds">Refund policy</a><a href="https://x.com/thenamanraj" target="_blank" rel="noopener">Follow on X</a></div>
-      <div class="foot-col"><h4>Legal</h4>
+      <div class="foot-col"><div class="h4">Legal</div>
         <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a></div>
     </div>
     <div class="foot-base"><span>&copy; 2026 Mac Slice. Built natively for macOS.</span><span>macOS 13 or later &middot; Apple Silicon and Intel</span></div>
   </div>
-<div class="foot-giant" aria-hidden="true">mac slice</div>
+<div class="foot-giant" aria-hidden="true" data-t="mac slice"></div>
 </footer>
-    <script src="../site.js?v=119"></script>
+    <script src="../site.js?v=120"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const sections = document.querySelectorAll('.blog-content h2[id]');

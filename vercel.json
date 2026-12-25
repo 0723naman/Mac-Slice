@@ -1,5 +1,8 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/download", "destination": "https://github.com/0723naman/Mac-Slice/releases/latest/download/MacSlice.dmg", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/(.*)",

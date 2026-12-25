@@ -119,6 +119,16 @@
   v.addEventListener('timeupdate', paint); v.addEventListener('loadedmetadata', paint);
   v.addEventListener('play', syncPP); v.addEventListener('pause', syncPP);
   paint(); syncPP();
+  /* The clip is 4.5 MB, so fetch it only when the visitor scrolls near it. */
+  function loadClip() {
+    var src = v.querySelector('source[data-src]'); if (!src) return;
+    src.src = src.getAttribute('data-src'); src.removeAttribute('data-src');
+    v.load(); v.play().catch(function () {});
+  }
+  if ('IntersectionObserver' in window) {
+    var near = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { near.disconnect(); loadClip(); } }, { rootMargin: '300px 0px' });
+    near.observe(box);
+  } else loadClip();
 })();
 
 /* GB counter on the computer: 238 -> 91 -> 238, driven by JS so it never shows 0 in any browser */

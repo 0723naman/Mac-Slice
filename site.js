@@ -554,7 +554,7 @@ document.addEventListener('DOMContentLoaded', () => {
         '#saleBanner .sb-track{display:flex;width:max-content;animation:sbScroll 38s linear infinite}' +
         '#saleBanner:hover .sb-track{animation-play-state:paused}' +
         '#saleBanner .sb-item{white-space:nowrap;padding:0 28px}' +
-        '#saleBanner .sb-item s{opacity:.65;font-weight:500;margin-right:4px}' +
+        '#saleBanner .sb-item s{font-weight:500;margin-right:4px}' +
         '#saleBanner .sb-dot{opacity:.6}' +
         '@keyframes sbScroll{to{transform:translateX(-50%)}}' +
         '@media (prefers-reduced-motion:reduce){#saleBanner .sb-track{animation:none;width:100%;justify-content:center}#saleBanner .sb-item:not(:first-child){display:none}}';
